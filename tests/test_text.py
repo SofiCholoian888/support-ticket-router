@@ -27,7 +27,7 @@ def test_negation_produces_distinct_model_features():
 
 def test_generation_flags_are_parsed_without_changing_taxonomy():
     assert parse_linguistic_flags("BLSZ") == ("B", "L", "S", "Z")
-    assert parse_linguistic_flags("unknown") == ("N", "O", "U", "W")
+    assert parse_linguistic_flags("unknown") == ("K", "N", "O", "U", "W")
 
 
 def test_risk_and_input_checks_are_independent_signal_sets():

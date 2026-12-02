@@ -39,10 +39,19 @@ class ClassifierMetrics:
         self.text_length.observe(text_length)
         classification = result.get("classification")
         if classification:
-            intent = classification["intent"]
-            self.intent.labels(intent["label"]).inc()
-            self.category.labels(classification["category"]["label"]).inc()
-            self.confidence.observe(intent["confidence"])
+            if "intent" in classification:
+                intents = [{
+                    "intent": classification["intent"]["label"],
+                    "category": classification["category"]["label"],
+                    "confidence": classification["intent"]["confidence"],
+                }]
+            else:
+                intents = classification.get("intents", [])
+            for intent in intents:
+                self.intent.labels(intent["intent"]).inc()
+                self.category.labels(intent["category"]).inc()
+            if intents:
+                self.confidence.observe(max(intent["confidence"] for intent in intents))
         for flag in result.get("risk_flags", []):
             self.risk_flags.labels(flag).inc()
         for reason in result.get("reason_codes", []):
