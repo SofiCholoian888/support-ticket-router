@@ -12,7 +12,7 @@ def local_explanation(bundle, text, top_n=6):
         scores=(x @ bundle.reference_matrix.T).ravel()
         indices=np.argsort(-scores)[:min(top_n,3)]
         return {'status':'SEMANTIC_NEIGHBOURS_NOT_CAUSAL','class':str(bundle.predict([text])[0]),
-                'examples':[{'text':bundle.reference_texts[i],'category':bundle.reference_categories[i],
+                'examples':[{'text':bundle.reference_texts[i],'intent':bundle.reference_intents[i],
                              'similarity':float(scores[i])} for i in indices]}
     clf = bundle.base_model.named_steps["clf"]
     if not hasattr(clf, "coef_"):

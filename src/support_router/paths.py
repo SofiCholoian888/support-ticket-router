@@ -1,4 +1,4 @@
-"""Где лежат модели проекта: корень репозитория, переменная окружения или текущая папка."""
+"""Project paths for model artifacts and optional encoder assets."""
 from __future__ import annotations
 
 import os
@@ -17,12 +17,12 @@ def project_root() -> Path:
 
 
 def models_dir() -> Path:
-    """Папка с router.joblib и router_meta.json: SUPPORT_ROUTER_MODELS_DIR или <корень>/models."""
+    """Folder with intent_classifier.joblib and its metadata."""
     env = os.environ.get("SUPPORT_ROUTER_MODELS_DIR")
     return Path(env).resolve() if env else project_root() / "models"
 
 
 def encoder_dir() -> Path:
-    """Папка семантического энкодера: SUPPORT_ENCODER_DIR или <модели>/encoder."""
+    """Legacy optional encoder folder, retained for archived experiments."""
     env = os.environ.get("SUPPORT_ENCODER_DIR")
     return Path(env) if env else models_dir() / "encoder"

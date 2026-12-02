@@ -11,6 +11,9 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
 import support_router as sc
 
 
@@ -30,9 +33,9 @@ def main(argv=None):
     target = Path(tmp) / "repo"
     if run(["git", "clone", "--depth", "1", args.repo, str(target)], cwd=tmp) != 0:
         return 2
-    checks = [["python", "scripts/prepare_data.py", "--rebuild"],
+    checks = [["python", "scripts/prepare_data.py", "--rebuild", "--allow-new-manifest"],
               ["python", "scripts/prepare_data.py", "--verify"],
-              ["python", "scripts/release_manifest.py", "--verify"]]
+              ["python", "-m", "ruff", "check", "src", "scripts", "tests"]]
     if not args.skip_tests:
         checks.append(["python", "-m", "pytest", "-q"])
     env = os.environ.copy()

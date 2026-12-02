@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "support-router"
-version = "3.2.0"
-description = "Маршрутизация обращений в поддержку интернет-магазина: тема, очередь, приоритет и риски"
+version = "4.0.0"
+description = "Hierarchical support intent classification with the original Bitext taxonomy"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-api = ["fastapi>=0.115", "uvicorn>=0.30", "prometheus-client>=0.20", "onnxruntime==1.23.2", "tokenizers==0.22.1"]
+api = ["fastapi>=0.115", "uvicorn>=0.30", "prometheus-client>=0.20"]
 demo = ["gradio==6.0.0"]
 semantic = ["onnxruntime==1.23.2", "tokenizers==0.22.1"]
 notebook = ["matplotlib>=3.9", "seaborn>=0.13", "wordcloud>=1.9", "nbformat>=5.10", "nbclient>=0.10"]
@@ -30,6 +30,9 @@ support-router-api = "support_router.api:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.data-files]
+"data/metadata" = ["data/metadata/bitext_taxonomy.json"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]

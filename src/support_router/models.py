@@ -1,4 +1,4 @@
-"""Конфигурации моделей, обучение и откалиброванный RouterBundle."""
+"""Конфигурации моделей, обучение и откалиброванный intent-классификатор."""
 from __future__ import annotations
 
 import uuid
@@ -17,6 +17,7 @@ from sklearn.svm import LinearSVC
 from threadpoolctl import threadpool_limits
 
 from .config import SEED
+from .taxonomy import INTENTS
 from .text import preprocess, preprocess_batch
 
 
@@ -32,7 +33,7 @@ def make_model(name="lr_word (baseline)", seed=SEED):
             ("w", word),
             ("c", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2,
                                   max_features=50000, lowercase=False, sublinear_tf=True))])
-    if name.startswith("lr_") or name in ['semantic_lr_C1','semantic_aug_lr_C1']:
+    if name.startswith("lr_") or name == "semantic_lr_C1":
         clf = LogisticRegression(max_iter=2000, class_weight="balanced", random_state=seed,
                                  solver="lbfgs")
     elif name.startswith("sgd_"):
@@ -54,25 +55,21 @@ def make_model(name="lr_word (baseline)", seed=SEED):
 
 CONFIG_NAMES = ["lr_word (baseline)", "sgd_w_a1e-4", "sgd_w_a5e-5", "sgd_w_a2e-5",
                 "linsvc_w_C0.5", "linsvc_w_C1", "linsvc_w_C3", "linsvc_wc_C1",
-                "semantic_lr_C1", "semantic_svc_C1", "semantic_aug_lr_C1"]
+                "semantic_lr_C1", "semantic_svc_C1"]
 
-def fit_model(name, frame, leave_intent_out=False):
-    texts, labels = frame.text.tolist(), frame.category.tolist()
-    fit_params = {}
-    if name == 'semantic_aug_lr_C1':
-        from .category_examples import eligible_examples
-        additions = eligible_examples(frame,leave_intent_out=leave_intent_out)
-        if additions:
-            texts += [x['text'] for x in additions]
-            labels += [x['category'] for x in additions]
-            fit_params['clf__sample_weight'] = np.r_[np.ones(len(frame)),[x['sample_weight'] for x in additions]]
+def fit_model(name, frame):
+    texts, labels = frame.text.tolist(), frame.intent.tolist()
+    if set(labels) != set(INTENTS):
+        raise ValueError("Intent training must contain all 27 original Bitext labels")
     with threadpool_limits(limits=1):
-        return make_model(name).fit(texts, labels, **fit_params)
+        return make_model(name).fit(texts, labels)
 
 def checked_proba(model, texts):
     if not hasattr(model, "predict_proba"):
         raise ValueError("MODEL_NO_PROBA")
     classes = np.asarray(model.classes_)
+    if set(map(str, classes)) != set(INTENTS) or len(classes) != len(INTENTS):
+        raise ValueError("Classifier artifact must expose exactly the 27 original Bitext intents")
     p = np.asarray(model.predict_proba(texts), dtype=float)
     if p.shape != (len(texts), len(classes)) or len(set(classes)) != len(classes):
         raise ValueError("MODEL_BAD_PROBA_SHAPE")
@@ -81,16 +78,16 @@ def checked_proba(model, texts):
     return p
 
 @dataclass
-class RouterBundle:
+class IntentClassifierBundle:
     model: Any
     base_model: Any
     reference_matrix: Any
     model_name: str
     policy: dict = field(default_factory=dict)
-    model_id: str = field(default_factory=lambda: "router-" + uuid.uuid4().hex[:16])
+    model_id: str = field(default_factory=lambda: "intent-" + uuid.uuid4().hex[:16])
     metadata: dict = field(default_factory=dict)
     reference_texts: Any = None
-    reference_categories: Any = None
+    reference_intents: Any = None
     novelty_vectorizer: Any = None
     novelty_matrix: Any = None
 
@@ -129,12 +126,12 @@ class RouterBundle:
 def fit_calibrated_bundle(name, train, calibration):
     if set(train.group) & set(calibration.group):
         raise AssertionError("Calibration groups overlap fitting groups")
-    if set(train.category) != set(calibration.category):
-        raise ValueError("Calibration must contain each fitted category")
+    if set(train.intent) != set(calibration.intent) or set(train.intent) != set(INTENTS):
+        raise ValueError("Calibration and fitting data must contain all 27 Bitext intents")
     base = fit_model(name, train)
     calibrated = CalibratedClassifierCV(FrozenEstimator(base), method="sigmoid", ensemble="auto")
     with threadpool_limits(limits=1):
-        calibrated.fit(calibration.text.tolist(), calibration.category.tolist())
+        calibrated.fit(calibration.text.tolist(), calibration.intent.tolist())
     ref = normalize(base[:-1].transform(train.text.tolist()), norm="l2", copy=True)
     if sparse.issparse(ref):ref=ref.tocsr()
     # Novelty uses an independent train-fitted char space, not MiniLM confidence.
@@ -143,7 +140,7 @@ def fit_calibrated_bundle(name, train, calibration):
                               min_df=1,max_features=90000,sublinear_tf=True)
     novelty_matrix = normalize(novelty.fit_transform(train.text.tolist()),copy=False).tocsr()
     # References contain ONLY real train rows, not synthetic extensions.
-    return RouterBundle(calibrated,base,ref,name,
+    return IntentClassifierBundle(calibrated,base,ref,name,
                         reference_texts=train.text.tolist(),
-                        reference_categories=train.category.tolist(),
+                        reference_intents=train.intent.tolist(),
                         novelty_vectorizer=novelty,novelty_matrix=novelty_matrix)

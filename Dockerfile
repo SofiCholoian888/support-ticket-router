@@ -1,7 +1,5 @@
-# Образ HTTP-сервиса маршрутизации. Модель внутри образа: код и модель выкладываются
-# и откатываются вместе, а load_bundle при старте проверяет, что они совпадают.
-# Перед сборкой обучите модель: ноутбук или `python -m support_router.train`.
-FROM python:3.12-slim
+# Image for the hierarchical intent-classification API.
+FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -23,8 +21,8 @@ RUN --mount=type=secret,id=pip_ca \
     pip install -r requirements-api.txt
 
 COPY src ./src
-COPY models/router.joblib models/router_meta.json ./models/
-COPY models/encoder ./models/encoder
+COPY data/metadata ./data/metadata
+COPY models/intent_classifier.joblib models/intent_classifier_meta.json ./models/
 
 RUN chmod -R a+rX /app/src /app/models && useradd --create-home --uid 10001 router
 USER router

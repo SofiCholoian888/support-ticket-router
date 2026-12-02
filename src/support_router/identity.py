@@ -1,9 +1,4 @@
-"""Experiment identity: bind a report to one model, policy, data split and benchmark.
-
-The Colab notebook and the scripts must never display a saved report as the
-result of a different model.  This module is the single place that decides
-whether a report belongs to the currently loaded artifact.
-"""
+"""Bind experiment reports to a specific intent artifact and data protocol."""
 from __future__ import annotations
 
 import hashlib
@@ -11,16 +6,17 @@ import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from . import independent_cases
 from .config import VERSION
 from .paths import project_root
 from .utils import sha256_file
 
 RAW_DATA = "data/raw/20000-Utterances-Training-dataset-for-chatbots-virtual-assistant-Bitext-sample.csv"
+BENCHMARK_PROTOCOL = "docs/independent_intent_benchmark_protocol.md"
+SPLIT_MANIFEST = "data/processed/intent_v1/split_manifest.json"
 
 
 class ExperimentIdentityError(ValueError):
-    """Raised when a report cannot be tied to the expected experiment."""
+    """Raised when an evaluation report cannot be tied to the current artifact."""
 
 
 @dataclass(frozen=True)
@@ -30,11 +26,12 @@ class ExperimentIdentity:
     model_name: str
     artifact_sha256: str
     decision_code_sha256: str
-    policy_version: str
-    policy_auto_enabled: bool
-    raw_data_sha256: str
+    dataset_id: str
+    dataset_version: str
+    dataset_sha256: str
+    taxonomy_version: str
     split_manifest_sha256: str | None
-    benchmark_protocol_sha256: str
+    benchmark_protocol_sha256: str | None
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -46,116 +43,67 @@ class ExperimentIdentity:
 
 
 def _hash(path: Path) -> str | None:
-    return sha256_file(path) if path.exists() else None
+    return sha256_file(path) if path.is_file() else None
 
 
 def identity_from_meta(meta: dict, root: Path | None = None) -> ExperimentIdentity:
-    """Build the immutable identity of the loaded artifact and repository state."""
     root = Path(root) if root is not None else project_root()
-    policy = meta.get("policy") or {}
+    provenance = meta.get("provenance") or {}
     return ExperimentIdentity(
-        code_version=str(VERSION),
+        code_version=VERSION,
         model_id=str(meta["model_id"]),
         model_name=str(meta["model_name"]),
         artifact_sha256=str(meta["artifact_sha256"]),
         decision_code_sha256=str(meta["module_sha256"]),
-        policy_version=str(policy.get("version")),
-        policy_auto_enabled=bool(policy.get("auto_enabled", False)),
-        raw_data_sha256=str(_hash(root / RAW_DATA)),
-        split_manifest_sha256=_hash(root / "data/processed/split_manifest.json"),
-        benchmark_protocol_sha256=independent_cases.sha256(),
+        dataset_id=str(meta["dataset_id"]),
+        dataset_version=str(provenance.get("dataset_version", "unknown")),
+        dataset_sha256=str(meta["dataset_sha256"]),
+        taxonomy_version=str(meta["taxonomy_version"]),
+        split_manifest_sha256=_hash(root / SPLIT_MANIFEST),
+        benchmark_protocol_sha256=_hash(root / BENCHMARK_PROTOCOL),
     )
 
 
 def identity_from_manifest(manifest: dict) -> ExperimentIdentity:
     identity = manifest.get("identity") or {}
-    return ExperimentIdentity(
-        code_version=str(identity.get("code_version")),
-        model_id=str(identity.get("model_id")),
-        model_name=str(identity.get("model_name")),
-        artifact_sha256=str(identity.get("artifact_sha256")),
-        decision_code_sha256=str(identity.get("decision_code_sha256")),
-        policy_version=str(identity.get("policy_version")),
-        policy_auto_enabled=bool(identity.get("policy_auto_enabled", False)),
-        raw_data_sha256=str(identity.get("raw_data_sha256")),
-        split_manifest_sha256=identity.get("split_manifest_sha256"),
-        benchmark_protocol_sha256=str(identity.get("benchmark_protocol_sha256")),
-    )
+    fields = ExperimentIdentity.__dataclass_fields__
+    values = {name: identity.get(name) for name in fields}
+    return ExperimentIdentity(**values)
 
 
 def report_identity(report: dict) -> dict:
-    """Extract identity fields from the report formats used in this repository."""
-    manifest_identity = report.get("identity") or {}
-    provenance = report.get("provenance") or manifest_identity
-    protocol = report.get("protocol") or {}
-    policy = report.get("policy")
-    policy_version = (provenance.get("policy_version") or report.get("policy_version")
-                      or (policy.get("version") if isinstance(policy, dict) else policy))
-    return {
-        "code_version": provenance.get("code_version") or report.get("code_version"),
-        "model_id": provenance.get("model_id") or report.get("model_id"),
-        "model_name": provenance.get("model_name") or report.get("model_name"),
-        "artifact_sha256": provenance.get("artifact_sha256") or report.get("artifact_sha256"),
-        "decision_code_sha256": (provenance.get("decision_code_sha256")
-                                 or report.get("decision_code_sha256")),
-        "policy_version": policy_version,
-        "policy_auto_enabled": provenance.get("policy_auto_enabled",
-                                              report.get("policy_auto_enabled")),
-        "raw_data_sha256": provenance.get("raw_data_sha256") or report.get("raw_data_sha256"),
-        "split_manifest_sha256": (provenance.get("split_manifest_sha256")
-                                  or report.get("split_manifest_sha256")),
-        "benchmark_protocol_sha256": (provenance.get("benchmark_protocol_sha256")
-                                      or protocol.get("sha256")
-                                      or report.get("benchmark_sha256")),
-        "experiment_id": (provenance.get("experiment_id") or report.get("experiment_id")
-                          or manifest_identity.get("experiment_id")),
+    identity = report.get("identity") or report.get("provenance") or {}
+    return {name: identity.get(name, report.get(name)) for name in ExperimentIdentity.__dataclass_fields__} | {
+        "experiment_id": identity.get("experiment_id", report.get("experiment_id"))
     }
 
 
-_REQUIRED = ("model_id", "artifact_sha256", "policy_version", "benchmark_protocol_sha256")
-
-
 def validate_report_identity(meta: dict, report: dict, expected_benchmark_sha: str | None = None,
-                             *, root: Path | None = None,
-                             require: tuple[str, ...] = _REQUIRED) -> dict:
-    """Validate that ``report`` belongs to ``meta`` and return the parsed identity.
-
-    A report that lacks the binding fields is rejected rather than treated as
-    current.  This is intentional: an old notebook output must not silently
-    appear as the result of a freshly trained model.
-    """
+                             *, root: Path | None = None) -> dict:
     expected = identity_from_meta(meta, root)
     actual = report_identity(report)
-    missing = [field for field in require if not actual.get(field)]
+    required = ("model_id", "artifact_sha256", "dataset_sha256", "taxonomy_version")
+    missing = [field for field in required if not actual.get(field)]
     if missing:
-        raise ExperimentIdentityError(
-            "Report is not bound to a model; missing identity fields: " + ", ".join(missing))
+        raise ExperimentIdentityError("Report is not bound to an intent model; missing: " + ", ".join(missing))
     checks = {}
-    for field in ("model_id", "model_name", "artifact_sha256", "decision_code_sha256",
-                  "policy_version", "raw_data_sha256", "split_manifest_sha256",
-                  "benchmark_protocol_sha256"):
-        want = getattr(expected, field)
-        got = actual.get(field)
+    for field in ExperimentIdentity.__dataclass_fields__:
+        want, got = getattr(expected, field), actual.get(field)
         if want is None:
             continue
         if got is None:
-            # Older reports may omit split/code hashes; only required fields are fatal.
-            if field in require:
-                raise ExperimentIdentityError(f"Report is missing {field}")
-            continue
+            raise ExperimentIdentityError(f"Report is missing {field}")
         if str(got) != str(want):
-            raise ExperimentIdentityError(
-                f"Report {field} mismatch: expected {want}, got {got}")
+            raise ExperimentIdentityError(f"Report {field} mismatch")
         checks[field] = "MATCH"
     benchmark = expected_benchmark_sha or expected.benchmark_protocol_sha256
-    if str(actual["benchmark_protocol_sha256"]) != str(benchmark):
-        raise ExperimentIdentityError(
-            "Benchmark protocol hash mismatch: report was produced on a different frozen set")
-    if actual.get("experiment_id") and actual["experiment_id"] != expected.experiment_id:
-        raise ExperimentIdentityError(
-            "Report experiment_id does not match the loaded model and repository state")
+    if benchmark and actual.get("benchmark_protocol_sha256") != benchmark:
+        raise ExperimentIdentityError("Benchmark protocol hash mismatch")
+    expected_id = expected.experiment_id
+    if actual.get("experiment_id") and actual["experiment_id"] != expected_id:
+        raise ExperimentIdentityError("experiment_id does not match the intent model and repository state")
     return {"status": "CURRENT", "expected": expected.as_dict(), "actual": actual,
-            "checks": checks, "experiment_id": expected.experiment_id}
+            "checks": checks, "experiment_id": expected_id}
 
 
 def is_current(meta: dict, report: dict, *, root: Path | None = None) -> bool:

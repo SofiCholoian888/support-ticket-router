@@ -10,7 +10,7 @@ Two labelled modes are kept separate on purpose:
 * ``natural`` - ordinary customer wording;
 * ``no_keywords`` - the same intents without the words that make Bitext easy.
 
-The ``ood``, ``risk`` and ``multi`` sets are unlabelled for category routing
+The ``ood``, ``risk`` and ``multi`` sets are unlabelled for category prediction
 (except ``risk`` and ``multi`` which carry their own rule labels). They measure
 abstention, rule recall and split behaviour, not classification accuracy.
 """

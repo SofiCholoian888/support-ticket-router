@@ -1,9 +1,4 @@
-"""Build or verify a release manifest that ties every report to one experiment.
-
-``--build`` records the source/build/release commits and hashes every evaluation
-set and report.  ``--verify`` recomputes the identity and report hashes and fails
-on any mismatch.  The manifest never hashes itself.
-"""
+"""Build or verify a release manifest for the current intent-classification experiment."""
 from __future__ import annotations
 
 import argparse
@@ -16,11 +11,6 @@ import support_router as sc
 from support_router.identity import identity_from_meta
 from support_router.utils import sha256_file, write_json
 
-EVAL_SETS = ("hard_test", "ood_eval", "risk_regression", "risk_dev",
-             "independent_id", "independent_ood", "independent_risk", "independent_multi")
-REPORTS = ("results", "independent_benchmark", "representation_comparison",
-           "business_cascade", "review_benchmark", "feedback_simulation")
-
 
 def _git(root, *args):
     try:
@@ -31,43 +21,37 @@ def _git(root, *args):
 
 
 def _hash_if_exists(path):
-    return sha256_file(path) if Path(path).exists() else None
+    return sha256_file(path) if Path(path).is_file() else None
 
 
-def _identity(meta, root):
-    identity = identity_from_meta(meta, root)
-    return identity.as_dict(), identity.experiment_id
-
-
-def _commits(root, previous=None):
-    head = _git(root, "rev-parse", "HEAD")
-    source = (previous or {}).get("source_commit") or head
-    return {"source_commit": source, "build_commit": head, "release_commit": head}
+def _inputs(root):
+    eval_dir = root / "data/eval"
+    report_dir = root / "reports"
+    datasets = {path.relative_to(root).as_posix(): _hash_if_exists(path)
+                for path in sorted(eval_dir.glob("*intent*.csv"))} if eval_dir.exists() else {}
+    reports = {path.relative_to(root).as_posix(): _hash_if_exists(path)
+               for path in sorted(report_dir.glob("*intent*")) if path.is_file()}
+    return datasets, reports
 
 
 def build(root, models, out):
-    meta = json.loads((models / "router_meta.json").read_text(encoding="utf-8"))
-    previous = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
-    identity, experiment_id = _identity(meta, root)
+    meta = json.loads((models / "intent_classifier_meta.json").read_text(encoding="utf-8"))
+    identity = identity_from_meta(meta, root)
+    datasets, reports = _inputs(root)
     manifest = {
-        "schema": "release-manifest-v2",
+        "schema": "intent-classification-release-v1",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "experiment_id": experiment_id,
-        "experiment_identity": identity,
-        "commits": _commits(root, previous),
+        "experiment_id": identity.experiment_id,
+        "identity": identity.as_dict(),
+        "commits": {
+            "source_commit": _git(root, "rev-parse", "HEAD"),
+            "release_commit": _git(root, "rev-parse", "HEAD"),
+        },
         "git_branch": _git(root, "rev-parse", "--abbrev-ref", "HEAD"),
         "git_dirty": bool(_git(root, "status", "--porcelain")),
-        "warning": ("git_dirty=true means the manifest describes the working tree, not a "
-                    "committed release; regenerate after committing"),
-        "identity": {**identity, "git_commit": _git(root, "rev-parse", "HEAD")},
-        "evaluation_sets": {name: _hash_if_exists(root / "data/eval" / f"{name}.csv")
-                            for name in EVAL_SETS},
-        "reports": {name: _hash_if_exists(root / "reports" / f"{name}.json")
-                    for name in REPORTS},
-        "comparison_rule": ("Compare reports only when experiment_id, evaluation-set hashes, "
-                            "report hashes and policy version match"),
-        "note": ("A different policy changes decisions without changing the classifier; "
-                 "such reports are different experiments"),
+        "evaluation_datasets": datasets,
+        "reports": reports,
+        "warning": "A dirty working tree does not describe a committed release.",
     }
     write_json(out, manifest)
     return manifest
@@ -75,27 +59,26 @@ def build(root, models, out):
 
 def verify(root, models, out):
     problems = []
-    if not out.exists():
+    if not out.is_file():
         return [f"manifest missing: {out}"]
     manifest = json.loads(out.read_text(encoding="utf-8"))
-    meta = json.loads((models / "router_meta.json").read_text(encoding="utf-8"))
-    identity, experiment_id = _identity(meta, root)
-    if manifest.get("experiment_id") != experiment_id:
-        problems.append("experiment_id does not match the current model/data/policy identity")
-    stored = manifest.get("experiment_identity") or {}
-    for key, value in identity.items():
-        if stored.get(key) != value:
-            problems.append(f"identity.{key}: manifest={stored.get(key)!r} current={value!r}")
+    try:
+        meta = json.loads((models / "intent_classifier_meta.json").read_text(encoding="utf-8"))
+        expected = identity_from_meta(meta, root)
+    except (OSError, KeyError, ValueError) as exc:
+        return [f"intent model metadata unavailable: {type(exc).__name__}: {exc}"]
+    if manifest.get("experiment_id") != expected.experiment_id:
+        problems.append("experiment_id does not match the current model, dataset, and taxonomy")
+    for key, value in expected.as_dict().items():
+        if (manifest.get("identity") or {}).get(key) != value:
+            problems.append(f"identity.{key} differs")
     if manifest.get("git_dirty"):
         problems.append("manifest was built from a dirty working tree")
-    for name, expected in (manifest.get("evaluation_sets") or {}).items():
-        current = _hash_if_exists(root / "data/eval" / f"{name}.csv")
-        if current != expected:
-            problems.append(f"evaluation set {name}: hash changed or file missing")
-    for name, expected in (manifest.get("reports") or {}).items():
-        current = _hash_if_exists(root / "reports" / f"{name}.json")
-        if current != expected:
-            problems.append(f"report {name}: hash changed or file missing")
+    datasets, reports = _inputs(root)
+    for field, current in (("evaluation_datasets", datasets), ("reports", reports)):
+        stored = manifest.get(field) or {}
+        if stored != current:
+            problems.append(f"{field} hashes differ")
     return problems
 
 
@@ -103,10 +86,10 @@ def main(argv=None):
     root = Path(sc.project_root())
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", type=Path, default=root / "models")
-    parser.add_argument("--out", type=Path, default=root / "reports/release_manifest.json")
+    parser.add_argument("--out", type=Path, default=root / "reports/intent_release_manifest.json")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--build", action="store_true", help="write a new manifest (default)")
-    mode.add_argument("--verify", action="store_true", help="verify the existing manifest")
+    mode.add_argument("--build", action="store_true")
+    mode.add_argument("--verify", action="store_true")
     args = parser.parse_args(argv)
     if args.verify:
         problems = verify(root, args.models, args.out)
@@ -120,7 +103,7 @@ def main(argv=None):
     manifest = build(root, args.models, args.out)
     print(json.dumps({"manifest": str(args.out), "experiment_id": manifest["experiment_id"],
                       "model_id": manifest["identity"]["model_id"],
-                      "policy_version": manifest["identity"]["policy_version"],
+                      "taxonomy_version": manifest["identity"]["taxonomy_version"],
                       "git_dirty": manifest["git_dirty"]}, ensure_ascii=False, indent=2))
     return 0
 

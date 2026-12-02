@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime
-
 from .text import preprocess
 
 
@@ -97,29 +95,3 @@ def _input_reasons(text):
 def detect_signals(text):
     return {"risk_flags": _risk_signals(text), "input_reasons": _input_reasons(text),
             "validation_status": "HEURISTIC_CANDIDATES_NOT_BUSINESS_VALIDATED"}
-
-def _context_effects(context, now):
-    # This argument is for an application-owned CRM adapter, never extracted from user_text.
-    if not context or context.get("source") != "trusted_crm":
-        return [], 3, {"vip": "unknown", "repeat": "unknown", "sla_overdue": "unknown"}
-    reasons, priority = [], 3
-    facts = {"vip": context.get("vip_verified") is True,
-             "repeat": bool(context.get("open_related_ticket") is True and
-                            isinstance(context.get("contact_count"), int) and context["contact_count"] >= 2),
-             "sla_overdue": "unknown"}
-    if facts["vip"]:
-        reasons.append("VERIFIED_VIP_DEMO_POLICY"); priority = 2
-    if facts["repeat"]:
-        reasons.append("REPEAT_OPEN_TICKET_DEMO_POLICY"); priority = 2
-    deadline = context.get("deadline_utc")
-    if deadline:
-        try:
-            dt = datetime.fromisoformat(deadline.replace("Z", "+00:00"))
-            if dt.tzinfo is None:
-                raise ValueError("deadline requires timezone")
-            facts["sla_overdue"] = now > dt
-            if facts["sla_overdue"]:
-                reasons.append("VERIFIED_DEADLINE_OVERDUE"); priority = 2
-        except (ValueError, TypeError, AttributeError):
-            reasons.append("INVALID_CONTEXT_DEADLINE")
-    return reasons, priority, facts

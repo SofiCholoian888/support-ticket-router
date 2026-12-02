@@ -1,11 +1,10 @@
-# Prometheus для docker-compose: собирает метрики сервиса каждые 15 секунд
-# и проверяет правила алертов из alert_rules.yml.
+# Prometheus scrapes the API every 15 seconds and loads local alert rules.
 global:
   scrape_interval: 15s
   evaluation_interval: 30s
 
 rule_files:
-  - alert_rules.yml  # путь считается от папки этого файла
+  - alert_rules.yml
 
 scrape_configs:
   - job_name: support-router

@@ -9,7 +9,8 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.preprocessing import normalize
 
-from .config import CATEGORIES, LINGUISTIC_FLAGS, SEED
+from .config import LINGUISTIC_FLAGS, SEED
+from .taxonomy import CATEGORIES, INTENTS, validate_label_pair
 from .text import parse_linguistic_flags, preprocess, text_id
 
 
@@ -27,6 +28,12 @@ def clean_frame(raw: pd.DataFrame):
         raise ValueError("Empty normalized training text: resolve explicitly")
     if set(d.category) != set(CATEGORIES):
         raise ValueError("Unexpected category set; do not silently change taxonomy")
+    if set(d.intent) != set(INTENTS):
+        unknown = sorted(set(d.intent) - set(INTENTS))
+        missing = sorted(set(INTENTS) - set(d.intent))
+        raise ValueError(f"Unexpected intent set; unknown={unknown}, missing={missing}")
+    for intent, category in d[["intent", "category"]].drop_duplicates().itertuples(index=False, name=None):
+        validate_label_pair(intent, category)
     conflicts = d.groupby("text").agg(categories=("category", "nunique"),
                                       intents=("intent", "nunique"))
     if (conflicts.categories > 1).any() or (conflicts.intents > 1).any():
@@ -125,21 +132,21 @@ def lexical_groups(texts, threshold=.85, batch_size=64):
     }
 
 def balanced_group_holdout(frame, fraction, seed=SEED, candidates=96):
-    """Select by label/size balance only, never by downstream metric."""
-    labels = sorted(frame.category.unique())
-    totals = frame.category.value_counts().reindex(labels).to_numpy(float)
+    """Select by intent/size balance only, never by downstream metric."""
+    labels = sorted(frame.intent.unique())
+    totals = frame.intent.value_counts().reindex(labels).to_numpy(float)
     best = None
     splitter = GroupShuffleSplit(n_splits=candidates, test_size=fraction, random_state=seed)
-    for a, b in splitter.split(frame, frame.category, frame.group):
+    for a, b in splitter.split(frame, frame.intent, frame.group):
         tr, te = frame.iloc[a], frame.iloc[b]
-        if set(tr.category) != set(labels) or set(te.category) != set(labels):
+        if set(tr.intent) != set(labels) or set(te.intent) != set(labels):
             continue
-        rates = te.category.value_counts().reindex(labels, fill_value=0).to_numpy() / totals
+        rates = te.intent.value_counts().reindex(labels, fill_value=0).to_numpy() / totals
         cost = float(np.mean((rates - fraction)**2) + (len(te)/len(frame)-fraction)**2)
         if best is None or cost < best[0]:
             best = cost, a, b
     if best is None:
-        raise ValueError("Cannot split whole groups while retaining all categories; inspect groups")
+        raise ValueError("Cannot split whole groups while retaining all 27 intents; inspect groups")
     return frame.iloc[best[1]].copy(), frame.iloc[best[2]].copy()
 
 def make_splits(frame):
@@ -161,8 +168,9 @@ def assert_split_integrity(splits):
             if any(item.values()):
                 raise AssertionError(f"Split overlap {a}/{b}: {item}")
     for name, df in splits.items():
-        if set(df.category) != set(CATEGORIES):
-            raise AssertionError(f"Missing categories in {name}")
+        if set(df.intent) != set(INTENTS):
+            missing = sorted(set(INTENTS) - set(df.intent))
+            raise AssertionError(f"Missing intents in {name}: {missing}")
     return checks
 
 def cross_split_similarity(train, other, batch_size=64):
