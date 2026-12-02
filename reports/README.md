@@ -15,9 +15,10 @@
 
 - dataset_audit.md, data_leakage_analysis.md и class_distribution.csv — генерируемые CI отчёты по зафиксированному Bitext CSV и актуальному intent split.
 - Независимая оценка описана в [протоколе](../docs/independent_intent_benchmark_protocol.md). Пока в репозитории нет независимого, независимо размеченного и запечатанного теста на 27 интентов; существующие author-written наборы post-selection и category-only там, где это указано.
+- [public_bitext_benchmark.md](public_bitext_benchmark.md) — сравнение опубликованных результатов с оговорками о разных версиях и уровнях меток.
 
 ## Новые результаты intent-модели
 
-Новые отчёты создаются отдельными файлами, должны содержать model_id, dataset SHA-256, taxonomy_version и split/protocol hashes. Отчёт без этих полей не считается привязанным к текущему эксперименту. Авторские или синтетические примеры должны явно маркироваться и не называться реальными обращениями.
+`intent_model_comparison.csv` и `intent_per_class_validation.csv` генерируются runner-ом на одном фиксированном validation split; код и правила выбора описаны в [model_selection.md](../docs/model_selection.md). Таблица не читает blind test; natural/no-keywords intent-показатели остаются пустыми без соответствующей разметки. Отчёты с результатами должны содержать идентификаторы и хеши набора/разбиения. Авторские или синтетические примеры должны явно маркироваться и не называться реальными обращениями.
 
-После завершения экспериментов здесь будут размещены data audit, leakage analysis, model comparison, calibration, OOD, multi-intent, performance и final benchmark. Старые файлы не перезаписываются новой метрикой.
+Calibration, OOD, multi-intent, cost-sensitive, performance и final benchmark будут добавлены отдельными отчётами следующих фаз. Старые файлы не перезаписываются новой метрикой.

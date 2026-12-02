@@ -28,8 +28,6 @@ from support_router.text import preprocess_batch
 from support_router.train import DEFAULT_RAW
 from support_router.utils import sha256_file
 
-
-
 FIELDS = [
     "model_name", "architecture", "representation", "training_data", "split_strategy",
     "intent_accuracy", "intent_macro_f1", "intent_weighted_f1", "category_accuracy",
@@ -126,6 +124,7 @@ def _result_row(*, name: str, architecture: str, representation: str, train: pd.
                 latency: tuple[float, float] | None, model_size: int | None, manifest: dict,
                 status: str = "completed_validation", notes: str = "") -> dict:
     row = {field: "" for field in FIELDS}
+    row["_per_intent"] = []
     row.update({
         "model_name": name,
         "architecture": architecture,
@@ -147,6 +146,7 @@ def _result_row(*, name: str, architecture: str, representation: str, train: pd.
     })
     if predictions is not None:
         metrics = hierarchical_metrics(validation.intent.tolist(), predictions)
+        per_intent = metrics["intent"]["per_intent"]
         row.update({
             "intent_accuracy": metrics["intent"]["accuracy"],
             "intent_macro_f1": metrics["intent"]["macro_f1"],
@@ -156,6 +156,18 @@ def _result_row(*, name: str, architecture: str, representation: str, train: pd.
             "hierarchical_exact_match": metrics["hierarchical_exact_match"],
             "parent_child_consistency": metrics["parent_child_consistency"],
         })
+        row["_per_intent"] = [
+            {
+                "model_name": name,
+                "intent": intent,
+                "precision": per_intent[intent]["precision"],
+                "recall": per_intent[intent]["recall"],
+                "f1": per_intent[intent]["f1-score"],
+                "support": int(per_intent[intent]["support"]),
+                "evaluation_status": status,
+            }
+            for intent in INTENTS
+        ]
     if training_seconds is not None:
         row["training_time"] = round(training_seconds, 3)
     if latency is not None:
@@ -308,12 +320,20 @@ def _category_first_predict(bundle: dict, values: list[str]) -> list[str]:
 
 def write_csv(path: Path, rows: list[dict], print_csv: bool = False):
     path.parent.mkdir(parents=True, exist_ok=True)
+    per_intent_rows = [item for row in rows for item in row.pop("_per_intent", [])]
     with path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+    per_intent_path = path.with_name("intent_per_class_validation.csv")
+    with per_intent_path.open("w", encoding="utf-8", newline="") as stream:
+        fields = ["model_name", "intent", "precision", "recall", "f1", "support", "evaluation_status"]
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(per_intent_rows)
     if print_csv:
         print(path.read_text(encoding="utf-8"))
+        print(f"\n===== REPORT {per_intent_path} =====\n{per_intent_path.read_text(encoding='utf-8')}")
 
 
 def main(argv=None):

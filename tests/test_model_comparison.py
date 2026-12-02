@@ -1,8 +1,9 @@
 from types import SimpleNamespace
 
 import numpy as np
+import pandas as pd
 
-from scripts.compare_intent_models import FIELDS, _joint_predict
+from scripts.compare_intent_models import FIELDS, _joint_predict, _result_row, write_csv
 from support_router.models import make_model
 from support_router.taxonomy import CATEGORIES, INTENTS
 
@@ -44,3 +45,28 @@ def test_character_only_linear_svc_uses_character_ngrams():
     vectorizer = model.named_steps["features"]
     assert vectorizer.analyzer == "char_wb"
     assert vectorizer.ngram_range == (3, 5)
+
+
+def test_comparison_writes_per_intent_validation_metrics(tmp_path):
+    train = pd.DataFrame({"intent": ["recover_password"], "text": ["password"], "category": ["ACCOUNT"]})
+    validation = pd.DataFrame({
+        "intent": ["recover_password", "cancel_order"],
+        "text": ["password", "cancel"],
+        "category": ["ACCOUNT", "ORDER"],
+    })
+    manifest = {
+        "grouping": {"method": "test_groups", "views": {}},
+        "splits": {"train": {"sha256": "train"}, "val": {"sha256": "validation"}},
+    }
+    row = _result_row(
+        name="test_model", architecture="direct_intent", representation="word",
+        train=train, validation=validation, predictions=["recover_password", "change_order"],
+        training_seconds=1.0, latency=(0.1, 0.2), model_size=100, manifest=manifest,
+    )
+
+    write_csv(tmp_path / "intent_model_comparison.csv", [row])
+
+    output = pd.read_csv(tmp_path / "intent_per_class_validation.csv")
+    assert len(output) == len(INTENTS)
+    assert set(output["model_name"]) == {"test_model"}
+    assert set(output["evaluation_status"]) == {"completed_validation"}
