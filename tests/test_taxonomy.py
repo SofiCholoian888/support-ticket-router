@@ -7,14 +7,14 @@ from support_router.taxonomy import (
     CATEGORIES,
     CATEGORY_TO_INTENTS,
     DATASET_HASH,
-    INTENTS,
     INTENT_TO_CATEGORY,
+    INTENTS,
     TAXONOMY,
     TAXONOMY_PATH,
     aggregate_category_probabilities,
     category_for_intent,
-    validate_taxonomy,
     validate_label_pair,
+    validate_taxonomy,
 )
 
 
