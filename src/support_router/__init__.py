@@ -12,8 +12,8 @@ from .taxonomy import (
     CATEGORY_TO_INTENTS,
     DATASET_HASH,
     DATASET_ID,
-    INTENTS,
     INTENT_TO_CATEGORY,
+    INTENTS,
     TAXONOMY_VERSION,
 )
 from .text import preprocess, preprocess_batch

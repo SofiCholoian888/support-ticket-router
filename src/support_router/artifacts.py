@@ -11,7 +11,6 @@ from .config import PREPROCESS_VERSION, SCHEMA_VERSION
 from .taxonomy import DATASET_HASH, DATASET_ID, TAXONOMY_PATH, TAXONOMY_VERSION
 from .utils import runtime_versions, sha256_file, write_json
 
-
 DECISION_MODULES = (
     "config.py",
     "text.py",
@@ -26,6 +25,7 @@ METADATA_NAME = "intent_classifier_meta.json"
 
 def decision_code_sha256() -> str:
     """Hash the code that determines the predicted intent and response status."""
+    root = Path(__file__).parent
     digest = hashlib.sha256()
     for name in DECISION_MODULES:
         digest.update(name.encode("utf-8") + b"\0")

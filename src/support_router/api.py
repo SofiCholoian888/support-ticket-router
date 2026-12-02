@@ -1,6 +1,7 @@
 """FastAPI service for hierarchical text-to-intent classification."""
 from __future__ import annotations
 
+import argparse
 import json
 import logging
 import os
@@ -156,7 +157,6 @@ app = create_app()
 
 
 def main(argv=None):
-    import argparse
     import uvicorn
 
     parser = argparse.ArgumentParser(description="Run the support ticket intent classification API")

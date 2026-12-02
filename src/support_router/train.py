@@ -26,7 +26,6 @@ from .paths import models_dir, project_root
 from .taxonomy import DATASET_HASH, DATASET_ID, DATASET_VERSION, TAXONOMY_VERSION
 from .utils import sha256_file, write_json
 
-
 DEFAULT_RAW = "data/raw/20000-Utterances-Training-dataset-for-chatbots-virtual-assistant-Bitext-sample.csv"
 SPLIT_ROLES = {
     "train": "model fitting and model selection",

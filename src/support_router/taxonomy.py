@@ -9,7 +9,6 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Mapping
 
-
 _REPOSITORY_TAXONOMY_PATH = (
     Path(__file__).resolve().parents[2] / "data" / "metadata" / "bitext_taxonomy.json"
 )

@@ -6,7 +6,6 @@ from support_router.data import clean_frame
 from support_router.taxonomy import CATEGORIES, DATASET_HASH, INTENTS
 from support_router.utils import sha256_file
 
-
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw/20000-Utterances-Training-dataset-for-chatbots-virtual-assistant-Bitext-sample.csv"
 

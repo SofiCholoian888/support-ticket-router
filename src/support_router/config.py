@@ -1,9 +1,6 @@
 """Shared non-taxonomic application settings."""
 from __future__ import annotations
 
-from .taxonomy import CATEGORIES, INTENTS, TAXONOMY_VERSION
-
-
 VERSION = "4.0.0"
 SCHEMA_VERSION = "4.0"
 PREPROCESS_VERSION = "2.0-negation-placeholders"

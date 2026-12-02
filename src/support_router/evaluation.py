@@ -9,8 +9,8 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 from .models import checked_proba
 from .taxonomy import (
     CATEGORIES,
-    INTENTS,
     INTENT_TO_CATEGORY,
+    INTENTS,
     aggregate_category_probabilities,
     category_for_intent,
 )
