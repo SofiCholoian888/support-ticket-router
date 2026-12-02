@@ -42,7 +42,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[api,dev]"
+          pip install -e ".[api,dev,semantic]"
       - name: Build a temporary reproducible intent split
         run: python scripts/prepare_data.py --rebuild --allow-new-manifest
       - name: Verify the split from its manifest
