@@ -70,3 +70,56 @@ def test_comparison_writes_per_intent_validation_metrics(tmp_path):
     assert len(output) == len(INTENTS)
     assert set(output["model_name"]) == {"test_model"}
     assert set(output["evaluation_status"]) == {"completed_validation"}
+
+def test_semantic_latency_predict_uses_uncached_encoder(monkeypatch):
+    from scripts import compare_intent_models
+
+    seen = []
+    monkeypatch.setattr(
+        compare_intent_models,
+        "encode_uncached",
+        lambda texts, directory: (seen.extend(texts), np.ones((len(texts), 384)))[1],
+    )
+    model = SimpleNamespace(
+        named_steps={
+            "preprocess": SimpleNamespace(transform=lambda texts: [f"clean:{text}" for text in texts]),
+            "clf": SimpleNamespace(predict=lambda embeddings: np.asarray(["recover_password"])),
+        },
+    )
+
+    assert compare_intent_models._semantic_predict_uncached(model, "forgot password") == "recover_password"
+    assert seen == ["clean:forgot password"]
+
+
+def test_semantic_model_size_includes_runtime_assets(tmp_path, monkeypatch):
+    from scripts import compare_intent_models
+
+    monkeypatch.setattr(compare_intent_models, "encoder_dir", lambda: tmp_path)
+    (tmp_path / "encoder_manifest.json").write_bytes(b"manifest")
+    (tmp_path / "model.onnx").write_bytes(b"onnx")
+    (tmp_path / "tokenizer.json").write_bytes(b"tokenizer")
+    model = {"candidate": "intent"}
+
+    base_size = compare_intent_models._serialized_size_bytes(model)
+    full_size = compare_intent_models._serialized_size_bytes(model, include_encoder=True)
+
+    assert full_size == base_size + len(b"manifest") + len(b"onnx") + len(b"tokenizer")
+
+
+def test_frozen_sentence_encoder_can_skip_persistent_vector_cache(monkeypatch):
+    from support_router import semantic_encoder
+
+    calls = []
+    monkeypatch.setattr(
+        semantic_encoder,
+        "encode_uncached",
+        lambda texts, directory=None: (calls.extend(texts), np.ones((len(texts), 384)))[1],
+    )
+    encoder = semantic_encoder.FrozenSentenceEncoder(cache_results=False)
+
+    result = encoder.transform(["support request"])
+
+    assert result.shape == (1, 384)
+    assert calls == ["support request"]
+
+

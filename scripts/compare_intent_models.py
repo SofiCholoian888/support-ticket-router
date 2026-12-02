@@ -22,6 +22,7 @@ from threadpoolctl import threadpool_limits
 
 from support_router.evaluation import hierarchical_metrics
 from support_router.models import fit_model
+from support_router.semantic_encoder import encode_uncached
 from support_router.paths import encoder_dir, project_root
 from support_router.taxonomy import DATASET_HASH, INTENT_TO_CATEGORY, INTENTS
 from support_router.text import preprocess_batch
@@ -110,13 +111,30 @@ def _latency_ms(predict_one, texts: list[str], sample_size: int = 200) -> tuple[
     return float(np.median(elapsed)), float(np.percentile(elapsed, 95))
 
 
-def _serialized_size_bytes(model) -> int | None:
+def _serialized_size_bytes(model, *, include_encoder: bool = False) -> int | None:
     try:
         with tempfile.TemporaryDirectory() as directory:
             paths = dump(model, Path(directory) / "candidate.joblib", compress=0)
-            return sum(Path(path).stat().st_size for path in paths)
+            size = sum(Path(path).stat().st_size for path in paths)
     except (TypeError, ValueError, OSError):
         return None
+    if include_encoder:
+        assets = [
+            encoder_dir() / "encoder_manifest.json",
+            encoder_dir() / "model.onnx",
+            encoder_dir() / "tokenizer.json",
+        ]
+        if any(not path.is_file() for path in assets):
+            return None
+        size += sum(path.stat().st_size for path in assets)
+    return size
+
+
+def _semantic_predict_uncached(model, text: str) -> str:
+    """Time the real MiniLM encoder path without cached sentence vectors."""
+    prepared = model.named_steps["preprocess"].transform([text])
+    embeddings = encode_uncached(prepared, directory=encoder_dir())
+    return str(model.named_steps["clf"].predict(embeddings)[0])
 
 
 def _result_row(*, name: str, architecture: str, representation: str, train: pd.DataFrame,
@@ -297,11 +315,15 @@ def compare(train: pd.DataFrame, validation: pd.DataFrame, manifest: dict) -> li
             model = fit_model(name, train)
             elapsed = time.perf_counter() - started
             predictions = [str(value) for value in model.predict(x_val)]
-            latency = _latency_ms(lambda text, model=model: model.predict([text])[0], x_val)
+            latency = _latency_ms(
+                lambda text, model=model: _semantic_predict_uncached(model, text), x_val
+            )
             rows.append(_result_row(name=name, architecture="direct_intent", representation=description,
                                     train=train, validation=validation, predictions=predictions,
                                     training_seconds=elapsed, latency=latency,
-                                    model_size=_serialized_size_bytes(model), manifest=manifest))
+                                    model_size=_serialized_size_bytes(model, include_encoder=True),
+                                    manifest=manifest,
+                                    notes="MiniLM latency uses uncached single-text encoding; size includes the pinned runtime manifest and assets."))
     return rows
 
 

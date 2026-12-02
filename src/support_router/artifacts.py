@@ -88,4 +88,11 @@ def load_bundle(directory, *, trust_local_artifact=False):
     obj = joblib.load(artifact)
     if obj.model_id != meta["model_id"] or list(obj.classes_) != meta["classes"] or obj.policy != meta["policy"]:
         raise ValueError("Artifact metadata mismatch")
+    features = getattr(getattr(obj, "base_model", None), "named_steps", {}).get("features")
+    if hasattr(features, "cache_results"):
+        # Serving must not retain one embedding for every incoming ticket.
+        features.cache_results = False
+        from .semantic_encoder import clear_embedding_cache
+
+        clear_embedding_cache()
     return obj, meta

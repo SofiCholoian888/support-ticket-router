@@ -144,6 +144,13 @@ def fit_calibrated_bundle(name, train, calibration):
                               min_df=1,max_features=90000,sublinear_tf=True)
     novelty_matrix = normalize(novelty.fit_transform(train.text.tolist()),copy=False).tocsr()
     # References contain ONLY real train rows, not synthetic extensions.
+    features = base.named_steps["features"]
+    if hasattr(features, "cache_results"):
+        # The fitted MiniLM pipeline serves raw text without retaining per-ticket embeddings.
+        features.cache_results = False
+        from .semantic_encoder import clear_embedding_cache
+
+        clear_embedding_cache()
     return IntentClassifierBundle(calibrated,base,ref,name,
                         reference_texts=train.text.tolist(),
                         reference_intents=train.intent.tolist(),

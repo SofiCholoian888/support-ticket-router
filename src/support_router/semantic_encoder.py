@@ -97,6 +97,21 @@ def encode(texts, directory=None, batch_size=64):
         cache[_key(text)] = _vector(tokenizer.encode(text), session)
     return np.stack([cache[_key(t)] for t in texts])
 
+def encode_uncached(texts, directory=None):
+    """Encode each text with the pinned model without reading or retaining vector caches."""
+    directory = Path(directory) if directory else encoder_dir()
+    _, (session, tokenizer) = _engine(directory, local_only=True)
+    texts = list(texts)
+    if not texts:
+        return np.empty((0, 384), dtype=np.float32)
+    return np.stack([_vector(tokenizer.encode(text), session) for text in texts])
+
+
+def clear_embedding_cache():
+    """Drop offline embedding caches from process memory before serving."""
+    _VECTORS.clear()
+
+
 def _vector(tokens, session):
     inputs = {name: np.asarray([values], dtype=np.int64) for name, values in
               (("input_ids", tokens.ids), ("attention_mask", tokens.attention_mask),
@@ -128,16 +143,19 @@ def was_truncated(text, directory=None):
     _,(_,tokenizer)=_engine(directory)
     return bool(tokenizer.encode(text).overflowing)
 
-class FrozenSentenceEncoder(TransformerMixin,BaseEstimator):
-    def __init__(self,batch_size=64):
+class FrozenSentenceEncoder(TransformerMixin, BaseEstimator):
+    def __init__(self, batch_size=64, cache_results=True):
         self.batch_size = batch_size
+        self.cache_results = cache_results
 
-    def fit(self,X,y=None):
+    def fit(self, X, y=None):
         self.n_features_out_ = 384
         return self
 
-    def transform(self,X):
-        return encode(X,batch_size=self.batch_size)
+    def transform(self, X):
+        if self.cache_results:
+            return encode(X, batch_size=self.batch_size)
+        return encode_uncached(X)
 
     def get_feature_names_out(self,input_features=None):
         return np.array([f'latent_dimension_{i}' for i in range(384)])
