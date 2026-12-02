@@ -53,6 +53,7 @@ def test_comparison_writes_per_intent_validation_metrics(tmp_path):
         "intent": ["recover_password", "cancel_order"],
         "text": ["password", "cancel"],
         "category": ["ACCOUNT", "ORDER"],
+        "group": ["g1", "g2"],
     })
     manifest = {
         "grouping": {"method": "test_groups", "views": {}},

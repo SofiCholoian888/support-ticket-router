@@ -20,6 +20,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer
 from threadpoolctl import threadpool_limits
 
+from support_router.bootstrap import paired_group_bootstrap
 from support_router.evaluation import hierarchical_metrics
 from support_router.models import fit_model
 from support_router.paths import encoder_dir, project_root
@@ -186,6 +187,9 @@ def _result_row(*, name: str, architecture: str, representation: str, train: pd.
             }
             for intent in INTENTS
         ]
+        row["_truth"] = validation.intent.tolist()
+        row["_predictions"] = list(predictions)
+        row["_groups"] = validation.group.tolist()
     if training_seconds is not None:
         row["training_time"] = round(training_seconds, 3)
     if latency is not None:
@@ -343,6 +347,15 @@ def _category_first_predict(bundle: dict, values: list[str]) -> list[str]:
 def write_csv(path: Path, rows: list[dict], print_csv: bool = False):
     path.parent.mkdir(parents=True, exist_ok=True)
     per_intent_rows = [item for row in rows for item in row.pop("_per_intent", [])]
+    predictions = {}
+    truth = []
+    groups = []
+    for row in rows:
+        if "_predictions" in row:
+            predictions[row["model_name"]] = row.pop("_predictions")
+            truth = row.pop("_truth")
+            groups = row.pop("_groups")
+
     with path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
@@ -353,9 +366,35 @@ def write_csv(path: Path, rows: list[dict], print_csv: bool = False):
         writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(per_intent_rows)
+
+    reference_model = "linsvc_char_C1" if "linsvc_char_C1" in predictions else next(iter(predictions))
+    bootstrap_rows = paired_group_bootstrap(
+        truth,
+        predictions,
+        groups,
+        INTENTS,
+        reference_model=reference_model,
+        replicates=1000,
+        seed=42,
+    )
+    bootstrap_path = path.with_name("intent_bootstrap_validation.csv")
+    with bootstrap_path.open("w", encoding="utf-8", newline="") as stream:
+        fields = list(bootstrap_rows[0])
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(bootstrap_rows)
+
+    selected_metrics = hierarchical_metrics(truth, predictions[reference_model])["intent"]
+    confusion_path = path.with_name("intent_confusion_matrix.csv")
+    with confusion_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["true_intent", *INTENTS])
+        for intent, values in zip(INTENTS, selected_metrics["confusion_matrix"], strict=True):
+            writer.writerow([intent, *values])
     if print_csv:
         print(path.read_text(encoding="utf-8"))
         print(f"\n===== REPORT {per_intent_path} =====\n{per_intent_path.read_text(encoding='utf-8')}")
+        print(f"WROTE {bootstrap_path} and {confusion_path}")
 
 
 def main(argv=None):
