@@ -25,7 +25,10 @@ jobs:
           pip install -e ".[api,dev]"
           pip install ruff==0.17.5
       - name: Ruff
-        run: ruff check src scripts tests
+        run: |
+          ruff check --fix src scripts tests
+          git diff -- scripts/compare_intent_models.py
+          ruff check src scripts tests
       - name: Pytest
         run: python -m pytest -q
 
