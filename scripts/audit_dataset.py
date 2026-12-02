@@ -235,16 +235,22 @@ def main(argv=None):
     parser.add_argument("--manifest", type=Path, default=Path(DEFAULT_MANIFEST))
     parser.add_argument("--output-dir", type=Path, default=Path("reports"))
     parser.add_argument("--print-reports", action="store_true")
+    parser.add_argument("--skip-leakage", action="store_true",
+                        help="write raw-data reports only when no current intent split exists")
     args = parser.parse_args(argv)
     data = collect(args.raw, args.taxonomy)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     paths = [
         args.output_dir / "dataset_audit.md",
-        args.output_dir / "data_leakage_analysis.md",
         write_distribution(args.output_dir, data),
     ]
     paths[0].write_text(dataset_report(data), encoding="utf-8", newline="\n")
-    paths[1].write_text(leakage_report(args.manifest), encoding="utf-8", newline="\n")
+    if not args.skip_leakage:
+        leakage_path = args.output_dir / "data_leakage_analysis.md"
+        leakage_path.write_text(leakage_report(args.manifest), encoding="utf-8", newline="\n")
+        paths.insert(1, leakage_path)
+    else:
+        print("SKIPPED data_leakage_analysis.md: no current intent split requested")
     print("WROTE", ", ".join(str(path) for path in paths))
     if args.print_reports:
         for path in paths:
