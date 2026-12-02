@@ -68,10 +68,15 @@ def category_probability_matrix(intent_probabilities, classes):
     classes = [str(label) for label in classes]
     if len(classes) != len(INTENTS) or set(classes) != set(INTENTS):
         raise ValueError("Probability model must contain all 27 Bitext intents")
-    return np.asarray([
+    probabilities = np.asarray(intent_probabilities, dtype=float)
+    if probabilities.ndim != 2 or probabilities.shape[1] != len(classes):
+        raise ValueError("Intent probabilities must be a 2D matrix with one column per intent")
+    category_probabilities = np.asarray([
         list(aggregate_category_probabilities({label: float(row[i]) for i, label in enumerate(classes)}).values())
-        for row in np.asarray(intent_probabilities, dtype=float)
-    ])
+        for row in probabilities
+    ], dtype=float).reshape(-1, len(CATEGORIES))
+    # Bucket sums can drift by a few ulps; restore the probability simplex before scoring.
+    return category_probabilities / category_probabilities.sum(axis=1, keepdims=True)
 
 
 def calibration_diagnostics(model, frame, bins=10):

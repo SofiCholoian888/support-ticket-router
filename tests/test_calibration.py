@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from scripts import evaluate_calibration
+from support_router.evaluation import category_probability_matrix
 from support_router.taxonomy import DATASET_HASH, INTENTS, category_for_intent
 from support_router.utils import sha256_file
 
@@ -36,6 +37,25 @@ def test_temperature_probability_model_is_stable_for_large_scores():
     assert probabilities.shape == (1, len(INTENTS))
     assert np.isfinite(probabilities).all()
     assert np.isclose(probabilities.sum(axis=1), 1.0).all()
+
+
+def test_category_probability_matrix_normalizes_rounding_excess():
+    first_intent = INTENTS[0]
+    parent = category_for_intent(first_intent)
+    sibling = next(intent for intent in INTENTS[1:] if category_for_intent(intent) == parent)
+    probabilities = np.zeros((1, len(INTENTS)))
+    probabilities[0, INTENTS.index(first_intent)] = 0.9999999999999999
+    probabilities[0, INTENTS.index(sibling)] = 3e-16
+
+    assert probabilities.sum(axis=1)[0] > 1.0
+
+    category_probabilities = category_probability_matrix(probabilities, INTENTS)
+
+    assert np.isfinite(category_probabilities).all()
+    assert (category_probabilities >= 0.0).all()
+    assert (category_probabilities <= 1.0).all()
+    assert np.allclose(category_probabilities.sum(axis=1), 1.0)
+    assert category_probabilities.max(axis=1)[0] == 1.0
 
 
 def test_calibration_split_loader_never_reads_test_csv(tmp_path, monkeypatch):
