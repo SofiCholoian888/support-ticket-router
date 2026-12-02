@@ -1,18 +1,17 @@
-"""Frozen author-written benchmark created for the post-audit evaluation.
+"""Frozen author-written post-selection fixtures from the category project.
 
-The phrases were written from the public category definitions and the audit
-questions, before this benchmark was scored by any model. They are never used
-for fitting, calibration, threshold selection, feature choices or prompt
-engineering. The protocol is fixed in ``docs/independent_benchmark_protocol.md``.
+These records are not a blind 27-intent benchmark: the ID examples have only
+category labels, and the multi-intent cases have not had independent expert
+adjudication. They are regression fixtures and must remain labelled
+post-selection. The protocol is in ``docs/independent_intent_benchmark_protocol.md``.
 
-Two labelled modes are kept separate on purpose:
+Two category-labelled modes are kept separate:
 
 * ``natural`` - ordinary customer wording;
-* ``no_keywords`` - the same intents without the words that make Bitext easy.
+* ``no_keywords`` - wording that avoids obvious category keywords.
 
-The ``ood``, ``risk`` and ``multi`` sets are unlabelled for category prediction
-(except ``risk`` and ``multi`` which carry their own rule labels). They measure
-abstention, rule recall and split behaviour, not classification accuracy.
+The ``ood``, ``risk`` and ``multi`` sets have separate purposes; their labels
+do not turn these fixtures into a locked intent evaluation set.
 """
 from __future__ import annotations
 
@@ -20,6 +19,8 @@ import hashlib
 import json
 
 import pandas as pd
+
+from .taxonomy import INTENT_TO_CATEGORY
 
 VERSION = "independent-v1-2026-11-23"
 
@@ -238,10 +239,10 @@ RISK = [
 MULTI = [
     ("I need a new password and an invoice for last month.",
      "recover_password get_invoice"),
-    ("Please cancel my order and update my card.",
-     "cancel_order change_payment_method"),
-    ("My payment failed and I also want to unsubscribe from the newsletter.",
-     "payment_issue unsubscribe_newsletter"),
+    ("Please cancel my order and tell me which payment methods you accept.",
+     "cancel_order check_payment_methods"),
+    ("My payment failed, and I also want to sign up for the newsletter.",
+     "payment_issue newsletter_subscription"),
     ("Where is my parcel, and can you also change my address?",
      "track_order change_shipping_address"),
     ("I want a refund and a copy of my invoice.",
@@ -296,7 +297,15 @@ def risk_frame():
 def multi_frame():
     frame = pd.DataFrame(MULTI, columns=["text", "expected_intents"])
     frame.insert(0, "id", range(1, len(frame) + 1))
-    frame["role"] = "independent_multi_request"
+    frame["expected_categories"] = frame["expected_intents"].map(
+        lambda raw: " ".join(INTENT_TO_CATEGORY[intent] for intent in raw.split())
+    )
+    frame["source_type"] = "author_written"
+    frame["difficulty"] = "multi_intent"
+    frame["generation_method"] = "manual_authoring_from_taxonomy_and_audit_questions"
+    frame["annotation_status"] = "post_selection_single_author_pending_independent_review"
+    frame["split"] = "post_selection_development"
+    frame["role"] = "post_selection_multi_intent_regression"
     frame["used_for_training"] = False
     return frame
 

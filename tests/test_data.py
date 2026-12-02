@@ -1,9 +1,10 @@
+import csv
 from pathlib import Path
 
 import pandas as pd
 
 from support_router.data import clean_frame
-from support_router.taxonomy import CATEGORIES, DATASET_HASH, INTENTS
+from support_router.taxonomy import CATEGORIES, DATASET_HASH, INTENT_TO_CATEGORY, INTENTS
 from support_router.utils import sha256_file
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,4 +21,21 @@ def test_source_dataset_identity_and_label_space():
     assert set(frame.category) == set(CATEGORIES)
     assert len(short) == info["short_rows_retained"]
     assert info["deduplicated_rows"] == 1_834
+
+
+def test_multi_intent_examples_use_only_original_bitext_intents():
+    path = ROOT / "data/eval/independent_multi.csv"
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert rows
+    for row in rows:
+        intents = row["expected_intents"].split()
+        categories = row["expected_categories"].split()
+        assert len(intents) >= 2
+        assert set(intents) <= set(INTENTS)
+        assert len(set(intents)) == len(intents)
+        assert categories == [INTENT_TO_CATEGORY[intent] for intent in intents]
+        assert row["source_type"] == "author_written"
+        assert row["split"] == "post_selection_development"
+        assert "pending_independent_review" in row["annotation_status"]
 

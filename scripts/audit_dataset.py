@@ -10,7 +10,6 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-
 DEFAULT_RAW = "data/raw/20000-Utterances-Training-dataset-for-chatbots-virtual-assistant-Bitext-sample.csv"
 DEFAULT_TAXONOMY = "data/metadata/bitext_taxonomy.json"
 DEFAULT_MANIFEST = "data/processed/intent_v1/split_manifest.json"
