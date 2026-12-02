@@ -49,6 +49,8 @@ jobs:
         run: python scripts/prepare_data.py --verify
       - name: Generate dataset and leakage reports
         run: python scripts/audit_dataset.py --print-reports
+      - name: Compare intent models on fixed validation split
+        run: python scripts/compare_intent_models.py --print-csv
 
   full-ml:
     name: Full ML diagnostics (optional)
@@ -67,6 +69,7 @@ jobs:
           pip install -e ".[api,demo,semantic,notebook,dev]"
       - name: Verify data and release identity
         run: |
+          python scripts/prepare_data.py --rebuild --allow-new-manifest
           python scripts/prepare_data.py --verify
           python scripts/release_manifest.py --verify
       - name: Run full test suite

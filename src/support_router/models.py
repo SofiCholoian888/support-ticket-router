@@ -33,6 +33,9 @@ def make_model(name="lr_word (baseline)", seed=SEED):
             ("w", word),
             ("c", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2,
                                   max_features=50000, lowercase=False, sublinear_tf=True))])
+    elif name == "linsvc_char_C1":
+        feat = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2,
+                               max_features=50000, lowercase=False, sublinear_tf=True)
     if name.startswith("lr_") or name == "semantic_lr_C1":
         clf = LogisticRegression(max_iter=2000, class_weight="balanced", random_state=seed,
                                  solver="lbfgs")
@@ -47,6 +50,7 @@ def make_model(name="lr_word (baseline)", seed=SEED):
         clf = LinearSVC(C=1.,class_weight='balanced',dual='auto',max_iter=10000,random_state=seed)
     else:
         c = {"linsvc_w_C0.5": .5, "linsvc_w_C1": 1., "linsvc_w_C3": 3.,
+             "linsvc_char_C1": 1.,
              "linsvc_wc_C1": 1.}[name]
         clf = LinearSVC(C=c, class_weight="balanced", dual="auto", max_iter=10000,
                         random_state=seed)
@@ -54,7 +58,7 @@ def make_model(name="lr_word (baseline)", seed=SEED):
                      ("features", feat), ("clf", clf)])
 
 CONFIG_NAMES = ["lr_word (baseline)", "sgd_w_a1e-4", "sgd_w_a5e-5", "sgd_w_a2e-5",
-                "linsvc_w_C0.5", "linsvc_w_C1", "linsvc_w_C3", "linsvc_wc_C1",
+                "linsvc_w_C0.5", "linsvc_w_C1", "linsvc_w_C3", "linsvc_char_C1", "linsvc_wc_C1",
                 "semantic_lr_C1", "semantic_svc_C1"]
 
 def fit_model(name, frame):
