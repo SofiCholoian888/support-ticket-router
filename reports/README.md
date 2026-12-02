@@ -21,4 +21,4 @@
 
 `intent_model_comparison.csv` и `intent_per_class_validation.csv` генерируются runner-ом на одном фиксированном validation split; код и правила выбора описаны в [model_selection.md](../docs/model_selection.md). Таблица не читает blind test; natural/no-keywords intent-показатели остаются пустыми без соответствующей разметки. Отчёты с результатами должны содержать идентификаторы и хеши набора/разбиения. Авторские или синтетические примеры должны явно маркироваться и не называться реальными обращениями.
 
-Calibration, OOD, multi-intent, cost-sensitive, performance и final benchmark будут добавлены отдельными отчётами следующих фаз. Старые файлы не перезаписываются новой метрикой.
+Новые результаты intent-модели сохранены в `intent_model_comparison.csv` и `intent_per_class_validation.csv` из CI run #27; калибровка сохранена в `intent_calibration.md` и `intent_calibration_comparison.csv`. Ограничения latency измерений и недостающие p99/throughput/memory приведены в `performance_benchmark.md`. Отчёты OOD, multi-intent, cost-sensitive и final hierarchical benchmark ещё предстоит подготовить. Старые файлы не перезаписываются новой метрикой.
