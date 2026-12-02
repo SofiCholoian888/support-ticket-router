@@ -73,13 +73,13 @@
 
 ### Multi-intent
 
-Основная модель интенты не предсказывает. Дополнительный режим в [`multiple_requests.py`](../src/support_router/multiple_requests.py#L23-L55) использует вручную заданные регулярные выражения и покрывает только часть исходных меток. Кроме того, в нём появились несуществующие в Bitext имена: `recover_account`, `change_payment_method`, `invoice_issue`, `subscribe_newsletter`, `unsubscribe_newsletter`. Два последних примера также используются как ожидаемые метки в [`independent_multi.csv`](../data/eval/independent_multi.csv). Например, правило для «set up address» возвращает `change_shipping_address`, хотя в Bitext это отдельный интент `set_up_shipping_address`; обращение в customer service может быть сведено к `contact_human_agent`.
+Основная модель интенты не предсказывает. Дополнительный режим в [`multiple_requests.py`](../src/support_router/multiple_requests.py#L23-L55) использует вручную заданные регулярные выражения и покрывает только часть исходных меток. Кроме того, в нём появились несуществующие в Bitext имена: `recover_account`, `change_payment_method`, `invoice_issue`, `subscribe_newsletter`, `unsubscribe_newsletter`. В [`independent_multi.csv`](../data/eval/independent_multi.csv) как ожидаемые метки используются, в частности, `change_payment_method` и `unsubscribe_newsletter`. Например, правило для «set up address» возвращает `change_shipping_address`, хотя в Bitext это отдельный интент `set_up_shipping_address`; обращение в customer service может быть сведено к `contact_human_agent`.
 
 В текущем multi-intent отчёте — 12 авторских примеров, 9 точных совпадений (75%), precision 1.00 и recall 0.75. Это полезная проверка конкретных правил, но не доказательство качества распознавания нескольких интентов в общем потоке и не оценка на 27 исходных классах.
 
 ### Queue-логика
 
-Поиск `queue|очеред` выполнен по 76 текстовым файлам, изменённым в этой ветке относительно `main`; совпадения найдены в 37 файлах. Это не логика только интерфейса: она встроена в core, API, конфигурацию, оценку, обратную связь, мониторинг, тесты и сохранённые отчёты.
+Поиск `queue|очеред` выполнен по 76 текстовым файлам, изменённым в этой ветке относительно `main`, до добавления этого отчёта и плана; совпадения найдены в 37 файлах. Это не логика только интерфейса: она встроена в core, API, конфигурацию, оценку, обратную связь, мониторинг, тесты и сохранённые отчёты.
 
 - **Runtime и API:** `src/support_router/config.py`, `routing.py`, `business.py`, `cascade.py`, `multiple_requests.py`, `api.py`, `evaluation.py`, `feedback.py`, `monitoring.py`, `reporting.py`, `__init__.py`, `app.py`, `scripts/benchmark_review.py`.
 - **Документация и ноутбук:** `README.md`, `docs/api.md`, `docs/architecture.md`, `docs/audit_change_map.md`, `docs/business_policy.md`, `docs/evaluation_protocol.md`, `docs/runbook.md`, `notebooks/Этапы_1-12_Colab.ipynb`, `pyproject.toml`.
