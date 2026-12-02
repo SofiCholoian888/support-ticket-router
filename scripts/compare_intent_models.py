@@ -22,8 +22,8 @@ from threadpoolctl import threadpool_limits
 
 from support_router.evaluation import hierarchical_metrics
 from support_router.models import fit_model
-from support_router.semantic_encoder import encode_uncached
 from support_router.paths import encoder_dir, project_root
+from support_router.semantic_encoder import encode_uncached
 from support_router.taxonomy import DATASET_HASH, INTENT_TO_CATEGORY, INTENTS
 from support_router.text import preprocess_batch
 from support_router.train import DEFAULT_RAW
