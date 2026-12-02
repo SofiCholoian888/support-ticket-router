@@ -7,7 +7,7 @@
 - The Bitext dataset is synthetic/template-generated and does not establish performance on real customer messages.
 - There is no independent, locked external benchmark. The author-created fixtures are development checks and were added after model selection.
 - The phase-4 candidate is provisional. Validation results are for development decisions and must not be presented as independent evidence. Keep the blind test unopened until the model, preprocessing, thresholds, and evaluation plan are frozen.
-- The cache-hot MiniLM timing and incomplete artifact-size measurements from the earlier comparison are invalid for model selection.
+- The earlier cache-hot MiniLM timings and incomplete artifact sizes were invalid for selection; CI run #27 replaced them with uncached single-text timing and a size that includes pinned encoder assets. Those hosted-runner measurements remain unsuitable as production SLOs.
 
 ## Safe use today
 

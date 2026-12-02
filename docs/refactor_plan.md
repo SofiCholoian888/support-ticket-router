@@ -2,7 +2,7 @@
 
 **Рабочая ветка:** `codex/router-review-fixes`  
 **Основа:** исходный Bitext Sample Pre-built Customer Support Dataset for English, проверенный SHA-256 `19a3031d649ce432202acd807630b1b52884507185f32832d58714f3fac7d82b`.  
-**Текущий статус:** фазы 1–2 завершены; фаза 3 частично завершена, поскольку независимая intent-разметка ещё не создана; сравнение моделей на Bitext validation завершено в CI #27, групповая bootstrap-оценка, reliability-отчёты и итоговые документы добавлены в рабочую ветку. Фазы 5–7 частично завершены: пороги не валидированы, independent locked benchmark и production-показатели отсутствуют. См. [аудит таксономии](../reports/taxonomy_audit.md), [протокол независимого intent benchmark](independent_intent_benchmark_protocol.md) и [протокол выбора модели](model_selection.md).
+**Текущий статус:** фазы 1–2 завершены; фаза 3 частично завершена, поскольку независимая intent-разметка ещё не создана; сравнение моделей на Bitext validation завершено в CI #27, а bootstrap и reliability runner дополнительно прошли CI #29. Фазы 5–7 частично завершены: автоматические пороги не валидированы, independent locked benchmark и production-показатели отсутствуют. См. [аудит таксономии](../reports/taxonomy_audit.md), [протокол независимого intent benchmark](independent_intent_benchmark_protocol.md) и [протокол выбора модели](model_selection.md).
 
 ## Общие правила
 
@@ -29,10 +29,10 @@
 ## Текущие заметки
 
 - Фаза 7: финальный hierarchical benchmark, русский итоговый отчёт и руководство презентации добавлены. Проект не объявляется production-ready из-за отсутствия независимой intent-разметки и иных незакрытых критериев.
-- Фаза 6 частично завершена: локально Ruff чистый, pytest 53 passed; CI текущего изменения ещё должен пройти. Схема API, Gradio и релизные проверки описаны существующими протоколами.
+- Фаза 6 частично завершена: CI #29 успешно прошёл Ruff, pytest и data/release workflow. p99, throughput, cold-load, CPU и peak memory на кандидата не измерены; схема API и Gradio документированы.
 - Фаза 2 прошла Ruff и pytest в GitHub Actions (34 теста). Исправлены обнаруженные несоответствия multi-intent меток исходной таксономии.
 - Для фазы 3 аудит и group split воспроизводятся в CI; independent intent annotations для 27 классов и независимый locked test отсутствуют. Авторские natural/no-keywords данные размечены только категориями.
-- Для фазы 4 CI #27 сравнил 14 кандидатов на общем Bitext validation split; выбрана char TF-IDF LinearSVC как более простая модель в tie band. Runner дополнен 1 000-кратным group bootstrap по 547 validation-группам, paired-сравнением и confusion matrix. Интервалы описывают только синтетический validation и не доказывают независимое превосходство.
+- Для фазы 4 CI #27 сравнил 14 кандидатов на общем Bitext validation split; выбрана char TF-IDF LinearSVC как более простой кандидат в tie band. CI #29 успешно сгенерировал 1 000-кратный group bootstrap по 547 validation-группам, paired-сравнение и confusion matrix. Интервалы относятся только к синтетическому validation.
 - Performance benchmark содержит p50/p95 и размер артефактов одного CI runner; p99, throughput, cold-load, CPU и peak memory не измерены. Публичное сравнение Bitext вынесено отдельно; результаты разных задач не смешиваются.
-- В локальной среде для проверки используется Python 3.11; official Actions workflow также закреплён на Python 3.11. После новых изменений ожидается CI запуск на ветке.
+- В локальной среде для проверки используется Python 3.11; official Actions workflow закреплён на Python 3.11. CI #29 на текущем наборе изменений прошёл успешно.
 - Фаза 5: калибровка и отчёты OOD, multi-intent, risk, cost-sensitive и cascade добавлены. Все авторские проверки post-selection; multi-intent exact-set 5/12; cost matrix отсутствует, автоматические пороги не VALIDATED, каскад не выбран.

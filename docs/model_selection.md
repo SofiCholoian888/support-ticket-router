@@ -23,7 +23,7 @@ The runner does not currently fine-tune DistilBERT/BERT/ModernBERT or compare MP
 
 ## Uncertainty estimates
 
-The comparison runner also writes `reports/intent_bootstrap_validation.csv` and `reports/intent_confusion_matrix.csv`. Confidence intervals resample the 547 validation groups together (1,000 replicates, fixed seed); paired delta intervals use the same group draws for every candidate and compare each candidate with `linsvc_char_C1`. They describe uncertainty only within this synthetic validation split and use no multiple-comparison correction. A non-zero interval is not evidence of generalization to real support traffic.
+The comparison runner also writes `reports/intent_bootstrap_validation.csv` and `reports/intent_confusion_matrix.csv`. Confidence intervals resample the 547 validation groups together (1,000 replicates, fixed seed); paired delta intervals use the same group draws for every candidate and compare each candidate with `linsvc_char_C1`. The runner and these outputs passed [CI run #29](https://github.com/SofiCholoian888/support-ticket-router/actions/runs/46968329940). They describe uncertainty only within this synthetic validation split and use no multiple-comparison correction. A non-zero interval is not evidence of generalization to real support traffic.
 
 ## Selection rule
 

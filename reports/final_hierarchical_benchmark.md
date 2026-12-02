@@ -4,6 +4,8 @@
 
 Основная таблица моделей относится к очищенному синтетическому Bitext Sample 2020 и одному групповому разбиению: 11 749 строк train, 2 418 calibration и 2 411 validation. SHA-256 исходного CSV — `19a3031d649ce432202acd807630b1b52884507185f32832d58714f3fac7d82b`; хеши split сохранены в `intent_model_comparison.csv` и отчёте калибровки. Validation использовался для сравнения и потому не является независимым финальным тестом. Locked `test.csv` не открывался.
 
+Runner сравнения, bootstrap и reliability-отчётов прошёл [CI run #29](https://github.com/SofiCholoian888/support-ticket-router/actions/runs/46968329940).
+
 Confidence intervals рассчитаны кластерным bootstrap по 547 validation-группам, 1 000 повторов, seed 42; целые группы похожих формулировок выбирались совместно. Таблица `intent_bootstrap_validation.csv` содержит percentile 95% интервалы для accuracy и macro-F1 и paired-разницу каждого кандидата относительно заранее выбранного `linsvc_char_C1`. Эти интервалы описывают только данное синтетическое validation-разбиение. Они не исправлены на множественные сравнения и не являются доказательством качества на реальных обращениях.
 
 ## Сравнение моделей на Bitext validation
