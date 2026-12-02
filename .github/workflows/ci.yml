@@ -47,6 +47,8 @@ jobs:
         run: python scripts/prepare_data.py --rebuild --allow-new-manifest
       - name: Verify the split from its manifest
         run: python scripts/prepare_data.py --verify
+      - name: Generate dataset and leakage reports
+        run: python scripts/audit_dataset.py --print-reports
 
   full-ml:
     name: Full ML diagnostics (optional)
