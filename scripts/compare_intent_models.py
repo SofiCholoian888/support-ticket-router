@@ -23,7 +23,7 @@ from threadpoolctl import threadpool_limits
 from support_router.evaluation import hierarchical_metrics
 from support_router.models import fit_model
 from support_router.paths import encoder_dir, project_root
-from support_router.taxonomy import DATASET_HASH, INTENTS, INTENT_TO_CATEGORY
+from support_router.taxonomy import DATASET_HASH, INTENT_TO_CATEGORY, INTENTS
 from support_router.text import preprocess_batch
 from support_router.train import DEFAULT_RAW
 from support_router.utils import sha256_file
@@ -129,8 +129,8 @@ def _result_row(*, name: str, architecture: str, representation: str, train: pd.
         "model_name": name,
         "architecture": architecture,
         "representation": representation,
-        "training_data": f"intent_v1/train ({len(train)} rows)",
-        "split_strategy": manifest["grouping"]["method"],
+        "training_data": f"Bitext {DATASET_HASH}; train rows={len(train)}; train split sha256={manifest['splits']['train']['sha256']}",
+        "split_strategy": f"{manifest['grouping']['method']}; views={json.dumps(manifest['grouping']['views'], sort_keys=True)}",
         "experiment_id": hashlib.sha256(
             f"{name}|{manifest['splits']['train']['sha256']}|{manifest['splits']['val']['sha256']}".encode()
         ).hexdigest()[:16],
