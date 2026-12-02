@@ -192,7 +192,7 @@ def leakage_report(manifest_path: Path) -> str:
 
 The split builder removes duplicate normalized texts first, creates lexical connected components, then keeps each whole component in one partition. It searches 96 seeded group holdouts and chooses the split with best intent-count and size balance; the test set is held out before development and calibration splits. Grouping is a split-construction heuristic only and is not used as a model feature.
 
- - Dataset SHA-256: `{manifest.get('dataset_sha256', 'not recorded')}`; taxonomy version: `{manifest.get('taxonomy_version', 'not recorded')}`.
+- Dataset SHA-256: `{manifest.get('dataset_sha256', 'not recorded')}`; taxonomy version: `{manifest.get('taxonomy_version', 'not recorded')}`.
 - Raw CSV SHA-256: `{manifest['raw_sha256']}`; split-manifest file SHA-256: `{manifest_file_hash}`.
 - Group method: `{grouping['method']}`; thresholds: {json.dumps(grouping['views'], sort_keys=True)}.
 - Groups: {grouping['n_groups']:,}; largest group: {grouping['largest_group']:,} ({grouping['largest_fraction']:.2%} of cleaned rows); median group size {diagnostics['size_median']}, p95 {diagnostics['size_p95']}.
