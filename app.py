@@ -20,6 +20,7 @@ from support_router.feedback import (  # noqa: E402
     append_feedback,
     make_triage_feedback_event,
 )
+from support_router.intake_filter import CLARIFICATION_PROMPT, CLARIFY, FORWARD, load_intake_filter  # noqa: E402
 from support_router.taxonomy import INTENTS  # noqa: E402
 from support_router.text import text_id  # noqa: E402
 
@@ -151,6 +152,31 @@ def build_ui(model, metadata, feedback_path=None):
                        decision, labels, safe_text, message], api_visibility="private")
             save.click(save_review, inputs=[review_state, decision, labels, reviewer, safe_text, text],
                        outputs=[review_state, message], api_visibility="private", concurrency_limit=1)
+        with gr.Accordion("Входной фильтр", open=False):
+            gr.Markdown("Проверка до выбора интента. Форма показывает решение фильтра в режиме симуляции.")
+            intake_text = gr.Textbox(lines=3, max_length=MAX_TEXT_CHARS, label="Новое сообщение",
+                                     placeholder="Напишите сообщение на английском")
+            gr.Examples(examples=[["Where is my refund?"], ["???"], [
+                "Congratulations! You've won a cash prize. Claim now at https://example.com/win"
+            ]], inputs=intake_text)
+            open_ticket = gr.Checkbox(label="Обращение уже открыто")
+            clarified = gr.Checkbox(label="Уточнение уже запрошено")
+            intake_submit = gr.Button("Проверить сообщение")
+            intake_output = gr.JSON(label="Результат входной проверки")
+
+            def preview_intake(text, existing, attempted):
+                filter_ = load_intake_filter()
+                result = filter_.decide(text, open_ticket=existing, clarification_attempted=attempted)
+                return {
+                    "action": result.action,
+                    "reason": result.reason,
+                    "score": result.score,
+                    "clarification_prompt": CLARIFICATION_PROMPT if result.action == CLARIFY else None,
+                    "routing": run(text) if result.action == FORWARD else None,
+                }
+
+            intake_submit.click(preview_intake, inputs=[intake_text, open_ticket, clarified],
+                                outputs=intake_output, api_name="preview_intake")
     return demo
 
 

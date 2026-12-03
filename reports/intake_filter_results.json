@@ -1,0 +1,88 @@
+{
+  "model_id": "intake-tfidf-logreg-v1-b05ae7ff0d49",
+  "sha256": "b05ae7ff0d49b2f6afddc394531388b837adfe79947d3c4fd54791d6e59f858d",
+  "threshold": 0.95,
+  "sources": {
+    "sms.zip": {
+      "url": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+      "sha256": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3"
+    },
+    "youtube.zip": {
+      "url": "https://archive.ics.uci.edu/static/public/380/youtube+spam+collection.zip",
+      "sha256": "bd6182891adb3cfc8334b82c062176dfbebc563bf0ba07e31c2645f916865a0a"
+    },
+    "banking.csv": {
+      "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/test.csv",
+      "sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d"
+    }
+  },
+  "abcd_sha256": {
+    "train": "141396a1088284bee1490d878141216eeaee206a80988c3047b9de7d91b4762c",
+    "dev": "63aa81e09067e8813458d9ef6e48b7a60917e92fd1cc6a6814e202d420875df0",
+    "test": "38b2f4639fe4177d9e59bdd920f39eff277dd28e7da7ac1ecaacbc5318b50d87"
+  },
+  "train_counts": {
+    "sms_spam": 438,
+    "sms_non_spam": 3188,
+    "abcd": 851,
+    "youtube_spam": 287,
+    "youtube_non_spam": 324
+  },
+  "threshold_dev": {
+    "spam": 211,
+    "non_spam": 937,
+    "spam_quarantined": 47,
+    "non_spam_quarantined": 0,
+    "non_spam_clarified": 0,
+    "spam_clarified": 0,
+    "quarantine_precision": 1.0,
+    "quarantine_recall": 0.22274881516587677
+  },
+  "test": {
+    "sms": {
+      "spam": 79,
+      "non_spam": 708,
+      "spam_quarantined": 14,
+      "non_spam_quarantined": 0,
+      "non_spam_clarified": 0,
+      "spam_clarified": 0,
+      "quarantine_precision": 1.0,
+      "quarantine_recall": 0.17721518987341772
+    },
+    "abcd": {
+      "spam": 0,
+      "non_spam": 184,
+      "spam_quarantined": 0,
+      "non_spam_quarantined": 0,
+      "non_spam_clarified": 0,
+      "spam_clarified": 0,
+      "quarantine_precision": null,
+      "quarantine_recall": null
+    },
+    "banking77": {
+      "spam": 0,
+      "non_spam": 3079,
+      "spam_quarantined": 0,
+      "non_spam_quarantined": 0,
+      "non_spam_clarified": 0,
+      "spam_clarified": 0,
+      "quarantine_precision": null,
+      "quarantine_recall": null
+    },
+    "youtube_heldout_videos": {
+      "spam": 350,
+      "non_spam": 370,
+      "spam_quarantined": 71,
+      "non_spam_quarantined": 0,
+      "non_spam_clarified": 3,
+      "spam_clarified": 0,
+      "quarantine_precision": 1.0,
+      "quarantine_recall": 0.20285714285714285
+    }
+  },
+  "authored_checks": {
+    "CLARIFY_as_CLARIFY": 4,
+    "FORWARD_as_FORWARD": 11,
+    "QUARANTINE_as_QUARANTINE": 2
+  }
+}

@@ -5,6 +5,7 @@ import argparse
 import json
 import logging
 import os
+import sqlite3
 import time
 from contextlib import asynccontextmanager
 
@@ -16,6 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .artifacts import load_bundle
 from .classification import classify_batch, classify_text_multi
 from .config import VERSION
+from .intake import IntakeConflict, IntakeGate
 from .monitoring import ClassifierMetrics
 from .paths import models_dir
 from .taxonomy import CATEGORIES, DATASET_ID, TAXONOMY_VERSION
@@ -23,7 +25,7 @@ from .taxonomy import CATEGORIES, DATASET_ID, TAXONOMY_VERSION
 MAX_TEXT_CHARS = int(os.environ.get("ROUTER_MAX_TEXT_CHARS", "5000"))
 MAX_BATCH = int(os.environ.get("ROUTER_MAX_BATCH", "100"))
 KNOWN_ENDPOINTS = {"/", "/health", "/ready", "/metrics", "/v1/model",
-                   "/v1/classify", "/v1/classify/batch", "/docs", "/openapi.json"}
+                   "/v1/classify", "/v1/classify/batch", "/v1/intake", "/docs", "/openapi.json"}
 
 log = logging.getLogger("support_router.api")
 if not log.handlers:
@@ -41,6 +43,11 @@ class ClassificationIn(BaseModel):
                                    pattern=r"^[A-Za-z0-9_.:-]+$")
 
 
+class IntakeIn(ClassificationIn):
+    open_ticket: bool = Field(default=False, strict=True)
+    clarification_attempted: bool = Field(default=False, strict=True)
+
+
 class BatchIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     items: list[ClassificationIn] = Field(min_length=1, max_length=MAX_BATCH)
@@ -51,7 +58,7 @@ def _json_log(event: str, **fields) -> None:
     log.info(json.dumps({"event": event, **fields}, ensure_ascii=False, default=str))
 
 
-def create_app(models_directory=None, registry=None, *, model=None, metadata=None) -> FastAPI:
+def create_app(models_directory=None, registry=None, *, model=None, metadata=None, intake_gate=None) -> FastAPI:
     state = {"model": model, "meta": metadata, "error": None if model is not None else "model is not loaded yet"}
     metrics = ClassifierMetrics(registry)
 
@@ -75,6 +82,7 @@ def create_app(models_directory=None, registry=None, *, model=None, metadata=Non
     @asynccontextmanager
     async def lifespan(_app):
         load_model()
+        _app.state.intake_gate = intake_gate if intake_gate is not None else IntakeGate.from_environment()
         yield
 
     app = FastAPI(
@@ -131,6 +139,27 @@ def create_app(models_directory=None, registry=None, *, model=None, metadata=Non
                 "dataset_id": DATASET_ID, "taxonomy_version": TAXONOMY_VERSION,
                 "intents": list(state["model"].classes_), "categories": list(CATEGORIES),
                 "target_column": "intent", "evaluation": meta.get("validation", meta.get("test"))}
+
+    @app.post("/v1/intake")
+    def intake(payload: IntakeIn, request: Request):
+        if state["model"] is None:
+            return JSONResponse(status_code=503, content={"status": "not_ready", "reason": state["error"]})
+        try:
+            decision = request.app.state.intake_gate.assess(
+                payload.text, request_id=payload.request_id, open_ticket=payload.open_ticket,
+                clarification_attempted=payload.clarification_attempted,
+            )
+        except IntakeConflict:
+            return JSONResponse(status_code=409, content={"detail": "request_id is already in use"})
+        except (OSError, sqlite3.Error):
+            _json_log("intake_quarantine_unavailable")
+            return JSONResponse(status_code=503, content={"detail": "Intake storage unavailable. Retry."})
+        metrics.observe_intake(decision)
+        routing = None
+        if decision["forward_to_operator"]:
+            routing = classify_text_multi(payload.text, state["model"])
+            metrics.observe_classification(routing, len(payload.text))
+        return {"request_id": payload.request_id, **decision, "routing": routing}
 
     @app.post("/v1/classify")
     def classify(payload: ClassificationIn):

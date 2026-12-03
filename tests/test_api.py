@@ -88,3 +88,88 @@ def test_empty_text_returns_reviewable_invalid_input():
         body = c.post("/v1/classify", json={"text": ""}).json()
         assert body["status"] == "INVALID_INPUT"
         assert body["review_required"] is True
+
+
+SPAM_MESSAGE = "Congratulations! You've won a cash prize. Claim now at https://example.com/win"
+
+
+def test_intake_shadow_logs_the_recommendation_and_keeps_routing():
+    with client() as c:
+        response = c.post("/v1/intake", json={"text": SPAM_MESSAGE, "request_id": "shadow-1"})
+        assert response.status_code == 200, response.text
+        result = response.json()
+        assert result["mode"] == "shadow"
+        assert result["action"] == "FORWARD"
+        assert result["proposed_action"] == "QUARANTINE"
+        assert result["routing"] is not None
+        assert result["quarantine_id"] is None
+        metrics = c.get("/metrics").text
+        assert 'proposed_action="QUARANTINE"' in metrics
+        assert "shadow-1" not in metrics
+        assert SPAM_MESSAGE not in response.text
+
+
+def test_intake_enforces_context_and_quarantines_until_released(tmp_path):
+    from support_router.intake import IntakeGate
+    from support_router.intake_filter import load_intake_filter
+    from support_router.quarantine import Quarantine
+
+    database = tmp_path / "quarantine.sqlite"
+    store = Quarantine(database)
+    gate = IntakeGate(load_intake_filter(), "enforce", store)
+    app = create_app(model=ApiModel(), intake_gate=gate)
+    with TestClient(app) as c:
+        for text in ("", "???", "asdfgh"):
+            clarified = c.post("/v1/intake", json={"text": text}).json()
+            assert clarified["action"] == "CLARIFY"
+            assert clarified["clarification_prompt"]
+            assert clarified["routing"] is None
+        for request in (
+            {"text": "???", "open_ticket": True},
+            {"text": "???", "clarification_attempted": True},
+            {"text": SPAM_MESSAGE, "open_ticket": True},
+            {"text": "I received a scam text asking me to claim a prize at https://example.com"},
+            {"text": "My promo code doesn’t work"},
+            {"text": "refund"},
+        ):
+            forwarded = c.post("/v1/intake", json=request).json()
+            assert forwarded["action"] == "FORWARD", request
+            assert forwarded["routing"] is not None, request
+        payload = {"text": SPAM_MESSAGE, "request_id": "spam-1"}
+        held = c.post("/v1/intake", json=payload).json()
+        entry_id = held["quarantine_id"]
+        assert held["action"] == "QUARANTINE"
+        assert held["forward_to_operator"] is False
+        assert held["routing"] is None
+        assert c.post("/v1/intake", json=payload).json() == held
+        assert c.post("/v1/intake", json={**payload, "text": "Where is my refund?"}).status_code == 409
+        reopened = Quarantine(database)
+        assert len(reopened.list()) == 1 and "text" not in reopened.list()[0].keys()
+        restored = dict(reopened.release(entry_id))
+        assert restored["text"] == SPAM_MESSAGE
+        assert dict(reopened.release(entry_id)) == restored
+        assert len(reopened.list(released=True)) == 1
+        released = c.post("/v1/intake", json=payload).json()
+        assert released["action"] == "FORWARD"
+        assert released["reason"] == "released_from_quarantine"
+        assert released["routing"] is not None
+
+
+def test_intake_storage_failure_requests_retry(tmp_path, monkeypatch):
+    import sqlite3
+
+    from support_router.intake import IntakeGate
+    from support_router.intake_filter import load_intake_filter
+    from support_router.quarantine import Quarantine
+
+    gate = IntakeGate(load_intake_filter(), "enforce", Quarantine(tmp_path / "quarantine.sqlite"))
+
+    def unavailable(**kwargs):
+        raise sqlite3.OperationalError("disk full")
+
+    monkeypatch.setattr(gate.quarantine, "hold", unavailable)
+    with TestClient(create_app(model=ApiModel(), intake_gate=gate)) as c:
+        response = c.post("/v1/intake", json={"text": SPAM_MESSAGE})
+        assert response.status_code == 503
+        assert "disk full" not in response.text
+        assert c.post("/v1/intake", json={"text": "Where is my refund?"}).json()["forward_to_operator"]

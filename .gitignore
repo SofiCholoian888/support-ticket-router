@@ -31,3 +31,6 @@ reports/server_logs/
 
 # Operator feedback is local runtime state, not a tracked artifact.
 var/feedback/
+
+# Quarantine is local runtime state.
+var/quarantine/

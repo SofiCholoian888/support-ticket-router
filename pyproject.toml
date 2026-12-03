@@ -31,6 +31,9 @@ support-router-api = "support_router.api:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+support_router = ["intake_model/*.joblib", "intake_model/*.json"]
+
 [tool.setuptools.data-files]
 "data/metadata" = ["data/metadata/bitext_taxonomy.json"]
 

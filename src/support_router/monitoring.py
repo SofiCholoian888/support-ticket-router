@@ -27,6 +27,8 @@ class ClassifierMetrics:
         self.confidence = Histogram("classifier_intent_confidence", "Top intent probability", buckets=SCORE_BUCKETS, registry=r)
         self.text_length = Histogram("classifier_input_length_chars", "Input length in characters",
                                      buckets=LENGTH_BUCKETS, registry=r)
+        self.intake = Counter("classifier_intake_actions", "Intake actions and recommendations",
+                              ["mode", "action", "proposed_action", "reason"], registry=r)
         self.model_loaded = Gauge("classifier_model_loaded", "1 when a verified model is loaded", registry=r)
         self.model_info = Gauge("classifier_model_info", "Loaded model identity", ["model_id", "model_name"], registry=r)
 
@@ -56,6 +58,9 @@ class ClassifierMetrics:
             self.risk_flags.labels(flag).inc()
         for reason in result.get("reason_codes", []):
             self.reasons.labels(reason).inc()
+
+    def observe_intake(self, decision):
+        self.intake.labels(decision["mode"], decision["action"], decision["proposed_action"], decision["reason"]).inc()
 
     def set_model(self, meta):
         self.model_loaded.set(1)
