@@ -24,6 +24,12 @@
 
 Для новых сообщений есть отдельный фильтр спама и запросов с недостаточным контекстом. Его можно проверить в Gradio. API по умолчанию работает в теневом режиме. [Данные, результаты и подключение](docs/intake_filter.md) · [Ноутбук для проверки фильтра](notebooks/Intake_Filter_Colab.ipynb)
 
+## Демо в Gradio
+
+Запустите одну ячейку в Colab. Она загрузит готовую модель и запустит Gradio 6.0. Для показа преподавателю скопируйте полученную ссылку `gradio.live` и оставьте среду Colab подключённой. [Открыть запуск демо в Colab](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/108810070f5db43d8306897907c30fe79f9bb335/notebooks/Demo_Gradio_Colab.ipynb)
+
+Из локального клона интерфейс с готовой моделью запускается командой `python app.py --models models/colab --share` после установки `pip install -e ".[demo,semantic]"`. Ссылка появится в терминале.
+
 ## Быстрый старт
 
 Требуется Python 3.11 или новее.
