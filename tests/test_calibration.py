@@ -9,6 +9,7 @@ import pandas as pd
 
 from scripts import evaluate_calibration
 from support_router.evaluation import category_probability_matrix
+from support_router.models import _nll
 from support_router.taxonomy import DATASET_HASH, INTENTS, category_for_intent
 from support_router.utils import sha256_file
 
@@ -21,7 +22,7 @@ def test_temperature_fit_does_not_worsen_calibration_nll():
     y = np.asarray([0, 1, 0, 1])
 
     assert 0.05 <= temperature <= 20.0
-    assert evaluate_calibration._nll(scores, y, temperature) <= evaluate_calibration._nll(scores, y, 1.0)
+    assert _nll(scores, y, temperature) <= _nll(scores, y, 1.0)
 
 
 def test_temperature_probability_model_is_stable_for_large_scores():

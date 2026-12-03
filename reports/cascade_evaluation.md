@@ -1,6 +1,6 @@
 # Cascade и semantic candidates
 
-Базовая модель: `linsvc_char_C1`; Bitext SHA-256: `19a3031d649ce432202acd807630b1b52884507185f32832d58714f3fac7d82b`. Train/calibration/validation: 11749/2418/2411 строк. Хеши split: train `afca20259836113a0fe5d8dd23f88431db9d880e575e622dc836ba6af1b547c8`, calibration `cdc9f9f76696b3b7789383e5dacf457c601bc0c419dd774dd1b3d0a430397d8a`, validation `bbcc0a332778f671f61533bbb172b9fc5a341a48a013fc107e59addd14103a86`. Скрипт читает train, calibration и validation; `test.csv` не открывается.
+Базовая модель: `linsvc_char_C1`, калибровка `temperature`. Bitext SHA-256: `19a3031d649ce432202acd807630b1b52884507185f32832d58714f3fac7d82b`. Train/calibration/validation: 11749/2418/2411 строк. Хеши split: train `afca20259836113a0fe5d8dd23f88431db9d880e575e622dc836ba6af1b547c8`, calibration `cdc9f9f76696b3b7789383e5dacf457c601bc0c419dd774dd1b3d0a430397d8a`, validation `bbcc0a332778f671f61533bbb172b9fc5a341a48a013fc107e59addd14103a86`. Скрипт читает train, calibration и validation; `test.csv` не открывается.
 
 В CI сравнивались отдельные direct, category-first, joint lexical и pinned MiniLM-кандидаты. В актуальном intent-пути нет составного каскада, который последовательно переключает модели.
 

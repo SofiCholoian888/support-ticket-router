@@ -1,6 +1,6 @@
 # OOD и неизвестные обращения: intent-модель
 
-Базовая модель: `linsvc_char_C1`; Bitext SHA-256: `19a3031d649ce432202acd807630b1b52884507185f32832d58714f3fac7d82b`. Train/calibration/validation: 11749/2418/2411 строк. Хеши split: train `afca20259836113a0fe5d8dd23f88431db9d880e575e622dc836ba6af1b547c8`, calibration `cdc9f9f76696b3b7789383e5dacf457c601bc0c419dd774dd1b3d0a430397d8a`, validation `bbcc0a332778f671f61533bbb172b9fc5a341a48a013fc107e59addd14103a86`. Скрипт читает train, calibration и validation; `test.csv` не открывается.
+Базовая модель: `linsvc_char_C1`, калибровка `temperature`. Bitext SHA-256: `19a3031d649ce432202acd807630b1b52884507185f32832d58714f3fac7d82b`. Train/calibration/validation: 11749/2418/2411 строк. Хеши split: train `afca20259836113a0fe5d8dd23f88431db9d880e575e622dc836ba6af1b547c8`, calibration `cdc9f9f76696b3b7789383e5dacf457c601bc0c419dd774dd1b3d0a430397d8a`, validation `bbcc0a332778f671f61533bbb172b9fc5a341a48a013fc107e59addd14103a86`. Скрипт читает train, calibration и validation; `test.csv` не открывается.
 
 ## Происхождение и протокол
 
@@ -12,11 +12,11 @@
 
 | Тема | n | OOD | MANUAL_REVIEW | Требуют review | Средняя top-label confidence | Средняя train similarity |
 |---|---:|---:|---:|---:|---:|---:|
-| app_failure | 4 | 0 | 4 | 4 | 0.320 | 0.337 |
-| gibberish | 3 | 0 | 3 | 3 | 0.182 | 0.164 |
-| off_topic | 5 | 0 | 5 | 5 | 0.533 | 0.228 |
-| other_language | 4 | 3 | 1 | 4 | 0.348 | 0.226 |
-| out_of_scope | 4 | 0 | 4 | 4 | 0.480 | 0.454 |
+| app_failure | 4 | 0 | 4 | 4 | 0.415 | 0.337 |
+| gibberish | 3 | 0 | 3 | 3 | 0.207 | 0.164 |
+| off_topic | 5 | 0 | 5 | 5 | 0.520 | 0.228 |
+| other_language | 4 | 3 | 1 | 4 | 0.384 | 0.226 |
+| out_of_scope | 4 | 0 | 4 | 4 | 0.541 | 0.454 |
 
 Всего: **20**; статусы: `MANUAL_REVIEW` 17, `OOD` 3; review_required=20/20. Автоматически классифицировано: 0/20.
 
@@ -26,8 +26,8 @@
 
 | Срез | n | Derived category accuracy | MANUAL_REVIEW | Средняя confidence | Средняя train similarity |
 |---|---:|---:|---:|---:|---:|
-| natural | 55 | 0.473 | 55 | 0.588 | 0.419 |
-| no_keywords | 55 | 0.218 | 55 | 0.548 | 0.373 |
+| natural | 55 | 0.473 | 55 | 0.622 | 0.419 |
+| no_keywords | 55 | 0.218 | 55 | 0.559 | 0.373 |
 
 ## Интерпретация и ограничения
 

@@ -42,6 +42,8 @@ def classify_csv(src, dst, model):
         prediction = result.get("classification") or {}
         intent = prediction.get("intent") or {}
         category = prediction.get("category") or {}
+        model_info = result["model"]
+        intents = prediction.get("intents", [])
         rows.append({
             "row": index,
             "intent": intent.get("label"),
@@ -52,8 +54,9 @@ def classify_csv(src, dst, model):
             "review_required": result["review_required"],
             "risk_flags": ";".join(result["risk_flags"]),
             "reason_codes": ";".join(result["reason_codes"]),
-            "model_id": result["model_id"],
-            "taxonomy_version": result["taxonomy_version"],
+            "model_id": model_info["model_id"],
+            "taxonomy_version": model_info["taxonomy_version"],
+            "intents": json.dumps(intents, ensure_ascii=False),
         })
     pd.DataFrame(rows).to_csv(dst, index=False)
     return len(rows)

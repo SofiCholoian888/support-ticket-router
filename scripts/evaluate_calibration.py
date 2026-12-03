@@ -9,19 +9,16 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import math
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import minimize_scalar
-from scipy.special import softmax
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.frozen import FrozenEstimator
 from threadpoolctl import threadpool_limits
 
 from support_router.evaluation import calibration_diagnostics, hierarchical_metrics
-from support_router.models import fit_model
+from support_router.models import TemperatureProbabilityModel, fit_model, fit_temperature
 from support_router.paths import project_root
 from support_router.taxonomy import DATASET_HASH, INTENTS, category_for_intent
 from support_router.utils import sha256_file
@@ -37,55 +34,6 @@ FIELDS = (
     "category_accuracy", "category_macro_f1", "category_log_loss",
     "category_multiclass_brier",
 )
-
-
-class TemperatureProbabilityModel:
-    """Expose softmax probabilities from a frozen multiclass margin model."""
-
-    def __init__(self, base_model, temperature: float):
-        if not math.isfinite(temperature) or temperature <= 0:
-            raise ValueError("temperature must be finite and positive")
-        self.base_model = base_model
-        self.temperature = float(temperature)
-        self.classes_ = np.asarray(base_model.classes_)
-
-    def predict_proba(self, texts):
-        scores = np.asarray(self.base_model.decision_function(list(texts)), dtype=float)
-        if scores.ndim != 2 or scores.shape[1] != len(self.classes_):
-            raise ValueError("Expected one decision score column per intent")
-        if not np.isfinite(scores).all():
-            raise ValueError("Decision scores must be finite")
-        return softmax(scores / self.temperature, axis=1)
-
-
-def _nll(scores: np.ndarray, indices: np.ndarray, temperature: float) -> float:
-    probabilities = softmax(scores / temperature, axis=1)
-    chosen = probabilities[np.arange(len(indices)), indices]
-    return float(-np.log(np.clip(chosen, 1e-15, 1.0)).mean())
-
-
-def fit_temperature(scores, labels, classes) -> float:
-    """Fit one positive scalar on calibration margins by multiclass log loss."""
-    scores = np.asarray(scores, dtype=float)
-    classes = list(map(str, classes))
-    labels = list(map(str, labels))
-    if scores.ndim != 2 or scores.shape != (len(labels), len(classes)):
-        raise ValueError("Scores must have shape (n_examples, n_classes)")
-    if not len(labels) or not np.isfinite(scores).all():
-        raise ValueError("Temperature fitting requires finite non-empty scores")
-    index = {label: i for i, label in enumerate(classes)}
-    if set(labels) - set(index):
-        raise ValueError("Calibration labels must be present in model classes")
-    y = np.asarray([index[label] for label in labels], dtype=int)
-    result = minimize_scalar(
-        lambda log_temperature: _nll(scores, y, math.exp(log_temperature)),
-        bounds=(math.log(0.05), math.log(20.0)),
-        method="bounded",
-        options={"xatol": 1e-7},
-    )
-    if not result.success or not math.isfinite(float(result.fun)):
-        raise RuntimeError("Temperature optimization did not converge")
-    return float(math.exp(result.x))
 
 
 def load_splits(processed: Path):

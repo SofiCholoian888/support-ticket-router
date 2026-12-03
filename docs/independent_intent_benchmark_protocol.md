@@ -15,6 +15,18 @@ No real, de-identified customer conversations are included. The current inventor
 
 The multi-intent fixtures use only the original 27 intents and derive each category through the taxonomy registry. Their source, split, and annotation status are recorded in the CSV. They remain `post_selection_development` because prior project reports already evaluated this family of cases.
 
+## Priority distinctions for new annotations
+
+The [ecommerce predictions](../reports/ecommerce_external_predictions.csv) identify three high-priority pairs for collecting fresh examples. Label the customer’s requested action or the issue supported by the text. If two requests can be acted on separately, retain both for multi-intent evaluation.
+
+| Pair | Annotation distinction |
+|---|---|
+| `payment_issue` / `check_payment_methods` | A failed, missing or incorrect transaction versus a question about which payment methods are available. |
+| `track_order` / `delivery_period` | Location, current state or updated ETA of an existing shipment versus a question about standard delivery time or a promised delivery window. |
+| `track_refund` / `get_refund` | Status of a refund already requested or promised versus asking for money back. |
+
+Include implicit phrasing, nearby OOD topics and pairs that are genuinely ambiguous. Use fresh origins for development, calibration and final evaluation. The already scored [public ecommerce challenge](ecommerce_external_benchmark_protocol.md) remains an archived diagnostic.
+
 ## Required record fields
 
 Every single-intent record must contain:

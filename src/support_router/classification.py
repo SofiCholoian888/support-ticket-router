@@ -141,12 +141,18 @@ def classify_text_multi(text: str, model, *, top_k: int = 5, max_intents: int = 
     """
     import re
 
-    if not isinstance(text, str):
+    if not isinstance(text, str) or len(text) > MAX_TEXT_CHARS:
         return classify_text(text, model, top_k=top_k)
+    # Split on explicit clause boundaries or a coordinated request with its own action.
+    # An unqualified "and" can instead join two objects of the same request.
     parts = re.split(
-        r"\s*(?:;|\b(?:and also|also|additionally|plus)\b|\band\s+(?="
-        r"(?:please\s+)?(?:check|track|cancel|change|update|reset|recover|return|refund|"
-        r"subscribe|unsubscribe|pay|create|send|add|remove|find|tell|show|help|fix|access)\b))\s*",
+        r"\s*(?:;|[.?!]\s+(?=(?:please|also|additionally)\b)"
+        r"|\band\s+(?=(?:(?:please|can you|could you|would you)\s+)?"
+        r"(?:check|track|cancel|change|update|reset|recover|return|refund|close|explain|file|"
+        r"subscribe|unsubscribe|pay|create|send|add|remove|find|tell|show|help|fix|access)\b)"
+        r"|\band\s+(?=(?:I (?:also )?(?:need|want)|(?:can|could|would) you)\b)"
+        r"|\band\s+also\b|(?<=[,.;!?])\s+(?:also|additionally)\b"
+        r"|\bplus\b(?=\s+(?:please|I (?:need|want)|can you)\b))\s*",
         text,
         flags=re.IGNORECASE,
     )
@@ -155,28 +161,25 @@ def classify_text_multi(text: str, model, *, top_k: int = 5, max_intents: int = 
         return classify_text(text, model, top_k=top_k)
 
     results = [classify_text(part, model, top_k=top_k) for part in parts]
-    valid = [result for result in results if result.get("classification")]
-    distinct = {result["classification"]["intent"]["label"] for result in valid}
-    if len(valid) < 2 or len(distinct) < 2:
+    if any(not result.get("classification") or result["status"] == "OOD" for result in results):
         return classify_text(text, model, top_k=top_k)
-
-    intents = []
+    by_intent = {}
     for result in results:
-        classified = result.get("classification")
-        if not classified:
-            continue
+        classified = result["classification"]
         intent = classified["intent"]
-        intents.append({
-            "intent": intent["label"],
-            "category": classified["category"]["label"],
-            "confidence": intent["confidence"],
-            "top_k": intent["top_k"],
-        })
-    if len({item["intent"] for item in intents}) < 2:
+        previous = by_intent.get(intent["label"])
+        if previous is None or previous["confidence"] < intent["confidence"]:
+            by_intent[intent["label"]] = {
+                "intent": intent["label"],
+                "category": classified["category"]["label"],
+                "confidence": intent["confidence"],
+                "top_k": intent["top_k"],
+            }
+    if len(by_intent) < 2:
         return classify_text(text, model, top_k=top_k)
     return {
         "schema_version": SCHEMA_VERSION,
-        "classification": {"intents": intents},
+        "classification": {"intents": list(by_intent.values())},
         "status": "MULTI_INTENT_REVIEW",
         "review_required": True,
         "risk_flags": list(dict.fromkeys(flag for result in results for flag in result.get("risk_flags", []))),

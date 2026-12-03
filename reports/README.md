@@ -22,3 +22,8 @@
 `intent_model_comparison.csv` и `intent_per_class_validation.csv` генерируются runner-ом на одном фиксированном validation split; код и правила выбора описаны в [model_selection.md](../docs/model_selection.md). Таблица не читает blind test; natural/no-keywords intent-показатели остаются пустыми без соответствующей разметки. Отчёты с результатами должны содержать идентификаторы и хеши набора/разбиения. Авторские или синтетические примеры должны явно маркироваться и не называться реальными обращениями.
 
 Новые результаты intent-модели сохранены в `intent_model_comparison.csv` и `intent_per_class_validation.csv` из CI run #27; `intent_bootstrap_validation.csv` и `intent_confusion_matrix.csv` создаются comparison runner-ом. Калибровка — в `intent_calibration.md` и `intent_calibration_comparison.csv`; OOD, multi-intent, risk, cost-sensitive и cascade диагностики — отдельные отчёты, с явной пометкой post-selection. Итоговый benchmark — `final_hierarchical_benchmark.md`; русские документы — в корне проекта. Ограничения latency и недостающие p99/throughput/memory приведены в `performance_benchmark.md`. Независимой intent-разметки и завершённого locked test нет; старые category-метрики остаются историческими.
+
+
+## Внешний ecommerce challenge
+
+[Результаты эксперимента](../docs/ecommerce_external_benchmark_results.md) связаны с JSON-отчётом `ecommerce_external_eval.json` и таблицей `ecommerce_external_predictions.csv`. В нём участвовали char LinearSVC с Platt, MiniLM и исследовательский каскад. [Локальные измерения](router_resource_benchmark.json) относятся к прежнему символьному bundle.

@@ -10,7 +10,10 @@ data/raw/*
 !data/raw/LICENSE.txt
 !data/raw/README.txt
 data/processed/*.csv
-# Модель (16 МБ) хранится в репозитории, чтобы docker compose собирал образ сразу после клонирования.
+data/processed/intent_v1/
+# Intent-модель и паспорт создаются командой обучения.
+models/intent_classifier.joblib
+models/intent_classifier_meta.json
 # Релизный энкодер работает локально. Кеш обучающих эмбеддингов не публикуется.
 models/encoder/*
 !models/encoder/encoder_manifest.json

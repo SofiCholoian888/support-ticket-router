@@ -130,7 +130,7 @@ def create_app(models_directory=None, registry=None, *, model=None, metadata=Non
         return {"model_id": state["model"].model_id, "model_name": state["model"].model_name,
                 "dataset_id": DATASET_ID, "taxonomy_version": TAXONOMY_VERSION,
                 "intents": list(state["model"].classes_), "categories": list(CATEGORIES),
-                "target_column": "intent", "evaluation": meta.get("test")}
+                "target_column": "intent", "evaluation": meta.get("validation", meta.get("test"))}
 
     @app.post("/v1/classify")
     def classify(payload: ClassificationIn):

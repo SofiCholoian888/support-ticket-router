@@ -1,12 +1,15 @@
 """Конфигурации моделей, обучение и откалиброванный intent-классификатор."""
 from __future__ import annotations
 
+import math
 import uuid
 from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
 from scipy import sparse
+from scipy.optimize import minimize_scalar
+from scipy.special import softmax
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.frozen import FrozenEstimator
@@ -127,15 +130,71 @@ class IntentClassifierBundle:
                 scores.extend(np.asarray(product).max(axis=1).ravel().tolist())
         return np.asarray(scores,dtype=float)
 
-def fit_calibrated_bundle(name, train, calibration):
+class TemperatureProbabilityModel:
+    """Expose softmax probabilities from a frozen multiclass margin model."""
+
+    def __init__(self, base_model, temperature: float):
+        if not math.isfinite(temperature) or temperature <= 0:
+            raise ValueError("temperature must be finite and positive")
+        self.base_model = base_model
+        self.temperature = float(temperature)
+        self.classes_ = np.asarray(base_model.classes_)
+
+    def predict_proba(self, texts):
+        scores = np.asarray(self.base_model.decision_function(list(texts)), dtype=float)
+        if scores.ndim != 2 or scores.shape[1] != len(self.classes_):
+            raise ValueError("Expected one decision score column per intent")
+        if not np.isfinite(scores).all():
+            raise ValueError("Decision scores must be finite")
+        return softmax(scores / self.temperature, axis=1)
+
+
+def _nll(scores: np.ndarray, indices: np.ndarray, temperature: float) -> float:
+    probabilities = softmax(scores / temperature, axis=1)
+    chosen = probabilities[np.arange(len(indices)), indices]
+    return float(-np.log(np.clip(chosen, 1e-15, 1.0)).mean())
+
+
+def fit_temperature(scores, labels, classes) -> float:
+    """Fit one positive scalar on calibration margins by multiclass log loss."""
+    scores = np.asarray(scores, dtype=float)
+    classes = list(map(str, classes))
+    labels = list(map(str, labels))
+    if scores.ndim != 2 or scores.shape != (len(labels), len(classes)):
+        raise ValueError("Scores must have shape (n_examples, n_classes)")
+    if not len(labels) or not np.isfinite(scores).all():
+        raise ValueError("Temperature fitting requires finite non-empty scores")
+    index = {label: i for i, label in enumerate(classes)}
+    if set(labels) - set(index):
+        raise ValueError("Calibration labels must be present in model classes")
+    y = np.asarray([index[label] for label in labels], dtype=int)
+    result = minimize_scalar(
+        lambda log_temperature: _nll(scores, y, math.exp(log_temperature)),
+        bounds=(math.log(0.05), math.log(20.0)),
+        method="bounded",
+        options={"xatol": 1e-7},
+    )
+    if not result.success or not math.isfinite(float(result.fun)):
+        raise RuntimeError("Temperature optimization did not converge")
+    return float(math.exp(result.x))
+
+
+def fit_calibrated_bundle(name, train, calibration, *, method="sigmoid"):
     if set(train.group) & set(calibration.group):
         raise AssertionError("Calibration groups overlap fitting groups")
     if set(train.intent) != set(calibration.intent) or set(train.intent) != set(INTENTS):
         raise ValueError("Calibration and fitting data must contain all 27 Bitext intents")
     base = fit_model(name, train)
-    calibrated = CalibratedClassifierCV(FrozenEstimator(base), method="sigmoid", ensemble="auto")
     with threadpool_limits(limits=1):
-        calibrated.fit(calibration.text.tolist(), calibration.intent.tolist())
+        texts, labels = calibration.text.tolist(), calibration.intent.tolist()
+        if method == "temperature":
+            temperature = fit_temperature(base.decision_function(texts), labels, base.classes_)
+            calibrated = TemperatureProbabilityModel(base, temperature)
+        elif method == "sigmoid":
+            calibrated = CalibratedClassifierCV(FrozenEstimator(base), method="sigmoid", ensemble="auto")
+            calibrated.fit(texts, labels)
+        else:
+            raise ValueError(f"Unknown calibration method: {method}")
     ref = normalize(base[:-1].transform(train.text.tolist()), norm="l2", copy=True)
     if sparse.issparse(ref):ref=ref.tocsr()
     # Novelty uses an independent train-fitted char space, not MiniLM confidence.

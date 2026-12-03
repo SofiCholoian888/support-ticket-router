@@ -108,3 +108,9 @@ def test_category_label_follows_top_intent_while_probability_sums_children():
     assert prediction["category"]["label"] == "ACCOUNT"
     assert prediction["category"]["confidence"] == pytest.approx(.75)
 
+
+
+def test_multi_intent_cannot_bypass_input_length_limit():
+    result = classify_text_multi("Cancel my order; " + "x" * 5000, StubModel())
+    assert result["status"] == "INVALID_INPUT"
+    assert result["reason_codes"] == ["TEXT_TOO_LONG"]

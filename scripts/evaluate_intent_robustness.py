@@ -24,8 +24,9 @@ from support_router.models import fit_calibrated_bundle
 from support_router.paths import project_root
 from support_router.robustness_metrics import intent_set_metrics
 from support_router.taxonomy import DATASET_HASH
+from support_router.train import DEFAULT_MODEL
 
-MODEL_NAME = "linsvc_char_C1"
+CALIBRATION = "temperature"
 
 
 def _counts(rows, field):
@@ -49,7 +50,7 @@ def _review_result(text, model):
 
 
 def evaluate(frames, hashes, comparison_path: Path):
-    model = fit_calibrated_bundle(MODEL_NAME, frames["train"], frames["calibration"])
+    model = fit_calibrated_bundle(DEFAULT_MODEL, frames["train"], frames["calibration"], method=CALIBRATION)
 
     id_rows = []
     for row in id_frame().itertuples():
@@ -144,7 +145,8 @@ def evaluate(frames, hashes, comparison_path: Path):
 
     comparison = pd.read_csv(comparison_path, keep_default_na=False) if comparison_path.is_file() else pd.DataFrame()
     return {
-        "model": MODEL_NAME,
+        "model": DEFAULT_MODEL,
+        "calibration": CALIBRATION,
         "dataset_hash": DATASET_HASH,
         "train_rows": len(frames["train"]),
         "calibration_rows": len(frames["calibration"]),
@@ -164,7 +166,7 @@ def evaluate(frames, hashes, comparison_path: Path):
 
 def _identity(result):
     return (
-        f"Базовая модель: `{result['model']}`; Bitext SHA-256: `{result['dataset_hash']}`. "
+        f"Базовая модель: `{result['model']}`, калибровка `{result['calibration']}`. Bitext SHA-256: `{result['dataset_hash']}`. "
         f"Train/calibration/validation: {result['train_rows']}/{result['calibration_rows']}/"
         f"{result['validation_rows']} строк. Хеши split: train `{result['train_sha256']}`, "
         f"calibration `{result['calibration_sha256']}`, validation `{result['validation_sha256']}`. "

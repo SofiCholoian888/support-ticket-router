@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .artifacts import save_bundle
+from .artifacts import load_bundle, save_bundle
 from .config import SEED
 from .data import (
     assert_split_integrity,
@@ -27,10 +27,11 @@ from .taxonomy import DATASET_HASH, DATASET_ID, DATASET_VERSION, TAXONOMY_VERSIO
 from .utils import sha256_file, write_json
 
 DEFAULT_RAW = "data/raw/20000-Utterances-Training-dataset-for-chatbots-virtual-assistant-Bitext-sample.csv"
+DEFAULT_MODEL = "linsvc_char_C1"
 SPLIT_ROLES = {
-    "train": "model fitting and model selection",
-    "calibration": "sigmoid probability calibration only",
-    "val": "development diagnostics; no blind-test tuning",
+    "train": "model fitting",
+    "calibration": "probability calibration only",
+    "val": "model selection and development diagnostics",
     "test": "one-time final in-corpus evaluation",
 }
 
@@ -86,7 +87,7 @@ def build_splits(raw_path, processed_dir):
     return splits, manifest
 
 
-def train(raw_path, out_dir, model_name="linsvc_wc_C1", processed_dir=None, log=print):
+def train(raw_path, out_dir, model_name=DEFAULT_MODEL, processed_dir=None, log=print, *, calibration_method=None):
     started = time.time()
     raw_path, out_dir = Path(raw_path), Path(out_dir)
     processed_dir = Path(processed_dir) if processed_dir else out_dir.parent / "data" / "processed" / "intent_v1"
@@ -94,10 +95,11 @@ def train(raw_path, out_dir, model_name="linsvc_wc_C1", processed_dir=None, log=
         raise ValueError(f"Unknown model {model_name!r}; available configurations: {CONFIG_NAMES}")
 
     splits, manifest = build_splits(raw_path, processed_dir)
-    training, calibration, validation, test = (splits[name] for name in SPLIT_ROLES)
+    training, calibration, validation = (splits[name] for name in ("train", "calibration", "val"))
     log("Splits: " + ", ".join(f"{name}={len(part)}" for name, part in splits.items()))
-    bundle = fit_calibrated_bundle(model_name, training, calibration)
-    bundle.model_id = f"intent-{model_name}-{manifest['splits']['train']['sha256'][:12]}"
+    method = calibration_method or ("temperature" if model_name == DEFAULT_MODEL else "sigmoid")
+    bundle = fit_calibrated_bundle(model_name, training, calibration, method=method)
+    bundle.model_id = f"intent-{model_name}-{method}-{manifest['splits']['train']['sha256'][:12]}"
     bundle.metadata = {
         "dataset_id": DATASET_ID,
         "dataset_version": DATASET_VERSION,
@@ -107,41 +109,58 @@ def train(raw_path, out_dir, model_name="linsvc_wc_C1", processed_dir=None, log=
         "training_rows": len(training),
         "calibration_rows": len(calibration),
         "validation_rows": len(validation),
-        "test_rows": len(test),
+        "test_rows": len(splits["test"]),
         "model_name": model_name,
+        "calibration_method": method,
         "feature_columns": ["text"],
         "target_column": "intent",
         "trained_by": "support_router.train",
     }
-    bundle.policy = {}
-
-    y_true = test.intent.tolist()
-    y_pred = bundle.predict(test.text.tolist()).tolist()
-    test_metrics = hierarchical_metrics(y_true, y_pred)
-    calibration_metrics = calibration_diagnostics(bundle, calibration)
-    test_report = {
-        "test": test_metrics,
-        "calibration": {
-            "role": "probability calibration fitting split; not independent validation",
-            "metrics": calibration_metrics,
-        },
-        "validation_rows": len(validation),
-        "test_role": "final in-corpus evaluation; do not tune thresholds on this split",
+    metrics = hierarchical_metrics(validation.intent, bundle.predict(validation.text))
+    report = {
+        "split": "val",
+        "split_sha256": manifest["splits"]["val"]["sha256"],
+        "metrics": metrics,
+        "calibration": calibration_diagnostics(bundle, validation),
     }
-    path, metadata = save_bundle(bundle, out_dir, test_metrics=test_report)
+    path, metadata = save_bundle(bundle, out_dir, validation_metrics=report)
     summary = {
         "model_id": bundle.model_id,
         "model_name": model_name,
+        "calibration_method": method,
+        "evaluation_split": report["split"],
+        "validation_sha256": report["split_sha256"],
         "artifact": str(path),
-        "intent_accuracy": test_metrics["intent"]["accuracy"],
-        "intent_macro_f1": test_metrics["intent"]["macro_f1"],
-        "category_accuracy": test_metrics["category"]["accuracy"],
-        "hierarchical_exact_match": test_metrics["hierarchical_exact_match"],
-        "parent_child_consistency": test_metrics["parent_child_consistency"],
+        "intent_accuracy": metrics["intent"]["accuracy"],
+        "intent_macro_f1": metrics["intent"]["macro_f1"],
+        "category_accuracy": metrics["category"]["accuracy"],
+        "hierarchical_exact_match": metrics["hierarchical_exact_match"],
+        "parent_child_consistency": metrics["parent_child_consistency"],
         "seconds": round(time.time() - started, 1),
     }
     log(json.dumps(summary, ensure_ascii=False, indent=2))
     return bundle, metadata, summary
+
+
+def evaluate_frozen_test(model_dir: Path, processed_dir: Path) -> dict:
+    """Score an already exported model on its recorded in-corpus test partition."""
+    bundle, metadata = load_bundle(model_dir, trust_local_artifact=True)
+    manifest_path = processed_dir / "split_manifest.json"
+    if sha256_file(manifest_path) != metadata["provenance"]["split_manifest_sha256"]:
+        raise ValueError("Split manifest does not match the exported model")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    test_path = processed_dir / "test.csv"
+    test_hash = sha256_file(test_path)
+    if test_hash != manifest["splits"]["test"]["sha256"]:
+        raise ValueError("Test split does not match the manifest")
+    test = pd.read_csv(test_path, keep_default_na=False)
+    return {
+        "model_id": bundle.model_id,
+        "artifact_sha256": metadata["artifact_sha256"],
+        "split": "test",
+        "split_sha256": test_hash,
+        "metrics": hierarchical_metrics(test.intent, bundle.predict(test.text)),
+    }
 
 
 def main(argv=None):
@@ -152,12 +171,17 @@ def main(argv=None):
     parser.add_argument("--raw", default=str(project_root() / DEFAULT_RAW), help="original Bitext CSV")
     parser.add_argument("--out", default=str(models_dir()), help="where to save the intent model and metadata")
     parser.add_argument("--processed", default=None, help="where to write reproducible data splits")
-    parser.add_argument("--model", default="linsvc_wc_C1", choices=CONFIG_NAMES)
+    parser.add_argument("--model", default=DEFAULT_MODEL, choices=CONFIG_NAMES)
+    parser.add_argument("--calibration", choices=["sigmoid", "temperature"])
+    parser.add_argument("--evaluate-test", action="store_true", help="score a previously exported model on its test split")
     args = parser.parse_args(argv)
+    processed = Path(args.processed) if args.processed else Path(args.out).resolve().parent / "data/processed/intent_v1"
+    if args.evaluate_test:
+        print(json.dumps(evaluate_frozen_test(Path(args.out), processed), ensure_ascii=False, indent=2))
+        return
     if not Path(args.raw).is_file():
         parser.error(f"Raw dataset not found: {args.raw}")
-    processed = args.processed or str(Path(args.out).resolve().parent / "data" / "processed" / "intent_v1")
-    train(args.raw, args.out, model_name=args.model, processed_dir=processed)
+    train(args.raw, args.out, model_name=args.model, processed_dir=processed, calibration_method=args.calibration)
 
 
 if __name__ == "__main__":

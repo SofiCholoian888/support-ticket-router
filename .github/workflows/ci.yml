@@ -24,6 +24,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[api,dev]"
           pip install ruff==0.17.5
+      - name: Verify the frozen ecommerce CSV checksum
+        run: sha256sum --check docs/ecommerce_external.sha256
       - name: Ruff
         run: ruff check src scripts tests
       - name: Pytest
@@ -75,7 +77,14 @@ jobs:
         run: |
           python scripts/prepare_data.py --rebuild --allow-new-manifest
           python scripts/prepare_data.py --verify
-          python scripts/release_manifest.py --verify
+          python -m support_router.train
+          python scripts/release_manifest.py --build --out "$RUNNER_TEMP/intent_release_manifest.json"
+          python scripts/release_manifest.py --verify --out "$RUNNER_TEMP/intent_release_manifest.json"
+      - name: Build and verify Docker image
+        run: |
+          docker build --tag support-router-ci .
+          docker run --detach --name support-router-ci --publish 127.0.0.1:8000:8000 support-router-ci
+          curl --retry 20 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8000/ready
       - name: Run full test suite
         run: python -m pytest -q
 
@@ -95,6 +104,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e .
           pip install torch==2.15.0 transformers==5.25.1
+      - name: Build the reproducible Bitext splits
+        run: python scripts/prepare_data.py --rebuild --allow-new-manifest
       - name: Fine-tune on Bitext and score the locked ecommerce set
         run: python scripts/evaluate_ecommerce_transformer.py
       - name: Retain benchmark report and predictions

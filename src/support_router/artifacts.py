@@ -35,7 +35,7 @@ def decision_code_sha256() -> str:
     return digest.hexdigest()
 
 
-def save_bundle(bundle, directory, test_metrics=None):
+def save_bundle(bundle, directory, test_metrics=None, *, validation_metrics=None):
     """Persist an intent model with provenance and exact taxonomy identity."""
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
@@ -62,6 +62,8 @@ def save_bundle(bundle, directory, test_metrics=None):
         "test": test_metrics,
         "security_notice": "Adjacent SHA256 is not authenticity; joblib is unsafe for untrusted artifacts",
     }
+    if validation_metrics is not None:
+        meta["validation"] = validation_metrics
     write_json(directory / METADATA_NAME, meta)
     return path, meta
 

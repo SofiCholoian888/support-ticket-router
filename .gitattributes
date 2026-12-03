@@ -8,3 +8,7 @@ src/support_router/category_examples.py text eol=lf
 src/support_router/semantic_encoder.py text eol=lf
 models/encoder/tokenizer.json -text
 models/encoder/model.onnx binary
+
+# External evaluation and predictions have published byte-level checksums.
+data/eval/ecommerce_external_locked.csv -text
+reports/ecommerce_external_predictions.csv -text
