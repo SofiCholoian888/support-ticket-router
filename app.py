@@ -148,13 +148,17 @@ def build_ui(model, metadata, feedback_path=None):
             rows = [[INTENT_NAMES[item["label"]], category_for_intent(item["label"]), round(item["confidence"], 3)]
                     for item in ranked]
             summary.append("**Три подсказки для оператора**")
+        if rows:
+            table = ["| Интент | Категория | Балл модели |", "| --- | --- | ---: |"]
+            table.extend(f"| {intent} | {category} | {score:.3f} |" for intent, category, score in rows)
+            summary.append("\n".join(table))
         if routing.get("status") in {"OOD", "AMBIGUOUS", "INVALID_INPUT", "MODEL_ERROR"}:
             summary.append("Для этой реплики требуется ручной разбор.")
         if routing.get("risk_flags"):
             summary.append("Сигналы для проверки: " + ", ".join(routing["risk_flags"]))
         inputs = (text, existing, attempted, previous)
         state = (inputs, routing, time.monotonic()) if routing and not continuation else None
-        return ("\n\n".join(summary), gr.Dataframe(value=rows, visible=bool(rows)), result, state,
+        return ("\n\n".join(summary), result, state,
                 gr.Group(visible=bool(state)), None, [], "", "")
 
     def save_review(state, outcome, labels, reviewer_id, deidentified, text, existing, attempted, previous):
@@ -204,8 +208,6 @@ def build_ui(model, metadata, feedback_path=None):
             with gr.Column(scale=1, min_width=300):
                 gr.Markdown("## Результат проверки")
                 summary = gr.Markdown("Введите сообщение или выберите пример и нажмите **Проверить обращение**.")
-                ranking = gr.Dataframe(headers=["Интент", "Категория", "Балл модели"],
-                                       datatype=["str", "str", "number"], interactive=False, visible=False)
                 review_state = gr.State()
                 with gr.Group(visible=False) as review:
                     gr.Markdown("### Решение оператора")
@@ -221,11 +223,11 @@ def build_ui(model, metadata, feedback_path=None):
             gr.JSON(value={"model_id": model.model_id, "filter_id": intake_filter.model_id,
                            "taxonomy_version": metadata.get("taxonomy_version")}, label="Версии")
             details = gr.JSON(label="Ответ обработчика")
-        outputs = [summary, ranking, details, review_state, review, decision, labels, safe_text, message]
+        outputs = [summary, details, review_state, review, decision, labels, safe_text, message]
         submit.click(assess, inputs, outputs, api_name="assess")
         text.submit(assess, inputs, outputs, api_visibility="private")
         gr.on(triggers=[component.change for component in inputs], fn=lambda: (
-            "Нажмите **Проверить обращение**, чтобы получить результат.", gr.Dataframe(visible=False),
+            "Нажмите **Проверить обращение**, чтобы получить результат.",
             None, None, gr.Group(visible=False), None, [], "", "",
         ), outputs=outputs, queue=False, api_visibility="private")
         save.click(save_review, [review_state, decision, labels, reviewer, safe_text, *inputs],
