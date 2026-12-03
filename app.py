@@ -23,9 +23,8 @@ from support_router.feedback import (  # noqa: E402
     append_feedback,
     make_triage_feedback_event,
 )
-from support_router.intake_filter import CLARIFICATION_PROMPT, CLARIFY, FORWARD, load_intake_filter  # noqa: E402
-from support_router.taxonomy import INTENTS  # noqa: E402
-from support_router.text import text_id  # noqa: E402
+from support_router.intake_filter import CLARIFICATION_PROMPT, CLARIFY, FORWARD, QUARANTINE, load_intake_filter  # noqa: E402
+from support_router.taxonomy import INTENTS, category_for_intent  # noqa: E402
 
 EXAMPLES = [
     "I want to cancel my order",
@@ -37,6 +36,22 @@ EXAMPLES = [
     "I'm going to sue you",
     "Где мой заказ?",
 ]
+
+
+INTENT_NAMES = {
+    "create_account": "Создать аккаунт", "delete_account": "Удалить аккаунт", "edit_account": "Изменить профиль",
+    "recover_password": "Восстановить пароль", "registration_problems": "Проблема с регистрацией",
+    "switch_account": "Сменить аккаунт", "check_cancellation_fee": "Узнать комиссию за отмену",
+    "contact_customer_service": "Связаться с поддержкой", "contact_human_agent": "Позвать оператора",
+    "delivery_options": "Узнать способы доставки", "delivery_period": "Узнать сроки доставки",
+    "complaint": "Подать жалобу", "review": "Оставить отзыв", "check_invoices": "Проверить счета",
+    "get_invoice": "Получить счёт", "newsletter_subscription": "Управлять подпиской на рассылку",
+    "cancel_order": "Отменить заказ", "change_order": "Изменить заказ", "place_order": "Оформить заказ",
+    "track_order": "Отследить заказ", "check_payment_methods": "Узнать способы оплаты",
+    "payment_issue": "Решить проблему с оплатой", "check_refund_policy": "Узнать условия возврата денег",
+    "get_refund": "Запросить возврат денег", "track_refund": "Проверить статус возврата денег",
+    "change_shipping_address": "Изменить адрес доставки", "set_up_shipping_address": "Указать адрес доставки",
+}
 
 
 def load_classifier(models_dir=None):
@@ -79,110 +94,144 @@ def classify_csv(src, dst, model):
 def build_ui(model, metadata, feedback_path=None):
     import gradio as gr
 
-    card = {
-        "model_id": model.model_id,
-        "model_name": model.model_name,
-        "taxonomy_version": metadata.get("taxonomy_version"),
-        "dataset_id": metadata.get("dataset_id"),
-        "target_column": "intent",
+    intake_filter = load_intake_filter()
+    actions = {
+        FORWARD: "Передать оператору",
+        CLARIFY: "Запросить уточнение",
+        QUARANTINE: "Предложен карантин",
+    }
+    reasons = {
+        "empty_input": "Введите сообщение клиента.",
+        "needs_context": "По сообщению пока нельзя определить, с чем нужна помощь.",
+        "existing_ticket": "Сообщение продолжает открытое обращение.",
+        "reply_to_agent": "Короткое сообщение отвечает на предыдущий вопрос оператора.",
+        "clarification_already_sent": "Уточнение уже запрашивали. Следующую реплику проверяет оператор.",
+        "link_only": "Отдельную ссылку проверяет оператор.",
+        "reported_promotion": "Клиент сообщает о полученной рассылке.",
+        "below_spam_threshold": "Балл спама ниже порога карантина.",
+        "high_spam_score": "Балл спама достиг порога карантина.",
     }
 
-    def run(text):
+    def run(text: str) -> dict:
         return router.classify_text_multi(text, model)
 
-    with gr.Blocks(title="Support Ticket Intent Classifier", analytics_enabled=False) as demo:
-        gr.Markdown("# Support Ticket Intent Classifier")
-        gr.Markdown(
-            "Исследовательская классификация: текст → один из 27 исходных интентов Bitext → "
-            "родительская категория. Автоматическая передача обращений не выполняется. "
-            "Пока пороги не подтверждены, результат требует проверки оператором."
+    def preview_intake(text: str, existing: bool, attempted: bool, previous: str = "") -> dict:
+        result = intake_filter.decide(
+            text, open_ticket=existing, clarification_attempted=attempted, previous_agent_message=previous,
         )
-        gr.JSON(value=card, label="Модель и таксономия")
-        text = gr.Textbox(lines=4, max_length=MAX_TEXT_CHARS, label="Текст обращения",
-                          placeholder="Напишите обращение на английском")
-        gr.Examples(examples=[[item] for item in EXAMPLES], inputs=text)
-        submit = gr.Button("Классифицировать", variant="primary")
-        output = gr.JSON(label="Результат")
-        if feedback_path is None:
-            submit.click(run, inputs=text, outputs=output, api_name="classify")
-            text.submit(run, inputs=text, outputs=output, api_visibility="private")
-        else:
-            review_state = gr.State()
-            suggestions = gr.Markdown()
-            gr.Markdown("### Проверка оператором")
-            reviewer = gr.Textbox(label="Идентификатор оператора")
-            decision = gr.Radio(
-                choices=[("Один маршрут", ROUTED), ("Несколько просьб", MULTIPLE),
-                         ("Вне таксономии", OUT_OF_SCOPE), ("Нужно уточнение", NEEDS_CLARIFICATION)],
-                label="Решение оператора",
+        return {
+            "action": result.action, "reason": result.reason, "score": result.score,
+            "clarification_prompt": CLARIFICATION_PROMPT if result.action == CLARIFY else None,
+            "routing": run(text) if result.action == FORWARD else None,
+        }
+
+    def assess(text, existing, attempted, previous):
+        result = preview_intake(text, existing, attempted, previous)
+        routing = result["routing"] or {}
+        classification = routing.get("classification") or {}
+        action = result["action"]
+        summary = [f"### {actions[action]}", reasons[result["reason"]]]
+        if result["score"] is not None:
+            summary.append(f"Балл спама **{result['score']:.3f}** · порог **{intake_filter.threshold:.3f}**")
+        if action == CLARIFY:
+            summary.append(f"**Вопрос клиенту**\n\n> {CLARIFICATION_PROMPT}")
+        rows = []
+        continuation = result["reason"] == "reply_to_agent"
+        if continuation:
+            summary.append("Продолжите диалог по уже выбранному маршруту.")
+        elif classification.get("intents"):
+            summary.append("**В сообщении несколько просьб.** Проверьте каждый предложенный маршрут.")
+            rows = [[INTENT_NAMES[item["intent"]], item["category"], round(item["confidence"], 3)]
+                    for item in classification["intents"]]
+        elif classification.get("intent"):
+            ranked = classification["intent"]["top_k"][:3]
+            rows = [[INTENT_NAMES[item["label"]], category_for_intent(item["label"]), round(item["confidence"], 3)]
+                    for item in ranked]
+            summary.append("**Три подсказки для оператора**")
+        if routing.get("status") in {"OOD", "AMBIGUOUS", "INVALID_INPUT", "MODEL_ERROR"}:
+            summary.append("Для этой реплики требуется ручной разбор.")
+        if routing.get("risk_flags"):
+            summary.append("Сигналы для проверки: " + ", ".join(routing["risk_flags"]))
+        inputs = (text, existing, attempted, previous)
+        state = (inputs, routing, time.monotonic()) if routing and not continuation else None
+        return ("\n\n".join(summary), gr.Dataframe(value=rows, visible=bool(rows)), result, state,
+                gr.Group(visible=bool(state)), None, [], "", "")
+
+    def save_review(state, outcome, labels, reviewer_id, deidentified, text, existing, attempted, previous):
+        if not state or state[0] != (text, existing, attempted, previous):
+            return None, "Сначала проверьте текущее сообщение и контекст."
+        _, routing, started = state
+        try:
+            event = make_triage_feedback_event(
+                routing, outcome, labels or [], reviewer_id=reviewer_id,
+                deidentified_text=(deidentified or "").strip() or None,
+                review_seconds=time.monotonic() - started,
             )
-            labels = gr.Dropdown(choices=list(INTENTS), multiselect=True, label="Подтверждённые интенты")
-            safe_text = gr.Textbox(label="Обезличенный текст для обучения (необязательно)", max_length=MAX_TEXT_CHARS)
-            save = gr.Button("Записать решение")
-            message = gr.Markdown()
+            if feedback_path is not None:
+                append_feedback(feedback_path, event)
+        except (ValueError, OSError) as exc:
+            return state, str(exc)
+        selected = ", ".join(event["reviewed_intents"]) or dict((code, title) for title, code in outcomes)[outcome]
+        prefix = "Решение записано" if feedback_path is not None else "Демонстрационное решение принято"
+        return None, f"{prefix}: **{selected}**."
 
-            def classify_for_review(text):
-                result = router.classify_text_multi(text, model, top_k=3)
-                classification = result.get("classification") or {}
-                ranked = (classification.get("intent") or {}).get("top_k", [])
-                shown = [option["label"] for option in ranked] or [
-                    item["intent"] for item in classification.get("intents", [])
+    outcomes = [("Один маршрут", ROUTED), ("Несколько просьб", MULTIPLE),
+                ("Вне таксономии", OUT_OF_SCOPE), ("Нужно уточнение", NEEDS_CLARIFICATION)]
+    with gr.Blocks(title="Маршрутизация обращений", analytics_enabled=False) as demo:
+        gr.Markdown("# Маршрутизация обращений\nПроверка английских сообщений для поддержки интернет-магазина. "
+                    "Демо показывает рекомендации фильтра и модели. Оператор подтверждает маршрут.")
+        with gr.Row():
+            with gr.Column(scale=1, min_width=300):
+                text = gr.Textbox(lines=4, max_length=MAX_TEXT_CHARS, label="Сообщение клиента",
+                                  value="Where is my refund?")
+                with gr.Accordion("Контекст диалога", open=False):
+                    previous = gr.Textbox(label="Предыдущая реплика оператора", max_length=MAX_TEXT_CHARS)
+                    existing = gr.Checkbox(label="Обращение уже открыто")
+                    attempted = gr.Checkbox(label="Уточнение уже запрашивали")
+                inputs = [text, existing, attempted, previous]
+                submit = gr.Button("Проверить обращение", variant="primary")
+                examples = [
+                    ["Where is my refund?", False, False, ""],
+                    ["Reset my password and check my refund", False, False, ""],
+                    ["Congratulations! You've won a cash prize. Claim now at https://example.com/win", False, False, ""],
+                    ["I received a scam text asking me to claim a prize at https://example.com", False, False, ""],
+                    ["123456", False, False, ""],
+                    ["123456", False, False, "Could you give me your order number?"],
                 ]
-                preview = "**Подсказки модели** " + ", ".join(shown) if shown else "Модель не предложила маршрут."
-                return result, (result, time.monotonic(), text_id(text)), preview, None, [], "", ""
-
-            def save_review(state, outcome, intents, reviewer_id, deidentified, current_text):
-                if state is None:
-                    return state, "Сначала классифицируйте обращение."
-                result, started, classified_text = state
-                if text_id(current_text) != classified_text:
-                    return None, "Текст изменился. Классифицируйте обращение заново."
-                try:
-                    event = make_triage_feedback_event(
-                        result, outcome, intents or [], reviewer_id=reviewer_id,
-                        deidentified_text=deidentified.strip() if deidentified and deidentified.strip() else None,
-                        review_seconds=time.monotonic() - started,
-                    )
-                    append_feedback(feedback_path, event)
-                except (ValueError, OSError) as exc:
-                    return state, str(exc)
-                return None, "Решение записано."
-
-            review_outputs = [output, review_state, suggestions, decision, labels, safe_text, message]
-            submit.click(classify_for_review, inputs=text, outputs=review_outputs, api_name="classify")
-            text.submit(classify_for_review, inputs=text, outputs=review_outputs, api_visibility="private")
-            text.input(lambda: (None, {}, "", None, [], "", ""), outputs=[review_state, output, suggestions,
-                       decision, labels, safe_text, message], api_visibility="private")
-            save.click(save_review, inputs=[review_state, decision, labels, reviewer, safe_text, text],
-                       outputs=[review_state, message], api_visibility="private", concurrency_limit=1)
-        with gr.Accordion("Входной фильтр", open=False):
-            gr.Markdown("Проверка до выбора интента. Форма показывает решение фильтра в режиме симуляции.")
-            intake_text = gr.Textbox(lines=3, max_length=MAX_TEXT_CHARS, label="Новое сообщение",
-                                     placeholder="Напишите сообщение на английском")
-            gr.Examples(examples=[["Where is my refund?"], ["???"], [
-                "Congratulations! You've won a cash prize. Claim now at https://example.com/win"
-            ]], inputs=intake_text)
-            previous_agent_message = gr.Textbox(label="Предыдущая реплика оператора", max_length=MAX_TEXT_CHARS)
-            open_ticket = gr.Checkbox(label="Обращение уже открыто")
-            clarified = gr.Checkbox(label="Уточнение уже запрошено")
-            intake_submit = gr.Button("Проверить сообщение")
-            intake_output = gr.JSON(label="Результат входной проверки")
-
-            def preview_intake(text, existing, attempted, previous=None):
-                filter_ = load_intake_filter()
-                result = filter_.decide(
-                    text, open_ticket=existing, clarification_attempted=attempted, previous_agent_message=previous,
-                )
-                return {
-                    "action": result.action,
-                    "reason": result.reason,
-                    "score": result.score,
-                    "clarification_prompt": CLARIFICATION_PROMPT if result.action == CLARIFY else None,
-                    "routing": run(text) if result.action == FORWARD else None,
-                }
-
-            intake_submit.click(preview_intake, inputs=[intake_text, open_ticket, clarified, previous_agent_message],
-                                outputs=intake_output, api_name="preview_intake")
+                gr.Examples(examples=examples, inputs=inputs, label="Примеры для проверки",
+                            example_labels=["Возврат", "Две просьбы", "Рассылка", "Жалоба на рассылку",
+                                            "Номер без контекста", "Ответ оператору"])
+            with gr.Column(scale=1, min_width=300):
+                gr.Markdown("## Результат проверки")
+                summary = gr.Markdown("Введите сообщение или выберите пример и нажмите **Проверить обращение**.")
+                ranking = gr.Dataframe(headers=["Интент", "Категория", "Балл модели"],
+                                       datatype=["str", "str", "number"], interactive=False, visible=False)
+                review_state = gr.State()
+                with gr.Group(visible=False) as review:
+                    gr.Markdown("### Решение оператора")
+                    decision = gr.Radio(choices=outcomes, label="Исход проверки")
+                    labels = gr.Dropdown(choices=[(INTENT_NAMES[label], label) for label in INTENTS], multiselect=True, label="Подтверждённые интенты")
+                    reviewer = gr.Textbox(label="Идентификатор оператора", value="" if feedback_path else "demo",
+                                          visible=feedback_path is not None)
+                    safe_text = gr.Textbox(label="Обезличенный текст для обучения (необязательно)",
+                                           max_length=MAX_TEXT_CHARS, visible=feedback_path is not None)
+                    save = gr.Button("Подтвердить решение")
+                    message = gr.Markdown()
+        with gr.Accordion("Технические данные", open=False):
+            gr.JSON(value={"model_id": model.model_id, "filter_id": intake_filter.model_id,
+                           "taxonomy_version": metadata.get("taxonomy_version")}, label="Версии")
+            details = gr.JSON(label="Ответ обработчика")
+        outputs = [summary, ranking, details, review_state, review, decision, labels, safe_text, message]
+        submit.click(assess, inputs, outputs, api_name="assess")
+        text.submit(assess, inputs, outputs, api_visibility="private")
+        gr.on(triggers=[component.change for component in inputs], fn=lambda: (
+            "Нажмите **Проверить обращение**, чтобы получить результат.", gr.Dataframe(visible=False),
+            None, None, gr.Group(visible=False), None, [], "", "",
+        ), outputs=outputs, queue=False, api_visibility="private")
+        save.click(save_review, [review_state, decision, labels, reviewer, safe_text, *inputs],
+                   [review_state, message], api_visibility="private", concurrency_limit=1)
+        gr.api(run, api_name="classify")
+        gr.api(preview_intake, api_name="preview_intake")
     return demo
 
 
@@ -219,8 +268,7 @@ def main(argv=None):
     )
     if args.share:
         if not demo.share_url:
-            demo.close()
-            parser.exit(1, "Gradio did not create a public share link. See the connection error above.\n")
+            print("GRADIO_SHARE_UNAVAILABLE", flush=True)
         demo.block_thread()
 
 
