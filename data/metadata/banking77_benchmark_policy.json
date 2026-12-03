@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "benchmark": "PolyAI BANKING77 external test",
+  "source_repository": "https://github.com/PolyAI-LDN/task-specific-datasets",
+  "source_commit": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+  "source_file": "banking_data/test.csv",
+  "source_label_file": "banking_data/categories.json",
+  "license": "CC-BY-4.0",
+  "test_split": {
+    "expected_rows": 3080,
+    "state": "pre_registered_not_opened"
+  },
+  "label_mapping_path": "data/metadata/banking77_intent_mapping.csv",
+  "label_mapping_sha256": null,
+  "annotation_status": "single_annotator_pre_registered_pending_second_review",
+  "primary_model": "linsvc_char_C1",
+  "primary_threshold_candidate": {
+    "minimum_confidence": 0.88,
+    "minimum_similarity": 0.475,
+    "minimum_margin": 0.8,
+    "operational_status": "POST_SELECTION_NOT_PRODUCTION_VALIDATED",
+    "basis": "max-coverage grid point with 0 observed errors on previously used Bitext validation; 2378/2411 accepted"
+  },
+  "cascade_candidate": {
+    "secondary_model": "semantic_svc_C1",
+    "trigger": "primary confidence < 0.90 OR primary top-two margin < 0.90",
+    "validation_routes": 60,
+    "validation_corrected": 9,
+    "validation_regressed": 2,
+    "operational_status": "POST_SELECTION_EXPERIMENT"
+  },
+  "locked_metrics": [
+    "mapped intent accuracy and macro F1",
+    "derived category accuracy",
+    "OOD/ambiguous false acceptance and recall",
+    "selective coverage and risk",
+    "cascade corrected and regressed cases",
+    "latency p50/p95/p99 and throughput"
+  ],
+  "threshold_tuning_after_test": false
+}
