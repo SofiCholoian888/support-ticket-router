@@ -1,0 +1,51 @@
+{
+  "source": "Ataur77/ecommerce-customer-support, user-provided train parquet",
+  "source_url": "https://huggingface.co/datasets/Ataur77/ecommerce-customer-support",
+  "bytes": 36611,
+  "sha256": "b9a329c55c0224b4796bbbea931d2931da23e797a0c2c0cdd3cf9b3e0d1b8e0e",
+  "rows": 1336,
+  "columns": [
+    "Complaint",
+    "Category",
+    "Urgency",
+    "target"
+  ],
+  "null_fields": {
+    "Complaint": 0,
+    "Category": 0,
+    "Urgency": 0,
+    "target": 0
+  },
+  "target_formula_rows": 1336,
+  "unique_exact_complaints": 1334,
+  "unique_suffix_normalized_groups": 1210,
+  "suffix_group_duplicate_rows": 126,
+  "preview_excluded_groups": 20,
+  "preview_excluded_rows": 66,
+  "exact_normalized_overlap_with_any_bitext_split_groups": 0,
+  "locked_unique_groups": 1190,
+  "locked_class_counts": {
+    "AMBIGUOUS": 2,
+    "OOD": 723,
+    "cancel_order": 12,
+    "change_order": 1,
+    "change_shipping_address": 18,
+    "check_payment_methods": 1,
+    "check_refund_policy": 4,
+    "delete_account": 1,
+    "delivery_period": 11,
+    "edit_account": 12,
+    "get_refund": 29,
+    "payment_issue": 145,
+    "recover_password": 9,
+    "registration_problems": 3,
+    "set_up_shipping_address": 8,
+    "track_order": 192,
+    "track_refund": 19
+  },
+  "annotation_group_labels": 1190,
+  "invalid_label_values": [],
+  "locked_csv_sha256": "ef8565a3a3f3f4f6f595c961d4e480e9781f132784320a64e819b61591a3f45c",
+  "locked_csv_rows": 1190
+}
+

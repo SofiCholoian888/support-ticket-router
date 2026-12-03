@@ -1,0 +1,1192 @@
+example_id,source_group_id,source_row_indices,source_group_size,prompt,gold_intent,annotation_status
+ecx_0010,ecx_0010,10;34;58;118,4,The discount code I got by email doesn’t work on any items. even after multiple attempts,OOD,single_annotator_text_only
+ecx_0011,ecx_0011,11;77;85,3,Your support team said I’d get refunded — it's been a week. despite following all instructions,track_refund,single_annotator_text_only
+ecx_0012,ecx_0012,12;65,2,It shipped to the wrong apartment. — this is very frustrating,track_order,single_annotator_text_only
+ecx_0016,ecx_0016,16;20,2,I’m stuck on the loading screen forever. which is unacceptable,OOD,single_annotator_text_only
+ecx_0019,ecx_0019,19;51;134;146;147,5,It has a foul odor like chemicals. which is unacceptable,OOD,single_annotator_text_only
+ecx_0024,ecx_0024,24;141;153,3,"The return was delivered, but no refund yet. and I need help urgently",track_refund,single_annotator_text_only
+ecx_0025,ecx_0025,25;41;79,3,Duplicate orders were placed by mistake and I can't cancel. despite following all instructions,cancel_order,single_annotator_text_only
+ecx_0026,ecx_0026,26;132,2,This isn't what I ordered — it’s the wrong model. and I don't know what to do next,OOD,single_annotator_text_only
+ecx_0028,ecx_0028,28;31;37;152,4,There are defects in the stitching of this garment. please fix this ASAP,OOD,single_annotator_text_only
+ecx_0029,ecx_0029,29;33;71,3,The courier lost my order — I need a replacement ASAP. despite following all instructions,OOD,single_annotator_text_only
+ecx_0032,ecx_0032,32;74,2,Used Apple Pay — no order confirmation received. please fix this ASAP,payment_issue,single_annotator_text_only
+ecx_0035,ecx_0035,35;127;178;199,4,"I used a valid code and it applied, but was later removed. and I don't know what to do next",OOD,single_annotator_text_only
+ecx_0038,ecx_0038,38;176,2,You promised a refund 10 days ago — still nothing in my account. — this is very frustrating,track_refund,single_annotator_text_only
+ecx_0039,ecx_0039,39;43;76,3,"Tracking says delivered, but nothing is at my door. despite following all instructions",track_order,single_annotator_text_only
+ecx_0040,ecx_0040,40;90,2,App is extremely slow today. despite following all instructions,OOD,single_annotator_text_only
+ecx_0042,ecx_0042,42,1,You sent me a tracking number that doesn’t exist. even after multiple attempts,track_order,single_annotator_text_only
+ecx_0045,ecx_0045,45;187,2,You refunded the wrong amount. even after multiple attempts,get_refund,single_annotator_text_only
+ecx_0046,ecx_0046,46;114;117,3,Everything came except the most expensive item I paid for. please fix this ASAP,OOD,single_annotator_text_only
+ecx_0047,ecx_0047,47;98;119,3,My order shows 'fulfilled' but I never received it. please fix this ASAP,track_order,single_annotator_text_only
+ecx_0048,ecx_0048,48;94,2,The app froze during checkout and now my cart is empty. despite following all instructions,OOD,single_annotator_text_only
+ecx_0049,ecx_0049,49;53,2,Billing and shipping addresses keep getting swapped. please fix this ASAP,change_shipping_address,single_annotator_text_only
+ecx_0052,ecx_0052,52;63;121;195,4,I didn’t approve this transaction. despite following all instructions,payment_issue,single_annotator_text_only
+ecx_0055,ecx_0055,55,1,It says 'Buy 1 Get 1 Free' but I was charged for both items. and it's really disappointing,OOD,single_annotator_text_only
+ecx_0056,ecx_0056,56;108;180,3,I can’t change my shipping method after ordering. even after multiple attempts,change_order,single_annotator_text_only
+ecx_0057,ecx_0057,57;126;159;164,4,The zipper broke the first time I used the bag. and I don't know what to do next,OOD,single_annotator_text_only
+ecx_0059,ecx_0059,59;116;177,3,Search results don’t load anything anymore. despite following all instructions,OOD,single_annotator_text_only
+ecx_0060,ecx_0060,60;83;92,3,"Referral code said $10 off, but it did nothing. which is unacceptable",OOD,single_annotator_text_only
+ecx_0061,ecx_0061,61;103;149,3,I received store credit instead of a cash refund I requested. please fix this ASAP,get_refund,single_annotator_text_only
+ecx_0064,ecx_0064,64;84;95,3,Wrong items delivered — not even close to what I ordered. and I need help urgently,OOD,single_annotator_text_only
+ecx_0069,ecx_0069,69;86,2,Shipping info shows a state I don’t live in. which is unacceptable,change_shipping_address,single_annotator_text_only
+ecx_0070,ecx_0070,70;87;158,3,Missing accessories from the package.,OOD,single_annotator_text_only
+ecx_0073,ecx_0073,73,1,Still waiting for confirmation that my refund is being processed. which is unacceptable,track_refund,single_annotator_text_only
+ecx_0075,ecx_0075,75,1,My loyalty points are missing even after multiple purchases. and there's no explanation anywhere,OOD,single_annotator_text_only
+ecx_0078,ecx_0078,78;104;185,3,Only part of my order arrived — the rest is missing. and it's really disappointing,OOD,single_annotator_text_only
+ecx_0082,ecx_0082,82,1,"Bank says payment went through, you say it didn’t. and I need help urgently",payment_issue,single_annotator_text_only
+ecx_0089,ecx_0089,89;196,2,I was charged twice for the same item. and I don't know what to do next,payment_issue,single_annotator_text_only
+ecx_0091,ecx_0091,91;130;198,3,One side of the headphones doesn't work. despite following all instructions,OOD,single_annotator_text_only
+ecx_0093,ecx_0093,93,1,Transaction failed but my card got debited anyway. please fix this ASAP,payment_issue,single_annotator_text_only
+ecx_0097,ecx_0097,97;123;197,3,Can’t reset my password — reset link doesn’t work. please fix this ASAP,recover_password,single_annotator_text_only
+ecx_0100,ecx_0100,100;101;173,3,There’s a mystery fee added to my final bill. even after multiple attempts,payment_issue,single_annotator_text_only
+ecx_0102,ecx_0102,102;156,2,The item arrived broken and unusable. — this is very frustrating,OOD,single_annotator_text_only
+ecx_0109,ecx_0109,109;171,2,It keeps saying my email is invalid. — this is very frustrating,registration_problems,single_annotator_text_only
+ecx_0111,ecx_0111,111;139,2,Why was one of my items refunded without asking? and it's really disappointing,check_refund_policy,single_annotator_text_only
+ecx_0112,ecx_0112,112,1,I got charged but no confirmation email came through. and I don't know what to do next,payment_issue,single_annotator_text_only
+ecx_0113,ecx_0113,113,1,The colors in the product photos are completely misleading. please fix this ASAP,OOD,single_annotator_text_only
+ecx_0120,ecx_0120,120;125;160,3,The site accepted my payment but shows no order. despite following all instructions,payment_issue,single_annotator_text_only
+ecx_0122,ecx_0122,122;140,2,Your system rejected my student discount for no reason. and I need help urgently,OOD,single_annotator_text_only
+ecx_0124,ecx_0124,124,1,Why was a restocking fee deducted from my refund? and I need help urgently,check_refund_policy,single_annotator_text_only
+ecx_0131,ecx_0131,131;165;172,3,I returned everything and only got a partial refund. despite following all instructions,get_refund,single_annotator_text_only
+ecx_0137,ecx_0137,137;167,2,"You're advertising free shipping, but I'm being charged for it. and I need help urgently",payment_issue,single_annotator_text_only
+ecx_0145,ecx_0145,145,1,Why do I need to re-verify my ID again? — this is very frustrating,OOD,single_annotator_text_only
+ecx_0163,ecx_0163,163;179;189,3,My entire order was canceled without explanation. and I don't know what to do next,OOD,single_annotator_text_only
+ecx_0166,ecx_0166,166;170,2,Items in the box were clearly tossed around and damaged. and it's really disappointing,OOD,single_annotator_text_only
+ecx_0169,ecx_0169,169,1,Website crashes every time I add to cart. and I need help urgently,OOD,single_annotator_text_only
+ecx_0182,ecx_0182,182;184;190,3,Account suddenly locked for no reason. and I don't know what to do next,OOD,single_annotator_text_only
+ecx_0183,ecx_0183,183,1,Checkout button is unresponsive.,OOD,single_annotator_text_only
+ecx_0200,ecx_0200,200,1,Credit card charged twice for single order,payment_issue,single_annotator_text_only
+ecx_0201,ecx_0201,201,1,Payment declined despite sufficient funds,payment_issue,single_annotator_text_only
+ecx_0202,ecx_0202,202,1,Refund processed but not received after 14 days,track_refund,single_annotator_text_only
+ecx_0203,ecx_0203,203,1,Bank shows pending charge but no order confirmation,payment_issue,single_annotator_text_only
+ecx_0204,ecx_0204,204,1,Recurring subscription charged after cancellation,payment_issue,single_annotator_text_only
+ecx_0205,ecx_0205,205,1,Currency conversion fee higher than advertised,payment_issue,single_annotator_text_only
+ecx_0206,ecx_0206,206,1,PayPal payment failed but amount deducted from account,payment_issue,single_annotator_text_only
+ecx_0207,ecx_0207,207,1,Partial refund missing from credit card statement,track_refund,single_annotator_text_only
+ecx_0208,ecx_0208,208,1,Saved payment method charged instead of new card,payment_issue,single_annotator_text_only
+ecx_0209,ecx_0209,209,1,Duplicate authorization holds on debit card,payment_issue,single_annotator_text_only
+ecx_0210,ecx_0210,210,1,Checkout shows 'payment successful' but order not created,payment_issue,single_annotator_text_only
+ecx_0211,ecx_0211,211,1,International transaction declined without reason,payment_issue,single_annotator_text_only
+ecx_0212,ecx_0212,212,1,Gift card balance shows zero after purchase,payment_issue,single_annotator_text_only
+ecx_0213,ecx_0213,213,1,Payment processor added unexpected service fee,payment_issue,single_annotator_text_only
+ecx_0214,ecx_0214,214,1,Credit card fraud alert triggered incorrectly,OOD,single_annotator_text_only
+ecx_0215,ecx_0215,215,1,ACH transfer reversed without notification,OOD,single_annotator_text_only
+ecx_0216,ecx_0216,216,1,Wallet balance not applied during checkout,payment_issue,single_annotator_text_only
+ecx_0217,ecx_0217,217,1,Payment method removed from account without consent,payment_issue,single_annotator_text_only
+ecx_0218,ecx_0218,218,1,Dynamic currency conversion rate was unfair,payment_issue,single_annotator_text_only
+ecx_0219,ecx_0219,219,1,Split payment option failed mid-transaction,payment_issue,single_annotator_text_only
+ecx_0220,ecx_0220,220,1,Declined card works on other websites,payment_issue,single_annotator_text_only
+ecx_0221,ecx_0221,221,1,Recurring payment date changed without notice,OOD,single_annotator_text_only
+ecx_0222,ecx_0222,222;813,2,Refund issued to wrong payment method,get_refund,single_annotator_text_only
+ecx_0223,ecx_0223,223,1,3D Secure verification failed repeatedly,payment_issue,single_annotator_text_only
+ecx_0224,ecx_0224,224,1,Payment gateway timeout caused duplicate charge,payment_issue,single_annotator_text_only
+ecx_0225,ecx_0225,225,1,Bank chargeback incorrectly denied,payment_issue,single_annotator_text_only
+ecx_0226,ecx_0226,226,1,Stored card information expired but still charged,payment_issue,single_annotator_text_only
+ecx_0227,ecx_0227,227,1,Mobile payment app scan failed at checkout,payment_issue,single_annotator_text_only
+ecx_0228,ecx_0228,228,1,Partial capture of authorized amount missing,payment_issue,single_annotator_text_only
+ecx_0229,ecx_0229,229,1,Payment processor held funds for 30+ days,payment_issue,single_annotator_text_only
+ecx_0230,ecx_0230,230,1,Checkout auto-selected premium payment method,payment_issue,single_annotator_text_only
+ecx_0231,ecx_0231,231,1,Family account shared payment without approval,payment_issue,single_annotator_text_only
+ecx_0232,ecx_0232,232,1,Currency fluctuation made final charge higher,payment_issue,single_annotator_text_only
+ecx_0233,ecx_0233,233,1,Payment confirmation email never arrived,payment_issue,single_annotator_text_only
+ecx_0234,ecx_0234,234,1,Virtual terminal transaction disappeared,payment_issue,single_annotator_text_only
+ecx_0235,ecx_0235,235,1,Payment method limit reached incorrectly,payment_issue,single_annotator_text_only
+ecx_0236,ecx_0236,236,1,Pre-authorized charge never finalized,payment_issue,single_annotator_text_only
+ecx_0237,ecx_0237,237,1,Cross-border fee not disclosed during checkout,payment_issue,single_annotator_text_only
+ecx_0238,ecx_0238,238,1,Payment plan installment failed automatically,payment_issue,single_annotator_text_only
+ecx_0239,ecx_0239,239,1,Digital wallet payment showed error but went through,payment_issue,single_annotator_text_only
+ecx_0240,ecx_0240,240,1,Charge appeared in wrong currency,payment_issue,single_annotator_text_only
+ecx_0241,ecx_0241,241,1,Payment processor account suddenly suspended,OOD,single_annotator_text_only
+ecx_0242,ecx_0242,242,1,Recurring payment amount increased secretly,payment_issue,single_annotator_text_only
+ecx_0243,ecx_0243,243,1,One-click checkout charged wrong card,payment_issue,single_annotator_text_only
+ecx_0244,ecx_0244,244,1,Payment dispute evidence submission failed,payment_issue,single_annotator_text_only
+ecx_0245,ecx_0245,245,1,Bank blocked legitimate e-commerce transaction,payment_issue,single_annotator_text_only
+ecx_0246,ecx_0246,246,1,Payment method verification charge not refunded,get_refund,single_annotator_text_only
+ecx_0247,ecx_0247,247,1,Checkout showed different amount than charged,payment_issue,single_annotator_text_only
+ecx_0248,ecx_0248,248,1,Payment link expired before completion,payment_issue,single_annotator_text_only
+ecx_0249,ecx_0249,249,1,Subscription payment skipped billing cycle,OOD,single_annotator_text_only
+ecx_0250,ecx_0250,250,1,Payment processor changed exchange rate unfairly,payment_issue,single_annotator_text_only
+ecx_0251,ecx_0251,251,1,Digital payment receipt contains errors,payment_issue,single_annotator_text_only
+ecx_0252,ecx_0252,252,1,Auto-pay attempted after cancellation,payment_issue,single_annotator_text_only
+ecx_0253,ecx_0253,253,1,Payment method country restriction not stated,check_payment_methods,single_annotator_text_only
+ecx_0254,ecx_0254,254,1,Charge appeared under different merchant name,payment_issue,single_annotator_text_only
+ecx_0255,ecx_0255,255,1,Payment authorization held too long,payment_issue,single_annotator_text_only
+ecx_0256,ecx_0256,256,1,Partial payment option disappeared at checkout,payment_issue,single_annotator_text_only
+ecx_0257,ecx_0257,257,1,Payment failure message didn't explain reason,payment_issue,single_annotator_text_only
+ecx_0258,ecx_0258,258,1,Recurring payment interval changed secretly,payment_issue,single_annotator_text_only
+ecx_0259,ecx_0259,259,1,Payment processor account access suddenly lost,OOD,single_annotator_text_only
+ecx_0260,ecx_0260,260,1,Checkout forced currency conversion unnecessarily,payment_issue,single_annotator_text_only
+ecx_0261,ecx_0261,261,1,Payment method update didn't save properly,payment_issue,single_annotator_text_only
+ecx_0262,ecx_0262,262,1,Bank charged international fee despite local vendor,payment_issue,single_annotator_text_only
+ecx_0263,ecx_0263,263,1,Payment retry system created duplicate orders,payment_issue,single_annotator_text_only
+ecx_0264,ecx_0264,264,1,Refund receipt shows wrong amount,get_refund,single_annotator_text_only
+ecx_0265,ecx_0265,265,1,Payment processor limited account without cause,OOD,single_annotator_text_only
+ecx_0266,ecx_0266,266,1,Virtual credit card declined without reason,payment_issue,single_annotator_text_only
+ecx_0267,ecx_0267,267,1,Payment agreement terms changed retroactively,payment_issue,single_annotator_text_only
+ecx_0268,ecx_0268,268,1,Checkout didn't honor payment method discount,payment_issue,single_annotator_text_only
+ecx_0269,ecx_0269,269,1,Payment verification step never completed,payment_issue,single_annotator_text_only
+ecx_0270,ecx_0270,270,1,Recurring payment failed but service continues,payment_issue,single_annotator_text_only
+ecx_0271,ecx_0271,271,1,Payment processor froze funds during dispute,payment_issue,single_annotator_text_only
+ecx_0272,ecx_0272,272,1,Bank statement shows unclear merchant descriptor,payment_issue,single_annotator_text_only
+ecx_0273,ecx_0273,273,1,Payment method removed after failed attempt,payment_issue,single_annotator_text_only
+ecx_0274,ecx_0274,274,1,Partial refund calculation was incorrect,get_refund,single_annotator_text_only
+ecx_0275,ecx_0275,275,1,Payment authorization expired too quickly,payment_issue,single_annotator_text_only
+ecx_0276,ecx_0276,276,1,Digital payment app showed success but failed,payment_issue,single_annotator_text_only
+ecx_0277,ecx_0277,277,1,Payment processor rejected valid ID verification,OOD,single_annotator_text_only
+ecx_0278,ecx_0278,278,1,Charge appeared from unknown subsidiary,payment_issue,single_annotator_text_only
+ecx_0279,ecx_0279,279,1,Payment plan terms changed without consent,payment_issue,single_annotator_text_only
+ecx_0280,ecx_0280,280,1,Checkout page displayed wrong payment options,OOD,single_annotator_text_only
+ecx_0281,ecx_0281,281,1,Payment failure due to address mismatch,payment_issue,single_annotator_text_only
+ecx_0282,ecx_0282,282,1,Recurring payment reminder never sent,OOD,single_annotator_text_only
+ecx_0283,ecx_0283,283,1,Payment processor applied wrong tax jurisdiction,payment_issue,single_annotator_text_only
+ecx_0284,ecx_0284,284,1,Bank reversed legitimate e-commerce payment,payment_issue,single_annotator_text_only
+ecx_0285,ecx_0285,285,1,Payment method icon showed incorrectly,OOD,single_annotator_text_only
+ecx_0286,ecx_0286,286;842,2,Refund status shows complete but money missing,track_refund,single_annotator_text_only
+ecx_0287,ecx_0287,287,1,Payment gateway connection failed repeatedly,payment_issue,single_annotator_text_only
+ecx_0288,ecx_0288,288,1,Subscription payment method update didn't save,OOD,single_annotator_text_only
+ecx_0289,ecx_0289,289,1,Payment processor charged incorrect conversion,payment_issue,single_annotator_text_only
+ecx_0290,ecx_0290,290,1,Checkout forced payment method registration,OOD,single_annotator_text_only
+ecx_0291,ecx_0291,291,1,Payment authorization disappeared from history,payment_issue,single_annotator_text_only
+ecx_0292,ecx_0292,292,1,Bank charged cash advance fee incorrectly,OOD,single_annotator_text_only
+ecx_0293,ecx_0293,293,1,Payment retry caused overdraft fee,payment_issue,single_annotator_text_only
+ecx_0294,ecx_0294,294,1,Refund to original payment method not possible,get_refund,single_annotator_text_only
+ecx_0295,ecx_0295,295,1,Payment processor demanded unnecessary KYC,OOD,single_annotator_text_only
+ecx_0296,ecx_0296,296,1,Virtual terminal transaction lacked details,payment_issue,single_annotator_text_only
+ecx_0297,ecx_0297,297,1,Payment plan auto-changed to higher amount,payment_issue,single_annotator_text_only
+ecx_0298,ecx_0298,298,1,Checkout didn't show payment processor fees,payment_issue,single_annotator_text_only
+ecx_0299,ecx_0299,299,1,Payment method country verification failed,payment_issue,single_annotator_text_only
+ecx_0300,ecx_0300,300,1,Tracking shows 'delivered' but nothing received,track_order,single_annotator_text_only
+ecx_0301,ecx_0301,301,1,No tracking number provided after 5 business days,track_order,single_annotator_text_only
+ecx_0302,ecx_0302,302,1,Tracking stuck on 'label created' for 1 week,track_order,single_annotator_text_only
+ecx_0303,ecx_0303,303,1,Carrier website says 'invalid tracking number',track_order,single_annotator_text_only
+ecx_0304,ecx_0304,304,1,Package marked delivered to wrong city/state,track_order,single_annotator_text_only
+ecx_0305,ecx_0305,305,1,Tracking status hasn't updated in 10+ days,track_order,single_annotator_text_only
+ecx_0306,ecx_0306,306,1,Received someone else's tracking number,track_order,single_annotator_text_only
+ecx_0307,ecx_0307,307,1,Multiple items show same tracking number,track_order,single_annotator_text_only
+ecx_0308,ecx_0308,308,1,Tracking shows 'return to sender' without reason,track_order,single_annotator_text_only
+ecx_0309,ecx_0309,309,1,Delivery date changed 5 times in system,delivery_period,single_annotator_text_only
+ecx_0310,ecx_0310,310,1,Tracking link goes to wrong carrier website,track_order,single_annotator_text_only
+ecx_0311,ecx_0311,311,1,International package stuck at customs without updates,track_order,single_annotator_text_only
+ecx_0312,ecx_0312,312,1,Tracking shows 'delivery attempted' but no notice left,track_order,single_annotator_text_only
+ecx_0313,ecx_0313,313,1,Order marked 'shipped' but carrier hasn't received it,track_order,single_annotator_text_only
+ecx_0314,ecx_0314,314,1,Two tracking numbers for same order show different statuses,track_order,single_annotator_text_only
+ecx_0315,ecx_0315,315,1,Tracking shows 'out for delivery' for 3 days,track_order,single_annotator_text_only
+ecx_0316,ecx_0316,316,1,Customer received package but tracking shows 'pending',track_order,single_annotator_text_only
+ecx_0317,ecx_0317,317,1,Tracking number from merchant doesn't work with carrier,track_order,single_annotator_text_only
+ecx_0318,ecx_0318,318,1,Package scanned at wrong distribution center,track_order,single_annotator_text_only
+ecx_0319,ecx_0319,319,1,Delivery exception noted but no explanation,track_order,single_annotator_text_only
+ecx_0320,ecx_0320,320,1,Tracking shows 'in transit' for 2 weeks with no location,track_order,single_annotator_text_only
+ecx_0321,ecx_0321,321,1,Received tracking email but order shows 'unfulfilled',track_order,single_annotator_text_only
+ecx_0322,ecx_0322,322,1,Carrier claims package delivered but security cameras show nothing,track_order,single_annotator_text_only
+ecx_0323,ecx_0323,323,1,Tracking shows 'delivered to agent' but no agent exists,track_order,single_annotator_text_only
+ecx_0324,ecx_0324,324,1,Multiple packages merged under one tracking without notice,track_order,single_annotator_text_only
+ecx_0325,ecx_0325,325,1,Tracking status in app contradicts carrier website,track_order,single_annotator_text_only
+ecx_0326,ecx_0326,326,1,Delivery date passed with no tracking updates,track_order,single_annotator_text_only
+ecx_0327,ecx_0327,327,1,Tracking shows 'held at location' but no location given,track_order,single_annotator_text_only
+ecx_0328,ecx_0328,328,1,Package scanned as 'delivered' 24 hours before actual delivery,track_order,single_annotator_text_only
+ecx_0329,ecx_0329,329,1,International tracking stops at border crossing,track_order,single_annotator_text_only
+ecx_0330,ecx_0330,330,1,Order marked 'complete' but never shipped,track_order,single_annotator_text_only
+ecx_0331,ecx_0331,331,1,Tracking shows 'returned' but customer didn't request return,track_order,single_annotator_text_only
+ecx_0332,ecx_0332,332,1,Carrier website shows different weight than ordered item,OOD,single_annotator_text_only
+ecx_0333,ecx_0333,333,1,Delivery notification received for wrong address,track_order,single_annotator_text_only
+ecx_0334,ecx_0334,334,1,Tracking shows 'damaged' but no contact from carrier,track_order,single_annotator_text_only
+ecx_0335,ecx_0335,335,1,Package scanned at same location 5 days in a row,track_order,single_annotator_text_only
+ecx_0336,ecx_0336,336,1,Express shipping shows no better progress than standard,track_order,single_annotator_text_only
+ecx_0337,ecx_0337,337,1,Tracking number recycled from previous order,track_order,single_annotator_text_only
+ecx_0338,ecx_0338,338,1,Delivery timeframe window missed by 3+ days,track_order,single_annotator_text_only
+ecx_0339,ecx_0339,339,1,Tracking shows 'weather delay' but no weather issues,track_order,single_annotator_text_only
+ecx_0340,ecx_0340,340,1,Signature confirmation required but driver didn't collect,track_order,single_annotator_text_only
+ecx_0341,ecx_0341,341,1,Package dimensions in tracking don't match order,OOD,single_annotator_text_only
+ecx_0342,ecx_0342,342,1,Tracking shows 'delivered to mailbox' but no mailbox exists,track_order,single_annotator_text_only
+ecx_0343,ecx_0343,343,1,Order status changed from 'delivered' back to 'in transit',track_order,single_annotator_text_only
+ecx_0344,ecx_0344,344,1,Carrier claims 'business closed' but business was open,track_order,single_annotator_text_only
+ecx_0345,ecx_0345,345,1,Tracking shows 'delivered to front door' for apartment building,track_order,single_annotator_text_only
+ecx_0346,ecx_0346,346,1,Delivery exception for 'invalid address' but address is correct,change_shipping_address,single_annotator_text_only
+ecx_0347,ecx_0347,347,1,Package shows 'out for delivery' in wrong timezone,track_order,single_annotator_text_only
+ecx_0348,ecx_0348,348,1,Tracking updates only show country-level location,track_order,single_annotator_text_only
+ecx_0349,ecx_0349,349,1,Delivery notification came 2 days after actual delivery,track_order,single_annotator_text_only
+ecx_0350,ecx_0350,350,1,Tracking shows 'pending' but customer received item,track_order,single_annotator_text_only
+ecx_0351,ecx_0351,351,1,Carrier marked package 'undeliverable' without attempt,track_order,single_annotator_text_only
+ecx_0352,ecx_0352,352,1,Order status says 'shipped' but no tracking available,track_order,single_annotator_text_only
+ecx_0353,ecx_0353,353,1,Tracking shows 'delivered to parcel locker' but no code provided,track_order,single_annotator_text_only
+ecx_0354,ecx_0354,354,1,Package scanned at destination facility then disappeared,track_order,single_annotator_text_only
+ecx_0355,ecx_0355,355,1,Delivery timeframe promised by merchant doesn't match carrier,delivery_period,single_annotator_text_only
+ecx_0356,ecx_0356,356,1,Tracking shows 'in transit' but carrier confirms lost,track_order,single_annotator_text_only
+ecx_0357,ecx_0357,357,1,Signature required but package left with unauthorized person,track_order,single_annotator_text_only
+ecx_0358,ecx_0358,358,1,Tracking shows 'delivered' but recipient was on vacation,track_order,single_annotator_text_only
+ecx_0359,ecx_0359,359,1,Multiple tracking numbers for single order don't correlate,track_order,single_annotator_text_only
+ecx_0360,ecx_0360,360,1,Carrier attempted delivery outside business hours,track_order,single_annotator_text_only
+ecx_0361,ecx_0361,361,1,Tracking shows 'delivered to neighbor' but no neighbor has it,track_order,single_annotator_text_only
+ecx_0362,ecx_0362,362,1,Package weight in tracking shows zero pounds,track_order,single_annotator_text_only
+ecx_0363,ecx_0363,363,1,Delivery notification lists wrong carrier,track_order,single_annotator_text_only
+ecx_0364,ecx_0364,364,1,Tracking shows 'exception' but no details provided,track_order,single_annotator_text_only
+ecx_0365,ecx_0365,365,1,Order marked 'shipped' but merchant admits not shipped,track_order,single_annotator_text_only
+ecx_0366,ecx_0366,366,1,Package scanned at facility 500 miles from destination daily,track_order,single_annotator_text_only
+ecx_0367,ecx_0367,367,1,Tracking shows 'delivery attempted' but no doorbell rang,track_order,single_annotator_text_only
+ecx_0368,ecx_0368,368,1,Delivery date changed after cutoff time passed,delivery_period,single_annotator_text_only
+ecx_0369,ecx_0369,369,1,Carrier claims 'recipient refused' but no attempt made,track_order,single_annotator_text_only
+ecx_0370,ecx_0370,370,1,Tracking shows 'forwarded' but customer didn't request,track_order,single_annotator_text_only
+ecx_0371,ecx_0371,371,1,Package scanned as 'sorted' then no updates for 1 week,track_order,single_annotator_text_only
+ecx_0372,ecx_0372,372,1,Delivery timeframe given by customer service was false,delivery_period,single_annotator_text_only
+ecx_0373,ecx_0373,373,1,Tracking shows 'on vehicle' for 4 consecutive days,track_order,single_annotator_text_only
+ecx_0374,ecx_0374,374,1,Carrier website shows delivery to wrong zip code,track_order,single_annotator_text_only
+ecx_0375,ecx_0375,375,1,Order status changed to 'delivered' before shipping,track_order,single_annotator_text_only
+ecx_0376,ecx_0376,376,1,Tracking shows 'inbound to customs' for 3 weeks,track_order,single_annotator_text_only
+ecx_0377,ecx_0377,377,1,Delivery notification lists wrong product description,OOD,single_annotator_text_only
+ecx_0378,ecx_0378,378,1,Package shows 'returned to sender' while in transit,track_order,single_annotator_text_only
+ecx_0379,ecx_0379,379,1,Tracking updates only appear after delivery occurs,track_order,single_annotator_text_only
+ecx_0380,ecx_0380,380,1,Carrier left package in unsecured location despite instructions,track_order,single_annotator_text_only
+ecx_0381,ecx_0381,381,1,Tracking shows 'delivered' but signature doesn't match,track_order,single_annotator_text_only
+ecx_0382,ecx_0382,382,1,Delivery exception for 'animal interference' in high-rise building,track_order,single_annotator_text_only
+ecx_0383,ecx_0383,383,1,Package scanned at origin facility then no updates,track_order,single_annotator_text_only
+ecx_0384,ecx_0384,384,1,Order status says 'shipped' but merchant can't provide tracking,track_order,single_annotator_text_only
+ecx_0385,ecx_0385,385,1,Tracking shows 'delivered to dock' at residential address,track_order,single_annotator_text_only
+ecx_0386,ecx_0386,386,1,Carrier marked 'delivery attempted' during known absence,track_order,single_annotator_text_only
+ecx_0387,ecx_0387,387,1,Package shows 'out for delivery' in wrong state,track_order,single_annotator_text_only
+ecx_0388,ecx_0388,388,1,Delivery notification lists incorrect recipient name,track_order,single_annotator_text_only
+ecx_0389,ecx_0389,389,1,Tracking shows 'held for future delivery date' without request,track_order,single_annotator_text_only
+ecx_0390,ecx_0390,390,1,Carrier claims 'secure location' but package was stolen,track_order,single_annotator_text_only
+ecx_0391,ecx_0391,391,1,Package scanned as 'loaded on wrong truck' repeatedly,track_order,single_annotator_text_only
+ecx_0392,ecx_0392,392,1,Order status changed to 'lost' after delivery timeframe,track_order,single_annotator_text_only
+ecx_0393,ecx_0393,393,1,Tracking shows 'delivered to parcel room' but none exists,track_order,single_annotator_text_only
+ecx_0394,ecx_0394,394,1,Delivery exception for 'missing apartment number' when provided,track_order,single_annotator_text_only
+ecx_0395,ecx_0395,395,1,Package shows 'in transit' while return refund processed,AMBIGUOUS,single_annotator_text_only
+ecx_0396,ecx_0396,396,1,Tracking updates show impossible location jumps,track_order,single_annotator_text_only
+ecx_0397,ecx_0397,397,1,Carrier marked 'delivered to receptionist' at home address,track_order,single_annotator_text_only
+ecx_0398,ecx_0398,398,1,Order status says 'delivered' but weight shows empty package,OOD,single_annotator_text_only
+ecx_0399,ecx_0399,399,1,Tracking shows 'available for pickup' at wrong location,track_order,single_annotator_text_only
+ecx_0400,ecx_0400,400,1,Delivery notification came before shipping confirmation,track_order,single_annotator_text_only
+ecx_0401,ecx_0401,401,1,Package scanned 'left at front desk' but no desk exists,track_order,single_annotator_text_only
+ecx_0402,ecx_0402,402,1,Carrier claims 'delivered to household member' but lives alone,track_order,single_annotator_text_only
+ecx_0403,ecx_0403,403,1,Tracking shows 'on hold' but no reason given,track_order,single_annotator_text_only
+ecx_0404,ecx_0404,404,1,Order status says 'shipped' but carrier has no record,track_order,single_annotator_text_only
+ecx_0405,ecx_0405,405,1,Subscription auto-renewed after cancellation,payment_issue,single_annotator_text_only
+ecx_0406,ecx_0406,406,1,Free trial converted to paid without warning,payment_issue,single_annotator_text_only
+ecx_0407,ecx_0407,407,1,Can't find cancellation option in account,cancel_order,single_annotator_text_only
+ecx_0408,ecx_0408,408,1,Charged annual rate when monthly was selected,payment_issue,single_annotator_text_only
+ecx_0409,ecx_0409,409,1,Renewal price increased without notification,payment_issue,single_annotator_text_only
+ecx_0410,ecx_0410,410,1,Subscription renewed 3 days before expiration,payment_issue,single_annotator_text_only
+ecx_0411,ecx_0411,411,1,Canceled but still have access to service,OOD,single_annotator_text_only
+ecx_0412,ecx_0412,412,1,Account shows 'active' after cancellation,OOD,single_annotator_text_only
+ecx_0413,ecx_0413,413,1,Charged during cooling-off period,payment_issue,single_annotator_text_only
+ecx_0414,ecx_0414,414,1,Auto-renewal toggle resets itself,OOD,single_annotator_text_only
+ecx_0415,ecx_0415,415,1,Subscription renewed while paused,OOD,single_annotator_text_only
+ecx_0416,ecx_0416,416,1,Payment failed but service wasn't suspended,payment_issue,single_annotator_text_only
+ecx_0417,ecx_0417,417,1,Charged for premium tier after downgrade,payment_issue,single_annotator_text_only
+ecx_0418,ecx_0418,418,1,Cancelation requires phone call only,cancel_order,single_annotator_text_only
+ecx_0419,ecx_0419,419,1,Auto-renewal terms changed without notice,OOD,single_annotator_text_only
+ecx_0420,ecx_0420,420,1,Subscription renewed after refund request,OOD,single_annotator_text_only
+ecx_0421,ecx_0421,421,1,Free trial required credit card upfront,OOD,single_annotator_text_only
+ecx_0422,ecx_0422,422,1,Charged before free trial ended,payment_issue,single_annotator_text_only
+ecx_0423,ecx_0423,423,1,Cancelation page gives 404 error,cancel_order,single_annotator_text_only
+ecx_0424,ecx_0424,424,1,Renewal receipt sent to wrong email,OOD,single_annotator_text_only
+ecx_0425,ecx_0425,425,1,Subscription renewed with expired card,payment_issue,single_annotator_text_only
+ecx_0426,ecx_0426,426,1,Account says 'canceled' but still charged,payment_issue,single_annotator_text_only
+ecx_0427,ecx_0427,427,1,Auto-renewal date changes automatically,OOD,single_annotator_text_only
+ecx_0428,ecx_0428,428,1,Charged annual when canceling monthly,payment_issue,single_annotator_text_only
+ecx_0429,ecx_0429,429,1,Trial period shortened without notice,OOD,single_annotator_text_only
+ecx_0430,ecx_0430,430,1,Subscription restarted after 6 months,OOD,single_annotator_text_only
+ecx_0431,ecx_0431,431,1,Cancelation requires submitting ID,cancel_order,single_annotator_text_only
+ecx_0432,ecx_0432,432,1,Auto-renewal turned back on after update,OOD,single_annotator_text_only
+ecx_0433,ecx_0433,433,1,Charged during grace period,payment_issue,single_annotator_text_only
+ecx_0434,ecx_0434,434,1,Free trial counted as first payment,payment_issue,single_annotator_text_only
+ecx_0435,ecx_0435,435,1,Subscription renewed after chargeback,OOD,single_annotator_text_only
+ecx_0436,ecx_0436,436,1,Cancelation button hidden in settings,cancel_order,single_annotator_text_only
+ecx_0437,ecx_0437,437,1,Auto-renewal receipt has no opt-out,OOD,single_annotator_text_only
+ecx_0438,ecx_0438,438,1,Charged full price after discount period,payment_issue,single_annotator_text_only
+ecx_0439,ecx_0439,439,1,Trial auto-converted without reminder,payment_issue,single_annotator_text_only
+ecx_0440,ecx_0440,440,1,Subscription renewed after death of user,OOD,single_annotator_text_only
+ecx_0441,ecx_0441,441,1,Cancelation requires mailed letter,cancel_order,single_annotator_text_only
+ecx_0442,ecx_0442,442,1,Auto-renewal uses different payment method,payment_issue,single_annotator_text_only
+ecx_0443,ecx_0443,443,1,Charged during account suspension,payment_issue,single_annotator_text_only
+ecx_0444,ecx_0444,444,1,Free trial required social media post,OOD,single_annotator_text_only
+ecx_0445,ecx_0445,445,1,Subscription renewed after 3 cancellations,OOD,single_annotator_text_only
+ecx_0446,ecx_0446,446,1,Account shows inactive but still billing,payment_issue,single_annotator_text_only
+ecx_0447,ecx_0447,447,1,Auto-renewal charges higher than agreed,payment_issue,single_annotator_text_only
+ecx_0448,ecx_0448,448,1,Charged before service activation,payment_issue,single_annotator_text_only
+ecx_0449,ecx_0449,449,1,Cancelation requires in-person visit,OOD,single_annotator_text_only
+ecx_0450,ecx_0450,450,1,Renewal notification sent after charge,OOD,single_annotator_text_only
+ecx_0451,ecx_0451,451,1,Subscription restarted after 1 year,OOD,single_annotator_text_only
+ecx_0452,ecx_0452,452,1,Auto-renewal terms in hidden FAQ,OOD,single_annotator_text_only
+ecx_0453,ecx_0453,453,1,Charged for add-on never selected,payment_issue,single_annotator_text_only
+ecx_0454,ecx_0454,454,1,Free trial required survey completion,OOD,single_annotator_text_only
+ecx_0455,ecx_0455,455,1,Subscription renewed during dispute,OOD,single_annotator_text_only
+ecx_0456,ecx_0456,456,1,Cancelation page asks for feedback first,cancel_order,single_annotator_text_only
+ecx_0457,ecx_0457,457,1,Auto-renewal uses old card on file,payment_issue,single_annotator_text_only
+ecx_0458,ecx_0458,458,1,Charged after moving countries,payment_issue,single_annotator_text_only
+ecx_0459,ecx_0459,459,1,Trial period changed retroactively,OOD,single_annotator_text_only
+ecx_0460,ecx_0460,460,1,Subscription renewed after bank change,payment_issue,single_annotator_text_only
+ecx_0461,ecx_0461,461,1,Account cancellation not synced with billing,payment_issue,single_annotator_text_only
+ecx_0462,ecx_0462,462,1,Auto-renewal charges tax suddenly,payment_issue,single_annotator_text_only
+ecx_0463,ecx_0463,463,1,Charged during military deployment,OOD,single_annotator_text_only
+ecx_0464,ecx_0464,464,1,Free trial required friend referral,OOD,single_annotator_text_only
+ecx_0465,ecx_0465,465,1,Subscription renewed after fraud report,OOD,single_annotator_text_only
+ecx_0466,ecx_0466,466,1,Cancelation requires 30-day notice,cancel_order,single_annotator_text_only
+ecx_0467,ecx_0467,467,1,Auto-renewal uses wrong currency,payment_issue,single_annotator_text_only
+ecx_0468,ecx_0468,468,1,Charged during natural disaster,OOD,single_annotator_text_only
+ecx_0469,ecx_0469,469,1,Trial required minimum usage hours,OOD,single_annotator_text_only
+ecx_0470,ecx_0470,470,1,Subscription renewed after bankruptcy,OOD,single_annotator_text_only
+ecx_0471,ecx_0471,471,1,Account shows canceled but keeps billing,payment_issue,single_annotator_text_only
+ecx_0472,ecx_0472,472,1,Auto-renewal charges processing fee,payment_issue,single_annotator_text_only
+ecx_0473,ecx_0473,473,1,Charged during hospital stay,OOD,single_annotator_text_only
+ecx_0474,ecx_0474,474,1,Free trial required app download,OOD,single_annotator_text_only
+ecx_0475,ecx_0475,475,1,Subscription renewed after death,OOD,single_annotator_text_only
+ecx_0476,ecx_0476,476,1,Cancelation requires notarized form,cancel_order,single_annotator_text_only
+ecx_0477,ecx_0477,477,1,Auto-renewal terms in image file,OOD,single_annotator_text_only
+ecx_0478,ecx_0478,478,1,Charged during service outage,payment_issue,single_annotator_text_only
+ecx_0479,ecx_0479,479,1,Trial required credit score check,OOD,single_annotator_text_only
+ecx_0480,ecx_0480,480,1,Subscription renewed after divorce,OOD,single_annotator_text_only
+ecx_0481,ecx_0481,481,1,Account cancellation requires video call,OOD,single_annotator_text_only
+ecx_0482,ecx_0482,482,1,Auto-renewal charges foreign fee,payment_issue,single_annotator_text_only
+ecx_0483,ecx_0483,483,1,Charged during declared disability,OOD,single_annotator_text_only
+ecx_0484,ecx_0484,484,1,Free trial required biometric data,OOD,single_annotator_text_only
+ecx_0485,ecx_0485,485,1,Subscription renewed after FTC complaint,OOD,single_annotator_text_only
+ecx_0486,ecx_0486,486,1,Cancelation page has fake error,cancel_order,single_annotator_text_only
+ecx_0487,ecx_0487,487,1,Auto-renewal uses dynamic pricing,payment_issue,single_annotator_text_only
+ecx_0488,ecx_0488,488,1,Charged during declared bankruptcy,payment_issue,single_annotator_text_only
+ecx_0489,ecx_0489,489,1,Trial required background check,OOD,single_annotator_text_only
+ecx_0490,ecx_0490,490,1,Subscription renewed after class action,OOD,single_annotator_text_only
+ecx_0491,ecx_0491,491,1,Account shows expired but still bills,payment_issue,single_annotator_text_only
+ecx_0492,ecx_0492,492,1,Auto-renewal charges restoration fee,payment_issue,single_annotator_text_only
+ecx_0493,ecx_0493,493,1,Charged during declared pandemic,OOD,single_annotator_text_only
+ecx_0494,ecx_0494,494,1,Free trial required DNA sample,OOD,single_annotator_text_only
+ecx_0495,ecx_0495,495,1,Subscription renewed after GDPR request,OOD,single_annotator_text_only
+ecx_0496,ecx_0496,496,1,Cancelation requires minimum age,OOD,single_annotator_text_only
+ecx_0497,ecx_0497,497,1,Auto-renewal uses crypto wallet,OOD,single_annotator_text_only
+ecx_0498,ecx_0498,498,1,Charged during declared emergency,OOD,single_annotator_text_only
+ecx_0499,ecx_0499,499,1,Trial required facial recognition,OOD,single_annotator_text_only
+ecx_0500,ecx_0500,500,1,Subscription renewed after court order,OOD,single_annotator_text_only
+ecx_0501,ecx_0501,501,1,Account cancellation requires blood test,OOD,single_annotator_text_only
+ecx_0502,ecx_0502,502,1,Cart empties automatically after adding items,OOD,single_annotator_text_only
+ecx_0503,ecx_0503,503,1,Payment fails at final step with no error message,payment_issue,single_annotator_text_only
+ecx_0504,ecx_0504,504,1,Items disappear when proceeding to checkout,OOD,single_annotator_text_only
+ecx_0505,ecx_0505,505,1,Checkout button becomes unclickable,OOD,single_annotator_text_only
+ecx_0506,ecx_0506,506,1,Shipping options fail to load at checkout,OOD,single_annotator_text_only
+ecx_0507,ecx_0507,507,1,Coupon applies but then disappears at payment,OOD,single_annotator_text_only
+ecx_0508,ecx_0508,508,1,Browser crashes when clicking checkout,OOD,single_annotator_text_only
+ecx_0509,ecx_0509,509,1,Cart shows wrong currency conversion,payment_issue,single_annotator_text_only
+ecx_0510,ecx_0510,510,1,Quantity changes reset when updating cart,OOD,single_annotator_text_only
+ecx_0511,ecx_0511,511,1,Checkout page displays wrong tax amount,payment_issue,single_annotator_text_only
+ecx_0512,ecx_0512,512,1,Login required error appears for guest checkout,OOD,single_annotator_text_only
+ecx_0513,ecx_0513,513,1,Mobile app freezes during address entry,OOD,single_annotator_text_only
+ecx_0514,ecx_0514,514,1,Checkout loops back to cart repeatedly,OOD,single_annotator_text_only
+ecx_0515,ecx_0515,515,1,Payment methods fail to load,OOD,single_annotator_text_only
+ecx_0516,ecx_0516,516,1,Auto-filled address information gets cleared,change_shipping_address,single_annotator_text_only
+ecx_0517,ecx_0517,517,1,Checkout progress tracker shows wrong step,OOD,single_annotator_text_only
+ecx_0518,ecx_0518,518,1,Page scrolls to top during credit card entry,OOD,single_annotator_text_only
+ecx_0519,ecx_0519,519,1,Multiple identical items get added to cart,OOD,single_annotator_text_only
+ecx_0520,ecx_0520,520,1,Checkout page shows expired security certificate,OOD,single_annotator_text_only
+ecx_0521,ecx_0521,521,1,Saved payment methods appear as invalid,payment_issue,single_annotator_text_only
+ecx_0522,ecx_0522,522,1,Checkout calculates wrong shipping timeline,delivery_period,single_annotator_text_only
+ecx_0523,ecx_0523,523,1,Browser back button breaks checkout flow,OOD,single_annotator_text_only
+ecx_0524,ecx_0524,524,1,Gift options disappear at payment step,OOD,single_annotator_text_only
+ecx_0525,ecx_0525,525,1,Checkout displays 'invalid field' with no indication,OOD,single_annotator_text_only
+ecx_0526,ecx_0526,526,1,Cart totals don't match checkout totals,payment_issue,single_annotator_text_only
+ecx_0527,ecx_0527,527,1,Checkout page fails in incognito mode,OOD,single_annotator_text_only
+ecx_0528,ecx_0528,528,1,Address validation rejects correct addresses,set_up_shipping_address,single_annotator_text_only
+ecx_0529,ecx_0529,529,1,Checkout autofills wrong credit card details,OOD,single_annotator_text_only
+ecx_0530,ecx_0530,530,1,Page reloads during 3D Secure verification,OOD,single_annotator_text_only
+ecx_0531,ecx_0531,531,1,Checkout shows out-of-stock items as available,OOD,single_annotator_text_only
+ecx_0532,ecx_0532,532,1,Express checkout ignores selected options,OOD,single_annotator_text_only
+ecx_0533,ecx_0533,533,1,Checkout progress bar gets stuck at 99%,OOD,single_annotator_text_only
+ecx_0534,ecx_0534,534,1,Captcha fails to load at payment step,OOD,single_annotator_text_only
+ecx_0535,ecx_0535,535,1,Checkout applies wrong regional pricing,payment_issue,single_annotator_text_only
+ecx_0536,ecx_0536,536,1,Browser warns of insecure form submission,OOD,single_annotator_text_only
+ecx_0537,ecx_0537,537,1,Checkout page elements overlap on mobile,OOD,single_annotator_text_only
+ecx_0538,ecx_0538,538,1,Saved cart loads wrong item quantities,OOD,single_annotator_text_only
+ecx_0539,ecx_0539,539,1,Checkout shows duplicate payment buttons,OOD,single_annotator_text_only
+ecx_0540,ecx_0540,540,1,Tax calculation fails for international orders,payment_issue,single_annotator_text_only
+ecx_0541,ecx_0541,541,1,Checkout autoselects express shipping,OOD,single_annotator_text_only
+ecx_0542,ecx_0542,542,1,Credit card fields reject valid numbers,payment_issue,single_annotator_text_only
+ecx_0543,ecx_0543,543,1,Checkout page timeout too short,OOD,single_annotator_text_only
+ecx_0544,ecx_0544,544,1,Browser autofill breaks form validation,OOD,single_annotator_text_only
+ecx_0545,ecx_0545,545,1,Checkout shows wrong item thumbnails,OOD,single_annotator_text_only
+ecx_0546,ecx_0546,546,1,One-click purchase triggers accidentally,cancel_order,single_annotator_text_only
+ecx_0547,ecx_0547,547,1,Checkout calculates discounts incorrectly,OOD,single_annotator_text_only
+ecx_0548,ecx_0548,548,1,Page crashes when applying gift card,payment_issue,single_annotator_text_only
+ecx_0549,ecx_0549,549,1,Checkout suggests wrong saved addresses,change_shipping_address,single_annotator_text_only
+ecx_0550,ecx_0550,550,1,CVV field disappears after card number entry,OOD,single_annotator_text_only
+ecx_0551,ecx_0551,551,1,Checkout applies sales tax to exempt items,payment_issue,single_annotator_text_only
+ecx_0552,ecx_0552,552,1,Mobile keyboard covers payment buttons,OOD,single_annotator_text_only
+ecx_0553,ecx_0553,553,1,Checkout shows 'processing' indefinitely,OOD,single_annotator_text_only
+ecx_0554,ecx_0554,554,1,Cart displays wrong inventory status,OOD,single_annotator_text_only
+ecx_0555,ecx_0555,555,1,Checkout fails when using VPN,OOD,single_annotator_text_only
+ecx_0556,ecx_0556,556,1,Address fields rearrange during entry,OOD,single_annotator_text_only
+ecx_0557,ecx_0557,557,1,Checkout duplicates line items,OOD,single_annotator_text_only
+ecx_0558,ecx_0558,558,1,Payment icons fail to display properly,OOD,single_annotator_text_only
+ecx_0559,ecx_0559,559,1,Checkout shows wrong default country,set_up_shipping_address,single_annotator_text_only
+ecx_0560,ecx_0560,560,1,Page jumps during credit card entry,OOD,single_annotator_text_only
+ecx_0561,ecx_0561,561,1,Checkout applies wrong membership discount,OOD,single_annotator_text_only
+ecx_0562,ecx_0562,562,1,Saved cart shows unavailable items,OOD,single_annotator_text_only
+ecx_0563,ecx_0563,563,1,Checkout fails after password manager autofill,OOD,single_annotator_text_only
+ecx_0564,ecx_0564,564,1,Form labels mismatch with input fields,OOD,single_annotator_text_only
+ecx_0565,ecx_0565,565,1,Checkout displays cached pricing data,OOD,single_annotator_text_only
+ecx_0566,ecx_0566,566,1,Quantity selector breaks at checkout,OOD,single_annotator_text_only
+ecx_0567,ecx_0567,567,1,Checkout shows wrong loyalty points balance,OOD,single_annotator_text_only
+ecx_0568,ecx_0568,568,1,Browser warns of mixed content errors,OOD,single_annotator_text_only
+ecx_0569,ecx_0569,569,1,Checkout autocompletes wrong CVV,OOD,single_annotator_text_only
+ecx_0570,ecx_0570,570,1,Shipping calculator shows impossible dates,delivery_period,single_annotator_text_only
+ecx_0571,ecx_0571,571,1,Checkout fails when cookies are blocked,OOD,single_annotator_text_only
+ecx_0572,ecx_0572,572,1,Credit card type detection fails,payment_issue,single_annotator_text_only
+ecx_0573,ecx_0573,573,1,Checkout displays wrong currency symbol,payment_issue,single_annotator_text_only
+ecx_0574,ecx_0574,574,1,Page elements shift during form entry,OOD,single_annotator_text_only
+ecx_0575,ecx_0575,575,1,Checkout shows expired promotion codes,OOD,single_annotator_text_only
+ecx_0576,ecx_0576,576,1,Password requirements hidden until error,OOD,single_annotator_text_only
+ecx_0577,ecx_0577,577,1,Checkout applies wrong bulk discount,OOD,single_annotator_text_only
+ecx_0578,ecx_0578,578,1,Cart icon shows wrong item count,OOD,single_annotator_text_only
+ecx_0579,ecx_0579,579,1,Checkout fails when adblocker is enabled,OOD,single_annotator_text_only
+ecx_0580,ecx_0580,580,1,Form submits before completion,OOD,single_annotator_text_only
+ecx_0581,ecx_0581,581,1,Checkout displays wrong product options,OOD,single_annotator_text_only
+ecx_0582,ecx_0582,582,1,Mobile number validation rejects valid numbers,OOD,single_annotator_text_only
+ecx_0583,ecx_0583,583,1,Checkout shows wrong estimated delivery,delivery_period,single_annotator_text_only
+ecx_0584,ecx_0584,584,1,Browser back button loses form data,OOD,single_annotator_text_only
+ecx_0585,ecx_0585,585,1,Checkout autofills old billing addresses,OOD,single_annotator_text_only
+ecx_0586,ecx_0586,586,1,Payment method descriptions get cut off,OOD,single_annotator_text_only
+ecx_0587,ecx_0587,587,1,Checkout fails after browser update,OOD,single_annotator_text_only
+ecx_0588,ecx_0588,588,1,Security warnings appear during checkout,OOD,single_annotator_text_only
+ecx_0589,ecx_0589,589,1,Checkout shows wrong reward tiers,OOD,single_annotator_text_only
+ecx_0590,ecx_0590,590,1,Dropdown menus fail on touch devices,OOD,single_annotator_text_only
+ecx_0591,ecx_0591,591,1,Checkout calculates wrong bundle pricing,OOD,single_annotator_text_only
+ecx_0592,ecx_0592,592,1,Page reload loses applied discounts,OOD,single_annotator_text_only
+ecx_0593,ecx_0593,593,1,Checkout displays conflicting error messages,OOD,single_annotator_text_only
+ecx_0594,ecx_0594,594,1,Form validation triggers too early,OOD,single_annotator_text_only
+ecx_0595,ecx_0595,595,1,Checkout shows wrong subscription terms,OOD,single_annotator_text_only
+ecx_0596,ecx_0596,596,1,Credit card scanning feature fails,payment_issue,single_annotator_text_only
+ecx_0597,ecx_0597,597,1,Checkout suggests wrong shipping method,OOD,single_annotator_text_only
+ecx_0598,ecx_0598,598,1,Loading spinner never completes,OOD,single_annotator_text_only
+ecx_0599,ecx_0599,599,1,Checkout fails when resuming from sleep,OOD,single_annotator_text_only
+ecx_0600,ecx_0600,600,1,Website shows 'in stock' but order canceled for unavailable item,OOD,single_annotator_text_only
+ecx_0601,ecx_0601,601,1,Received different color than what was shipped,OOD,single_annotator_text_only
+ecx_0602,ecx_0602,602,1,Backordered item never arrived after 2 months,track_order,single_annotator_text_only
+ecx_0603,ecx_0603,603,1,Product page shows 10+ available but can't add to cart,OOD,single_annotator_text_only
+ecx_0604,ecx_0604,604,1,Received refurbished item when new was ordered,OOD,single_annotator_text_only
+ecx_0605,ecx_0605,605,1,Warehouse location shows stock but website says sold out,OOD,single_annotator_text_only
+ecx_0606,ecx_0606,606,1,Item marked 'low stock' for 6 weeks but never sells out,OOD,single_annotator_text_only
+ecx_0607,ecx_0607,607,1,Subscription auto-ship failed due to 'out of stock',OOD,single_annotator_text_only
+ecx_0608,ecx_0608,608,1,Received wrong size despite order confirmation showing correct,OOD,single_annotator_text_only
+ecx_0609,ecx_0609,609,1,Flash sale item showed available but immediately sold out,OOD,single_annotator_text_only
+ecx_0610,ecx_0610,610,1,Pre-order release date pushed back 3 times,delivery_period,single_annotator_text_only
+ecx_0611,ecx_0611,611,1,Bundle shows available but components are out of stock,OOD,single_annotator_text_only
+ecx_0612,ecx_0612,612,1,Website and app show different stock levels,OOD,single_annotator_text_only
+ecx_0613,ecx_0613,613,1,Received expired product despite 'fresh stock' promise,OOD,single_annotator_text_only
+ecx_0614,ecx_0614,614,1,Item available for pickup but store has none,OOD,single_annotator_text_only
+ecx_0615,ecx_0615,615,1,Limited edition restock notification came after sellout,OOD,single_annotator_text_only
+ecx_0616,ecx_0616,616,1,Warehouse lost package but shows as fulfilled,track_order,single_annotator_text_only
+ecx_0617,ecx_0617,617,1,Product discontinued after order placed,OOD,single_annotator_text_only
+ecx_0618,ecx_0618,618,1,Received demo/floor model instead of new,OOD,single_annotator_text_only
+ecx_0619,ecx_0619,619,1,Multiple warehouses show same item with different availability,OOD,single_annotator_text_only
+ecx_0620,ecx_0620,620,1,Website allows backorder but customer service says discontinued,OOD,single_annotator_text_only
+ecx_0621,ecx_0621,621,1,Item shows 'only 1 left' for 48 hours,OOD,single_annotator_text_only
+ecx_0622,ecx_0622,622,1,Pre-owned item sent without disclosure,OOD,single_annotator_text_only
+ecx_0623,ecx_0623,623,1,International version received instead of domestic,OOD,single_annotator_text_only
+ecx_0624,ecx_0624,624,1,Component missing from multi-part product,OOD,single_annotator_text_only
+ecx_0625,ecx_0625,625,1,Seasonal item removed before season ended,OOD,single_annotator_text_only
+ecx_0626,ecx_0626,626,1,Website shows stock but says unavailable for my region,OOD,single_annotator_text_only
+ecx_0627,ecx_0627,627,1,Received older model despite listing showing current,OOD,single_annotator_text_only
+ecx_0628,ecx_0628,628,1,Auto-restock notification never sent,OOD,single_annotator_text_only
+ecx_0629,ecx_0629,629,1,Wrong variant shipped (matte instead of glossy),OOD,single_annotator_text_only
+ecx_0630,ecx_0630,630,1,Marketplace seller had fake stock count,OOD,single_annotator_text_only
+ecx_0631,ecx_0631,631,1,Item available for purchase but 'production delayed' email after,track_order,single_annotator_text_only
+ecx_0632,ecx_0632,632,1,Received wrong language version of product,OOD,single_annotator_text_only
+ecx_0633,ecx_0633,633,1,Website inventory doesn't sync with physical stores,OOD,single_annotator_text_only
+ecx_0634,ecx_0634,634,1,Pre-order deposit taken but item never produced,track_order,single_annotator_text_only
+ecx_0635,ecx_0635,635,1,Warehouse damage discovered after shipping,OOD,single_annotator_text_only
+ecx_0636,ecx_0636,636,1,Received opened/returned item as new,OOD,single_annotator_text_only
+ecx_0637,ecx_0637,637,1,Subscription box missing key advertised item,OOD,single_annotator_text_only
+ecx_0638,ecx_0638,638,1,Wrong edition shipped (standard instead of collector's),OOD,single_annotator_text_only
+ecx_0639,ecx_0639,639,1,Website allows purchase of clearly mistagged item,OOD,single_annotator_text_only
+ecx_0640,ecx_0640,640,1,Received test product instead of commercial version,OOD,single_annotator_text_only
+ecx_0641,ecx_0641,641,1,Item shows in search but 'not carried' on product page,OOD,single_annotator_text_only
+ecx_0642,ecx_0642,642,1,Black Friday doorbuster was never in stock,OOD,single_annotator_text_only
+ecx_0643,ecx_0643,643,1,Received regional-locked version without warning,OOD,single_annotator_text_only
+ecx_0644,ecx_0644,644,1,Warehouse incorrectly marked item as out of stock,OOD,single_annotator_text_only
+ecx_0645,ecx_0645,645,1,Product shows 'available in 3-5 days' for 3 weeks,OOD,single_annotator_text_only
+ecx_0646,ecx_0646,646,1,Wrong packaging (bulk instead of retail),OOD,single_annotator_text_only
+ecx_0647,ecx_0647,647,1,Website allows backorder but manufacturer discontinued,OOD,single_annotator_text_only
+ecx_0648,ecx_0648,648,1,Received wrong regional power specifications,OOD,single_annotator_text_only
+ecx_0649,ecx_0649,649,1,Item shows 'ships today' but actually backordered,track_order,single_annotator_text_only
+ecx_0650,ecx_0650,650,1,Store pickup order canceled after arrival notification,OOD,single_annotator_text_only
+ecx_0651,ecx_0651,651,1,Received incomplete set (3/4 pieces),OOD,single_annotator_text_only
+ecx_0652,ecx_0652,652,1,Website shows stock at nearby stores but all show zero,OOD,single_annotator_text_only
+ecx_0653,ecx_0653,653,1,Wrong firmware version pre-installed,OOD,single_annotator_text_only
+ecx_0654,ecx_0654,654,1,Pre-order delivery date passed without update,track_order,single_annotator_text_only
+ecx_0655,ecx_0655,655,1,Received product with different ingredients than listed,OOD,single_annotator_text_only
+ecx_0656,ecx_0656,656,1,Marketplace seller dropshipped from unreliable source,OOD,single_annotator_text_only
+ecx_0657,ecx_0657,657,1,Item shows 'low stock' but identical bundle available,OOD,single_annotator_text_only
+ecx_0658,ecx_0658,658,1,Received wrong regional voltage adapter,OOD,single_annotator_text_only
+ecx_0659,ecx_0659,659,1,Website shows 'available to ship' but actually made-to-order,OOD,single_annotator_text_only
+ecx_0660,ecx_0660,660,1,Product discontinued during shipping,OOD,single_annotator_text_only
+ecx_0661,ecx_0661,661,1,Received wrong regional media format (PAL vs NTSC),OOD,single_annotator_text_only
+ecx_0662,ecx_0662,662,1,Warehouse system shows stock but can't locate item,OOD,single_annotator_text_only
+ecx_0663,ecx_0663,663,1,Item shows 'in stock' but requires special order,OOD,single_annotator_text_only
+ecx_0664,ecx_0664,664,1,Subscription replacement for damaged item out of stock,OOD,single_annotator_text_only
+ecx_0665,ecx_0665,665,1,Received wrong product generation (v1 instead of v2),OOD,single_annotator_text_only
+ecx_0666,ecx_0666,666,1,Website allows purchase of pre-production prototype,OOD,single_annotator_text_only
+ecx_0667,ecx_0667,667,1,Item available in cart but disappears during checkout,OOD,single_annotator_text_only
+ecx_0668,ecx_0668,668,1,Received wrong regional safety certification,OOD,single_annotator_text_only
+ecx_0669,ecx_0669,669,1,Store claims inventory system error after driving to location,OOD,single_annotator_text_only
+ecx_0670,ecx_0670,670,1,Product shows 'limited stock' at all locations,OOD,single_annotator_text_only
+ecx_0671,ecx_0671,671,1,Website lists wrong packaging quantity,OOD,single_annotator_text_only
+ecx_0672,ecx_0672,672,1,Received wrong regional language documentation,OOD,single_annotator_text_only
+ecx_0673,ecx_0673,673,1,Warehouse shipped wrong SKU from same product line,OOD,single_annotator_text_only
+ecx_0674,ecx_0674,674,1,Item shows 'available soon' for 6+ months,OOD,single_annotator_text_only
+ecx_0675,ecx_0675,675,1,Subscription option disappeared despite 'ongoing availability',OOD,single_annotator_text_only
+ecx_0676,ecx_0676,676,1,Received display model with demo firmware,OOD,single_annotator_text_only
+ecx_0677,ecx_0677,677,1,Website shows stock but requires vendor approval,OOD,single_annotator_text_only
+ecx_0678,ecx_0678,678,1,Item available for business accounts but not consumers,OOD,single_annotator_text_only
+ecx_0679,ecx_0679,679,1,Store inventory doesn't match online reservation system,OOD,single_annotator_text_only
+ecx_0680,ecx_0680,680,1,Received wrong regional power cable,OOD,single_annotator_text_only
+ecx_0681,ecx_0681,681,1,Website allows purchase of recalled item,OOD,single_annotator_text_only
+ecx_0682,ecx_0682,682,1,Item shows 'available at all stores' but none have it,OOD,single_annotator_text_only
+ecx_0683,ecx_0683,683,1,Received wrong product variant (scent/flavor),OOD,single_annotator_text_only
+ecx_0684,ecx_0684,684,1,Warehouse shipped from wrong fulfillment zone,OOD,single_annotator_text_only
+ecx_0685,ecx_0685,685,1,Product shows 'back in stock' but old version,OOD,single_annotator_text_only
+ecx_0686,ecx_0686,686,1,Website inventory doesn't account for in-cart items,OOD,single_annotator_text_only
+ecx_0687,ecx_0687,687,1,Received wrong regional warranty card,OOD,single_annotator_text_only
+ecx_0688,ecx_0688,688,1,Item shows 'exclusive availability' but widely available,OOD,single_annotator_text_only
+ecx_0689,ecx_0689,689,1,Store inventory system shows ghost stock,OOD,single_annotator_text_only
+ecx_0690,ecx_0690,690,1,Received wrong product line (professional vs consumer),OOD,single_annotator_text_only
+ecx_0691,ecx_0691,691,1,Website allows purchase of test-listing product,OOD,single_annotator_text_only
+ecx_0692,ecx_0692,692,1,Item shows 'new stock arriving tomorrow' indefinitely,OOD,single_annotator_text_only
+ecx_0693,ecx_0693,693,1,Received wrong regional version despite geo-block,OOD,single_annotator_text_only
+ecx_0694,ecx_0694,694,1,Warehouse system and physical stock don't match,OOD,single_annotator_text_only
+ecx_0695,ecx_0695,695,1,Product shows 'limited edition' but constantly restocked,OOD,single_annotator_text_only
+ecx_0696,ecx_0696,696,1,Website inventory updates lag by 24+ hours,OOD,single_annotator_text_only
+ecx_0697,ecx_0697,697,1,Received wrong product configuration (memory/storage),OOD,single_annotator_text_only
+ecx_0698,ecx_0698,698,1,Item shows 'only available in combo' but sold separately,OOD,single_annotator_text_only
+ecx_0699,ecx_0699,699,1,Store inventory shows negative quantities,OOD,single_annotator_text_only
+ecx_0700,ecx_0700,700,1,Received wrong regional safety labels,OOD,single_annotator_text_only
+ecx_0701,ecx_0701,701,1,Website shows phantom inventory from 3rd party sellers,OOD,single_annotator_text_only
+ecx_0702,ecx_0702,702,1,Item shows 'available' but actually special order,OOD,single_annotator_text_only
+ecx_0703,ecx_0703,703,1,Received counterfeit product instead of genuine,OOD,single_annotator_text_only
+ecx_0704,ecx_0704,704,1,Item arrived with critical safety defect,OOD,single_annotator_text_only
+ecx_0705,ecx_0705,705,1,Product material completely different from description,OOD,single_annotator_text_only
+ecx_0706,ecx_0706,706,1,Electronics arrived water damaged,OOD,single_annotator_text_only
+ecx_0707,ecx_0707,707,1,Clothing sizing wildly inaccurate to measurements,OOD,single_annotator_text_only
+ecx_0708,ecx_0708,708,1,Food product contained undeclared allergen,OOD,single_annotator_text_only
+ecx_0709,ecx_0709,709,1,Luxury item received with obvious used/worn marks,OOD,single_annotator_text_only
+ecx_0710,ecx_0710,710,1,Product missing essential components,OOD,single_annotator_text_only
+ecx_0711,ecx_0711,711,1,Appliance arrived with factory defect preventing use,OOD,single_annotator_text_only
+ecx_0712,ecx_0712,712,1,Cosmetics caused allergic reaction contrary to claims,OOD,single_annotator_text_only
+ecx_0713,ecx_0713,713,1,Furniture arrived with structural integrity issues,OOD,single_annotator_text_only
+ecx_0714,ecx_0714,714,1,Product photos show features that don't exist,OOD,single_annotator_text_only
+ecx_0715,ecx_0715,715,1,Device battery life 90% less than advertised,OOD,single_annotator_text_only
+ecx_0716,ecx_0716,716,1,Received expired medication,OOD,single_annotator_text_only
+ecx_0717,ecx_0717,717,1,Jewelry stones fell out within days,OOD,single_annotator_text_only
+ecx_0718,ecx_0718,718,1,Product dimensions incorrect by more than 25%,OOD,single_annotator_text_only
+ecx_0719,ecx_0719,719,1,Fabric content label deliberately misleading,OOD,single_annotator_text_only
+ecx_0720,ecx_0720,720,1,Electronics lack safety certifications claimed,OOD,single_annotator_text_only
+ecx_0721,ecx_0721,721,1,Toy arrived with choking hazards not disclosed,OOD,single_annotator_text_only
+ecx_0722,ecx_0722,722,1,Designer item received with poor craftsmanship,OOD,single_annotator_text_only
+ecx_0723,ecx_0723,723,1,Product performance significantly below specs,OOD,single_annotator_text_only
+ecx_0724,ecx_0724,724,1,Food packaging contained foreign object,OOD,single_annotator_text_only
+ecx_0725,ecx_0725,725,1,Received obvious factory second/defective item,OOD,single_annotator_text_only
+ecx_0726,ecx_0726,726,1,Product instructions completely inaccurate,OOD,single_annotator_text_only
+ecx_0727,ecx_0727,727,1,Device arrived with dangerous electrical fault,OOD,single_annotator_text_only
+ecx_0728,ecx_0728,728,1,Clothing seams unraveled after first wash,OOD,single_annotator_text_only
+ecx_0729,ecx_0729,729,1,Product weight substantially less than advertised,OOD,single_annotator_text_only
+ecx_0730,ecx_0730,730,1,Cosmetics arrived contaminated/moldy,OOD,single_annotator_text_only
+ecx_0731,ecx_0731,731,1,Furniture finish completely different from sample,OOD,single_annotator_text_only
+ecx_0732,ecx_0732,732,1,Equipment lacks basic safety features advertised,OOD,single_annotator_text_only
+ecx_0733,ecx_0733,733,1,Received product from different brand entirely,OOD,single_annotator_text_only
+ecx_0734,ecx_0734,734,1,Item arrived with chemical smell/off-gassing,OOD,single_annotator_text_only
+ecx_0735,ecx_0735,735,1,Product lifespan 10% of what was guaranteed,OOD,single_annotator_text_only
+ecx_0736,ecx_0736,736,1,Food product spoiled before expiration date,OOD,single_annotator_text_only
+ecx_0737,ecx_0737,737,1,Electronics arrived with tampered serial numbers,OOD,single_annotator_text_only
+ecx_0738,ecx_0738,738,1,Clothing colors drastically different from photos,OOD,single_annotator_text_only
+ecx_0739,ecx_0739,739,1,Product packaging falsely claims awards,OOD,single_annotator_text_only
+ecx_0740,ecx_0740,740,1,Device arrived with critical firmware bugs,OOD,single_annotator_text_only
+ecx_0741,ecx_0741,741,1,Jewelry plating wore off immediately,OOD,single_annotator_text_only
+ecx_0742,ecx_0742,742,1,Product arrived with undisclosed refurbished parts,OOD,single_annotator_text_only
+ecx_0743,ecx_0743,743,1,Appliance missing required certification marks,OOD,single_annotator_text_only
+ecx_0744,ecx_0744,744,1,Cosmetics texture completely different from sample,OOD,single_annotator_text_only
+ecx_0745,ecx_0745,745,1,Furniture arrived with untreated sharp edges,OOD,single_annotator_text_only
+ecx_0746,ecx_0746,746,1,Product specifications deliberately overstated,OOD,single_annotator_text_only
+ecx_0747,ecx_0747,747,1,Toy broke during normal use as intended,OOD,single_annotator_text_only
+ecx_0748,ecx_0748,748,1,Food product nutritional info inaccurate,OOD,single_annotator_text_only
+ecx_0749,ecx_0749,749,1,Received product with undisclosed damage,OOD,single_annotator_text_only
+ecx_0750,ecx_0750,750,1,Device arrived with incompatible regional specs,OOD,single_annotator_text_only
+ecx_0751,ecx_0751,751,1,Clothing fabric tore under normal tension,OOD,single_annotator_text_only
+ecx_0752,ecx_0752,752,1,Product arrived with unauthorized modifications,OOD,single_annotator_text_only
+ecx_0753,ecx_0753,753,1,Electronics lack ports shown in marketing,OOD,single_annotator_text_only
+ecx_0754,ecx_0754,754,1,Luxury item materials much cheaper than described,OOD,single_annotator_text_only
+ecx_0755,ecx_0755,755,1,Product arrived with mismatched components,OOD,single_annotator_text_only
+ecx_0756,ecx_0756,756,1,Appliance failed first use contrary to warranty,OOD,single_annotator_text_only
+ecx_0757,ecx_0757,757,1,Cosmetics caused reaction despite 'hypoallergenic',OOD,single_annotator_text_only
+ecx_0758,ecx_0758,758,1,Furniture joints failed during assembly,OOD,single_annotator_text_only
+ecx_0759,ecx_0759,759,1,Product arrived with undisclosed used parts,OOD,single_annotator_text_only
+ecx_0760,ecx_0760,760,1,Device performance claims completely false,OOD,single_annotator_text_only
+ecx_0761,ecx_0761,761,1,Jewelry arrived with undisclosed synthetic stones,OOD,single_annotator_text_only
+ecx_0762,ecx_0762,762,1,Food product taste/texture nothing like sample,OOD,single_annotator_text_only
+ecx_0763,ecx_0763,763,1,Product arrived with safety recall notice,OOD,single_annotator_text_only
+ecx_0764,ecx_0764,764,1,Electronics ports don't match specifications,OOD,single_annotator_text_only
+ecx_0765,ecx_0765,765,1,Clothing dye bled excessively during first wash,OOD,single_annotator_text_only
+ecx_0766,ecx_0766,766,1,Product arrived with wrong firmware region lock,OOD,single_annotator_text_only
+ecx_0767,ecx_0767,767,1,Toy paint contained lead above legal limits,OOD,single_annotator_text_only
+ecx_0768,ecx_0768,768,1,Appliance arrived with factory recall defect,OOD,single_annotator_text_only
+ecx_0769,ecx_0769,769,1,Cosmetics shade completely mismatched to photo,OOD,single_annotator_text_only
+ecx_0770,ecx_0770,770,1,Furniture arrived with untreated splinters,OOD,single_annotator_text_only
+ecx_0771,ecx_0771,771,1,Product key features don't actually exist,OOD,single_annotator_text_only
+ecx_0772,ecx_0772,772,1,Device arrived with critical design flaw,OOD,single_annotator_text_only
+ecx_0773,ecx_0773,773,1,Jewelry clasp broke immediately,OOD,single_annotator_text_only
+ecx_0774,ecx_0774,774,1,Food product contained insect contamination,OOD,single_annotator_text_only
+ecx_0775,ecx_0775,775,1,Product arrived with undisclosed size limitations,OOD,single_annotator_text_only
+ecx_0776,ecx_0776,776,1,Electronics thermal performance dangerously poor,OOD,single_annotator_text_only
+ecx_0777,ecx_0777,777,1,Clothing arrived with undisclosed 'irregular' tag,OOD,single_annotator_text_only
+ecx_0778,ecx_0778,778,1,Product materials degrade abnormally fast,OOD,single_annotator_text_only
+ecx_0779,ecx_0779,779,1,Toy included small parts despite 'choking hazard',OOD,single_annotator_text_only
+ecx_0780,ecx_0780,780,1,Appliance arrived with incompatible power specs,OOD,single_annotator_text_only
+ecx_0781,ecx_0781,781,1,Cosmetics leaked due to faulty packaging,OOD,single_annotator_text_only
+ecx_0782,ecx_0782,782,1,Furniture arrived with mismatched finishes,OOD,single_annotator_text_only
+ecx_0783,ecx_0783,783,1,Product arrived with undisclosed subscription,OOD,single_annotator_text_only
+ecx_0784,ecx_0784,784,1,Device lacks basic functions advertised,OOD,single_annotator_text_only
+ecx_0785,ecx_0785,785,1,Jewelry arrived with fake hallmark stamps,OOD,single_annotator_text_only
+ecx_0786,ecx_0786,786,1,Food product cooking instructions dangerous,OOD,single_annotator_text_only
+ecx_0787,ecx_0787,787,1,Product arrived with undisclosed DRM,OOD,single_annotator_text_only
+ecx_0788,ecx_0788,788,1,Electronics arrived with wrong regional voltage,OOD,single_annotator_text_only
+ecx_0789,ecx_0789,789,1,Clothing sizing chart completely inaccurate,OOD,single_annotator_text_only
+ecx_0790,ecx_0790,790,1,Product arrived with unauthorized third-party parts,OOD,single_annotator_text_only
+ecx_0791,ecx_0791,791,1,Toy safety warnings in wrong language,OOD,single_annotator_text_only
+ecx_0792,ecx_0792,792,1,Appliance arrived with cut power cord,OOD,single_annotator_text_only
+ecx_0793,ecx_0793,793,1,Cosmetics arrived with broken safety seal,OOD,single_annotator_text_only
+ecx_0794,ecx_0794,794,1,Furniture arrived with structural cracks,OOD,single_annotator_text_only
+ecx_0795,ecx_0795,795,1,Product arrived with undisclosed required accessories,OOD,single_annotator_text_only
+ecx_0796,ecx_0796,796,1,Device arrived with critical manufacturing defect,OOD,single_annotator_text_only
+ecx_0797,ecx_0797,797,1,Jewelry arrived with wrong gemstone cut,OOD,single_annotator_text_only
+ecx_0798,ecx_0798,798,1,Food product arrived with compromised packaging,OOD,single_annotator_text_only
+ecx_0799,ecx_0799,799,1,Product arrived with undisclosed performance limits,OOD,single_annotator_text_only
+ecx_0800,ecx_0800,800,1,Electronics arrived with wrong regional plugs,OOD,single_annotator_text_only
+ecx_0801,ecx_0801,801,1,Clothing arrived with undisclosed 'final sale',OOD,single_annotator_text_only
+ecx_0802,ecx_0802,802,1,Product materials react dangerously to water,OOD,single_annotator_text_only
+ecx_0803,ecx_0803,803,1,Toy arrived with sharp protrusions,OOD,single_annotator_text_only
+ecx_0804,ecx_0804,804,1,Appliance arrived with factory testing residue,OOD,single_annotator_text_only
+ecx_0805,ecx_0805,805,1,Cosmetics arrived with separated ingredients,OOD,single_annotator_text_only
+ecx_0806,ecx_0806,806,1,Furniture arrived with incorrect assembly hardware,OOD,single_annotator_text_only
+ecx_0807,ecx_0807,807,1,Product arrived with undisclosed account requirement,OOD,single_annotator_text_only
+ecx_0808,ecx_0808,808,1,Return label never provided despite policy,OOD,single_annotator_text_only
+ecx_0809,ecx_0809,809,1,Refund processed but not received after 30 days,track_refund,single_annotator_text_only
+ecx_0810,ecx_0810,810,1,Return tracking shows delivered but refund not issued,track_refund,single_annotator_text_only
+ecx_0811,ecx_0811,811,1,Prepaid return label is invalid at carrier,OOD,single_annotator_text_only
+ecx_0812,ecx_0812,812,1,Return initiated but no RMA number provided,OOD,single_annotator_text_only
+ecx_0814,ecx_0814,814,1,Return shipping costs deducted without warning,check_refund_policy,single_annotator_text_only
+ecx_0815,ecx_0815,815,1,Return package refused at warehouse,OOD,single_annotator_text_only
+ecx_0816,ecx_0816,816,1,Partial refund issued without explanation,get_refund,single_annotator_text_only
+ecx_0817,ecx_0817,817,1,Return label charges unexpected customs fees,OOD,single_annotator_text_only
+ecx_0818,ecx_0818,818,1,Return status shows 'processing' indefinitely,OOD,single_annotator_text_only
+ecx_0819,ecx_0819,819,1,Refund amount differs from return receipt,get_refund,single_annotator_text_only
+ecx_0820,ecx_0820,820,1,Return instructions contradict policy,OOD,single_annotator_text_only
+ecx_0821,ecx_0821,821,1,Return label generates error when printing,OOD,single_annotator_text_only
+ecx_0822,ecx_0822,822,1,Refund delayed for 'additional inspection',track_refund,single_annotator_text_only
+ecx_0823,ecx_0823,823,1,Return requires original packaging that wasn't kept,OOD,single_annotator_text_only
+ecx_0824,ecx_0824,824,1,Return tracking never updates after drop-off,OOD,single_annotator_text_only
+ecx_0825,ecx_0825,825,1,Refund processed as store credit without consent,get_refund,single_annotator_text_only
+ecx_0826,ecx_0826,826,1,Return portal crashes during submission,OOD,single_annotator_text_only
+ecx_0827,ecx_0827,827,1,Return rejected for missing barcode that was included,OOD,single_annotator_text_only
+ecx_0828,ecx_0828,828,1,Refund missing return shipping reimbursement,get_refund,single_annotator_text_only
+ecx_0829,ecx_0829,829,1,Return label has wrong warehouse address,OOD,single_annotator_text_only
+ecx_0830,ecx_0830,830,1,Return status never updates from 'initiated',OOD,single_annotator_text_only
+ecx_0831,ecx_0831,831,1,Refund held for undisclosed restocking fee,check_refund_policy,single_annotator_text_only
+ecx_0832,ecx_0832,832,1,Return requires receipt despite online account,OOD,single_annotator_text_only
+ecx_0833,ecx_0833,833,1,Return label expired before use,OOD,single_annotator_text_only
+ecx_0834,ecx_0834,834,1,Refund delayed due to 'high return volume',track_refund,single_annotator_text_only
+ecx_0835,ecx_0835,835,1,Return items lost by carrier but no resolution,OOD,single_annotator_text_only
+ecx_0836,ecx_0836,836,1,Refund issued in wrong currency,get_refund,single_annotator_text_only
+ecx_0837,ecx_0837,837,1,Return requires in-store visit despite online purchase,OOD,single_annotator_text_only
+ecx_0838,ecx_0838,838,1,Return label missing from packaging as promised,OOD,single_annotator_text_only
+ecx_0839,ecx_0839,839,1,Refund processed before return was received,get_refund,single_annotator_text_only
+ecx_0840,ecx_0840,840,1,Return rejected for minor box damage,OOD,single_annotator_text_only
+ecx_0841,ecx_0841,841,1,Return shipping costs higher than estimated,OOD,single_annotator_text_only
+ecx_0843,ecx_0843,843,1,Return portal asks for unreasonable documentation,OOD,single_annotator_text_only
+ecx_0844,ecx_0844,844,1,Return label prints with unreadable barcode,OOD,single_annotator_text_only
+ecx_0845,ecx_0845,845,1,Refund delayed for 'manual processing',track_refund,single_annotator_text_only
+ecx_0846,ecx_0846,846,1,Return requires original payment method no longer available,OOD,single_annotator_text_only
+ecx_0847,ecx_0847,847,1,Return tracking shows delivered but marked 'not received',OOD,single_annotator_text_only
+ecx_0848,ecx_0848,848,1,Refund amount excludes taxes paid,get_refund,single_annotator_text_only
+ecx_0849,ecx_0849,849,1,Return label has incorrect weight limit,OOD,single_annotator_text_only
+ecx_0850,ecx_0850,850,1,Return rejected for being 'too late' despite on time,OOD,single_annotator_text_only
+ecx_0851,ecx_0851,851,1,Refund processed to closed bank account,get_refund,single_annotator_text_only
+ecx_0852,ecx_0852,852,1,Return requires product photos but no option to upload,OOD,single_annotator_text_only
+ecx_0853,ecx_0853,853,1,Return label missing return authorization number,OOD,single_annotator_text_only
+ecx_0854,ecx_0854,854,1,Refund delayed due to 'account verification',track_refund,single_annotator_text_only
+ecx_0855,ecx_0855,855,1,Return items damaged in transit due to poor packaging,OOD,single_annotator_text_only
+ecx_0856,ecx_0856,856,1,Refund processed as multiple partial payments,get_refund,single_annotator_text_only
+ecx_0857,ecx_0857,857,1,Return requires unreasonably precise repackaging,OOD,single_annotator_text_only
+ecx_0858,ecx_0858,858,1,Return label shipping method slower than promised,OOD,single_annotator_text_only
+ecx_0859,ecx_0859,859,1,Refund missing loyalty points earned,get_refund,single_annotator_text_only
+ecx_0860,ecx_0860,860,1,Return rejected for missing tags that were never removed,OOD,single_annotator_text_only
+ecx_0861,ecx_0861,861,1,Return portal forces unnecessary exchange first,OOD,single_annotator_text_only
+ecx_0862,ecx_0862,862,1,Refund delayed due to 'fraud review',track_refund,single_annotator_text_only
+ecx_0863,ecx_0863,863,1,Return requires original shipping box that was recycled,OOD,single_annotator_text_only
+ecx_0864,ecx_0864,864,1,Return tracking shows exception but no follow-up,OOD,single_annotator_text_only
+ecx_0865,ecx_0865,865,1,Refund issued as different payment type,get_refund,single_annotator_text_only
+ecx_0866,ecx_0866,866,1,Return label has incorrect return address,OOD,single_annotator_text_only
+ecx_0867,ecx_0867,867,1,Refund processed before return was inspected,get_refund,single_annotator_text_only
+ecx_0868,ecx_0868,868,1,Return rejected for 'unauthorized return method',OOD,single_annotator_text_only
+ecx_0869,ecx_0869,869,1,Return requires notarized affidavit,OOD,single_annotator_text_only
+ecx_0870,ecx_0870,870,1,Refund delayed due to 'system migration',track_refund,single_annotator_text_only
+ecx_0871,ecx_0871,871,1,Return items lost by warehouse with no compensation,OOD,single_annotator_text_only
+ecx_0872,ecx_0872,872,1,Refund missing gift wrapping fees,get_refund,single_annotator_text_only
+ecx_0873,ecx_0873,873,1,Return label has incorrect weight causing fees,OOD,single_annotator_text_only
+ecx_0874,ecx_0874,874,1,Return rejected for 'excessive wear' on defective item,OOD,single_annotator_text_only
+ecx_0875,ecx_0875,875,1,Refund processed to wrong customer account,get_refund,single_annotator_text_only
+ecx_0876,ecx_0876,876,1,Return requires video evidence of packaging,OOD,single_annotator_text_only
+ecx_0877,ecx_0877,877,1,Return label charges return shipping despite free returns,OOD,single_annotator_text_only
+ecx_0878,ecx_0878,878,1,Refund delayed due to 'third-party seller',track_refund,single_annotator_text_only
+ecx_0879,ecx_0879,879,1,Return rejected for missing accessories that were included,OOD,single_annotator_text_only
+ecx_0880,ecx_0880,880,1,Refund issued before return was approved,get_refund,single_annotator_text_only
+ecx_0881,ecx_0881,881,1,Return requires original payment card present,OOD,single_annotator_text_only
+ecx_0882,ecx_0882,882,1,Return label has incorrect item count,OOD,single_annotator_text_only
+ecx_0883,ecx_0883,883,1,Refund processed with undisclosed currency conversion,get_refund,single_annotator_text_only
+ecx_0884,ecx_0884,884,1,Return rejected for 'resale condition' requirements,OOD,single_annotator_text_only
+ecx_0885,ecx_0885,885,1,Return portal doesn't accept international returns,OOD,single_annotator_text_only
+ecx_0886,ecx_0886,886,1,Refund delayed due to 'bank processing',track_refund,single_annotator_text_only
+ecx_0887,ecx_0887,887,1,Return items damaged by warehouse during inspection,OOD,single_annotator_text_only
+ecx_0888,ecx_0888,888,1,Refund missing promotional discount amount,get_refund,single_annotator_text_only
+ecx_0889,ecx_0889,889,1,Return label invalid for international addresses,OOD,single_annotator_text_only
+ecx_0890,ecx_0890,890,1,Return rejected for 'missing parts' that weren't included,OOD,single_annotator_text_only
+ecx_0891,ecx_0891,891,1,Refund processed after chargeback initiated,AMBIGUOUS,single_annotator_text_only
+ecx_0892,ecx_0892,892,1,Return requires original gift receipt unavailable,OOD,single_annotator_text_only
+ecx_0893,ecx_0893,893,1,Return label has incorrect declared value,OOD,single_annotator_text_only
+ecx_0894,ecx_0894,894,1,Refund delayed due to 'account discrepancy',track_refund,single_annotator_text_only
+ecx_0895,ecx_0895,895,1,Return rejected for 'unauthorized return reason',OOD,single_annotator_text_only
+ecx_0896,ecx_0896,896,1,Refund issued to wrong currency wallet,get_refund,single_annotator_text_only
+ecx_0897,ecx_0897,897,1,Return requires in-person notary verification,OOD,single_annotator_text_only
+ecx_0898,ecx_0898,898,1,Return label has incorrect customs declaration,OOD,single_annotator_text_only
+ecx_0899,ecx_0899,899,1,Refund processed with unauthorized deductions,get_refund,single_annotator_text_only
+ecx_0900,ecx_0900,900,1,Return rejected for 'incomplete form' that was completed,OOD,single_annotator_text_only
+ecx_0901,ecx_0901,901,1,Return portal crashes when uploading receipt,OOD,single_annotator_text_only
+ecx_0902,ecx_0902,902,1,Refund delayed due to 'payment processor error',track_refund,single_annotator_text_only
+ecx_0903,ecx_0903,903,1,Return items lost after warehouse receipt,OOD,single_annotator_text_only
+ecx_0904,ecx_0904,904,1,Refund missing original shipping fees,get_refund,single_annotator_text_only
+ecx_0905,ecx_0905,905,1,Return label has incorrect item description,OOD,single_annotator_text_only
+ecx_0906,ecx_0906,906,1,Return rejected for 'policy changed after purchase',OOD,single_annotator_text_only
+ecx_0907,ecx_0907,907,1,Refund processed to expired gift card,get_refund,single_annotator_text_only
+ecx_0908,ecx_0908,908,1,Return requires original packaging destroyed during unboxing,OOD,single_annotator_text_only
+ecx_0909,ecx_0909,909,1,Can't login - 'invalid credentials' with correct info,recover_password,single_annotator_text_only
+ecx_0910,ecx_0910,910,1,Account locked after one failed attempt,OOD,single_annotator_text_only
+ecx_0911,ecx_0911,911,1,Two-factor authentication codes not arriving,OOD,single_annotator_text_only
+ecx_0912,ecx_0912,912,1,Password reset link expires immediately,recover_password,single_annotator_text_only
+ecx_0913,ecx_0913,913,1,Account shows someone else's information,OOD,single_annotator_text_only
+ecx_0914,ecx_0914,914,1,Session logs out randomly during use,OOD,single_annotator_text_only
+ecx_0915,ecx_0915,915,1,Email change option doesn't work,edit_account,single_annotator_text_only
+ecx_0916,ecx_0916,916,1,Username recovery feature broken,recover_password,single_annotator_text_only
+ecx_0917,ecx_0917,917,1,Account created but no verification email,registration_problems,single_annotator_text_only
+ecx_0918,ecx_0918,918,1,Browser autofill breaks login form,OOD,single_annotator_text_only
+ecx_0919,ecx_0919,919,1,CAPTCHA never loads on login page,OOD,single_annotator_text_only
+ecx_0920,ecx_0920,920,1,Account shows purchases I didn't make,payment_issue,single_annotator_text_only
+ecx_0921,ecx_0921,921,1,Password requirements too restrictive,OOD,single_annotator_text_only
+ecx_0922,ecx_0922,922,1,Login works on app but not website,OOD,single_annotator_text_only
+ecx_0923,ecx_0923,923,1,Account merged with stranger's by system error,OOD,single_annotator_text_only
+ecx_0924,ecx_0924,924,1,Security questions reset themselves,OOD,single_annotator_text_only
+ecx_0925,ecx_0925,925,1,Biometric login fails consistently,OOD,single_annotator_text_only
+ecx_0926,ecx_0926,926,1,Account suspended without explanation,OOD,single_annotator_text_only
+ecx_0927,ecx_0927,927,1,Remember me function doesn't work,OOD,single_annotator_text_only
+ecx_0928,ecx_0928,928,1,Password shows 'too common' when unique,OOD,single_annotator_text_only
+ecx_0929,ecx_0929,929,1,Account shows wrong membership tier,OOD,single_annotator_text_only
+ecx_0930,ecx_0930,930,1,Login page vulnerable to brute force attacks,OOD,single_annotator_text_only
+ecx_0931,ecx_0931,931,1,Email updates don't confirm old address,OOD,single_annotator_text_only
+ecx_0932,ecx_0932,932,1,Account activity shows unknown devices,OOD,single_annotator_text_only
+ecx_0933,ecx_0933,933,1,Password history prevents reusing old passwords,OOD,single_annotator_text_only
+ecx_0934,ecx_0934,934,1,Social media login integration broken,OOD,single_annotator_text_only
+ecx_0935,ecx_0935,935,1,Account deletion option doesn't work,delete_account,single_annotator_text_only
+ecx_0936,ecx_0936,936,1,Login attempts from foreign countries ignored,OOD,single_annotator_text_only
+ecx_0937,ecx_0937,937,1,Account shows wrong default currency,edit_account,single_annotator_text_only
+ecx_0938,ecx_0938,938,1,Security alert emails never arrive,OOD,single_annotator_text_only
+ecx_0939,ecx_0939,939,1,Password manager incompatible with login,OOD,single_annotator_text_only
+ecx_0940,ecx_0940,940,1,Account recovery asks impossible questions,recover_password,single_annotator_text_only
+ecx_0941,ecx_0941,941,1,Login session expires too quickly,OOD,single_annotator_text_only
+ecx_0942,ecx_0942,942,1,Account shows incorrect birth date,edit_account,single_annotator_text_only
+ecx_0943,ecx_0943,943,1,Two-step verification can't be disabled,OOD,single_annotator_text_only
+ecx_0944,ecx_0944,944,1,Password reset asks for old password,recover_password,single_annotator_text_only
+ecx_0945,ecx_0945,945,1,Account locked due to 'suspicious activity',OOD,single_annotator_text_only
+ecx_0946,ecx_0946,946,1,Login page doesn't support special characters,OOD,single_annotator_text_only
+ecx_0947,ecx_0947,947,1,Account shows wrong preferred language,edit_account,single_annotator_text_only
+ecx_0948,ecx_0948,948,1,Security image feature displays wrong image,OOD,single_annotator_text_only
+ecx_0949,ecx_0949,949,1,Password change forces unnecessary complexity,OOD,single_annotator_text_only
+ecx_0950,ecx_0950,950,1,Account access given to ex-spouse,OOD,single_annotator_text_only
+ecx_0951,ecx_0951,951,1,Login fails when using VPN,OOD,single_annotator_text_only
+ecx_0952,ecx_0952,952,1,Account shows outdated payment methods,OOD,single_annotator_text_only
+ecx_0953,ecx_0953,953,1,Password expiration too frequent,OOD,single_annotator_text_only
+ecx_0954,ecx_0954,954,1,Account creation allows obvious fake emails,registration_problems,single_annotator_text_only
+ecx_0955,ecx_0955,955,1,Login page missing HTTPS encryption,OOD,single_annotator_text_only
+ecx_0956,ecx_0956,956,1,Account shows wrong loyalty points,OOD,single_annotator_text_only
+ecx_0957,ecx_0957,957,1,Security certificate warnings during login,OOD,single_annotator_text_only
+ecx_0958,ecx_0958,958,1,Password reset sends plaintext temp password,OOD,single_annotator_text_only
+ecx_0959,ecx_0959,959,1,Account displays wrong purchase history,OOD,single_annotator_text_only
+ecx_0960,ecx_0960,960,1,Login attempts don't show IP/location,OOD,single_annotator_text_only
+ecx_0961,ecx_0961,961,1,Account settings revert after saving,edit_account,single_annotator_text_only
+ecx_0962,ecx_0962,962,1,Password complexity rules hidden until error,OOD,single_annotator_text_only
+ecx_0963,ecx_0963,963,1,Account shows incorrect tax information,edit_account,single_annotator_text_only
+ecx_0964,ecx_0964,964,1,Login page vulnerable to phishing,OOD,single_annotator_text_only
+ecx_0965,ecx_0965,965,1,Account recovery options outdated,recover_password,single_annotator_text_only
+ecx_0966,ecx_0966,966,1,Password sharing allowed between accounts,OOD,single_annotator_text_only
+ecx_0967,ecx_0967,967,1,Account shows wrong subscription status,OOD,single_annotator_text_only
+ecx_0968,ecx_0968,968,1,Login timeout too short for complex tasks,OOD,single_annotator_text_only
+ecx_0969,ecx_0969,969,1,Account security audit logs missing,OOD,single_annotator_text_only
+ecx_0970,ecx_0970,970,1,Password hints visible to all users,OOD,single_annotator_text_only
+ecx_0971,ecx_0971,971,1,Account displays wrong shipping addresses,change_shipping_address,single_annotator_text_only
+ecx_0972,ecx_0972,972,1,Login page stores credentials in cache,OOD,single_annotator_text_only
+ecx_0973,ecx_0973,973,1,Account permissions changed without notice,edit_account,single_annotator_text_only
+ecx_0974,ecx_0974,974,1,Password reset doesn't verify identity,recover_password,single_annotator_text_only
+ecx_0975,ecx_0975,975,1,Account shows wrong credit balance,OOD,single_annotator_text_only
+ecx_0976,ecx_0976,976,1,Login attempts from same IP unlimited,OOD,single_annotator_text_only
+ecx_0977,ecx_0977,977,1,Account security questions too predictable,OOD,single_annotator_text_only
+ecx_0978,ecx_0978,978,1,Password emailed in confirmation message,OOD,single_annotator_text_only
+ecx_0979,ecx_0979,979,1,Account shows incorrect privacy settings,edit_account,single_annotator_text_only
+ecx_0980,ecx_0980,980,1,Login page doesn't time out properly,OOD,single_annotator_text_only
+ecx_0981,ecx_0981,981,1,Account verification too intrusive,OOD,single_annotator_text_only
+ecx_0982,ecx_0982,982,1,Password rules differ across platforms,OOD,single_annotator_text_only
+ecx_0983,ecx_0983,983,1,Account shows wrong account age,edit_account,single_annotator_text_only
+ecx_0984,ecx_0984,984,1,Login page missing brute force protection,OOD,single_annotator_text_only
+ecx_0985,ecx_0985,985,1,Account takeover with minimal verification,OOD,single_annotator_text_only
+ecx_0986,ecx_0986,986,1,Password recovery exposes username,OOD,single_annotator_text_only
+ecx_0987,ecx_0987,987,1,Account displays wrong contact preferences,edit_account,single_annotator_text_only
+ecx_0988,ecx_0988,988,1,Login session persists after logout,OOD,single_annotator_text_only
+ecx_0989,ecx_0989,989,1,Account security notifications missing,OOD,single_annotator_text_only
+ecx_0990,ecx_0990,990,1,Password change doesn't log out devices,OOD,single_annotator_text_only
+ecx_0991,ecx_0991,991,1,Account shows wrong reward tiers,OOD,single_annotator_text_only
+ecx_0992,ecx_0992,992,1,Login page autocomplete not disabled,OOD,single_annotator_text_only
+ecx_0993,ecx_0993,993,1,Account activity logs incomplete,OOD,single_annotator_text_only
+ecx_0994,ecx_0994,994,1,Password reset questions hackable,OOD,single_annotator_text_only
+ecx_0995,ecx_0995,995,1,Account shows incorrect VIP status,OOD,single_annotator_text_only
+ecx_0996,ecx_0996,996,1,Login attempts not throttled,OOD,single_annotator_text_only
+ecx_0997,ecx_0997,997,1,Account security audit missing,OOD,single_annotator_text_only
+ecx_0998,ecx_0998,998,1,Password reuse across services allowed,OOD,single_annotator_text_only
+ecx_0999,ecx_0999,999,1,Account displays wrong membership date,edit_account,single_annotator_text_only
+ecx_1000,ecx_1000,1000,1,Login page vulnerable to XSS attacks,OOD,single_annotator_text_only
+ecx_1001,ecx_1001,1001,1,Account permissions too broad,OOD,single_annotator_text_only
+ecx_1002,ecx_1002,1002,1,Password complexity not enforced,OOD,single_annotator_text_only
+ecx_1003,ecx_1003,1003,1,Account shows wrong purchase limits,OOD,single_annotator_text_only
+ecx_1004,ecx_1004,1004,1,Login session sharing allowed,OOD,single_annotator_text_only
+ecx_1005,ecx_1005,1005,1,Account security features outdated,OOD,single_annotator_text_only
+ecx_1006,ecx_1006,1006,1,Password reset via unverified email,recover_password,single_annotator_text_only
+ecx_1007,ecx_1007,1007,1,Account displays wrong business type,edit_account,single_annotator_text_only
+ecx_1008,ecx_1008,1008,1,Login page missing security headers,OOD,single_annotator_text_only
+ecx_1009,ecx_1009,1009,1,Account recovery too easy,OOD,single_annotator_text_only
+ecx_1010,ecx_1010,1010,1,Password expiration notices missing,OOD,single_annotator_text_only
+ecx_1011,ecx_1011,1011,1,Account shows wrong credit tier,OOD,single_annotator_text_only
+ecx_1012,ecx_1012,1012,1,Login attempts from Tor allowed,OOD,single_annotator_text_only
+ecx_1013,ecx_1013,1013,1,Account security questions visible,OOD,single_annotator_text_only
+ecx_1014,ecx_1014,1014,1,Password history not maintained,OOD,single_annotator_text_only
+ecx_1015,ecx_1015,1015,1,Coupon code says 'expired' but is still valid,OOD,single_annotator_text_only
+ecx_1016,ecx_1016,1016,1,Flash sale price disappeared at checkout,OOD,single_annotator_text_only
+ecx_1017,ecx_1017,1017,1,Discount applied to wrong items in cart,OOD,single_annotator_text_only
+ecx_1018,ecx_1018,1018,1,Promo email showed wrong discount amount,OOD,single_annotator_text_only
+ecx_1019,ecx_1019,1019,1,BOGO offer only applied to cheaper item,OOD,single_annotator_text_only
+ecx_1020,ecx_1020,1020,1,Limited-time sale ended 3 hours early,OOD,single_annotator_text_only
+ecx_1021,ecx_1021,1021,1,Coupon stackable despite 'one per order' rule,OOD,single_annotator_text_only
+ecx_1022,ecx_1022,1022,1,Price changed in cart during checkout,payment_issue,single_annotator_text_only
+ecx_1023,ecx_1023,1023,1,Exclusive promo code not working for target users,OOD,single_annotator_text_only
+ecx_1024,ecx_1024,1024,1,Member discount didn't apply automatically,OOD,single_annotator_text_only
+ecx_1025,ecx_1025,1025,1,Coupon required minimum spend not disclosed,OOD,single_annotator_text_only
+ecx_1026,ecx_1026,1026,1,Early access sale opened to everyone,OOD,single_annotator_text_only
+ecx_1027,ecx_1027,1027,1,Bundle discount calculated incorrectly,payment_issue,single_annotator_text_only
+ecx_1028,ecx_1028,1028,1,Promo showed '50% off' but only 30% applied,OOD,single_annotator_text_only
+ecx_1029,ecx_1029,1029,1,Coupon valid only on full-price items (hidden rule),OOD,single_annotator_text_only
+ecx_1030,ecx_1030,1030,1,Price mistake honored then canceled,OOD,single_annotator_text_only
+ecx_1031,ecx_1031,1031,1,Birthday coupon never arrived,OOD,single_annotator_text_only
+ecx_1032,ecx_1032,1032,1,Student discount required unreasonable verification,OOD,single_annotator_text_only
+ecx_1033,ecx_1033,1033,1,Coupon worked but then order was canceled,OOD,single_annotator_text_only
+ecx_1034,ecx_1034,1034,1,Price increased right before sale started,OOD,single_annotator_text_only
+ecx_1035,ecx_1035,1035,1,Promo excluded items shown in ad,OOD,single_annotator_text_only
+ecx_1036,ecx_1036,1036,1,First-time buyer discount didn't apply,OOD,single_annotator_text_only
+ecx_1037,ecx_1037,1037,1,Coupon limited to wrong product category,OOD,single_annotator_text_only
+ecx_1038,ecx_1038,1038,1,Secret sale price visible in cart briefly,OOD,single_annotator_text_only
+ecx_1039,ecx_1039,1039,1,Reward points discount capped unexpectedly,OOD,single_annotator_text_only
+ecx_1040,ecx_1040,1040,1,Promo email had broken redemption link,OOD,single_annotator_text_only
+ecx_1041,ecx_1041,1041,1,Coupon required account creation at checkout,OOD,single_annotator_text_only
+ecx_1042,ecx_1042,1042,1,Black Friday deal not honored in-store,OOD,single_annotator_text_only
+ecx_1043,ecx_1043,1043,1,Price glitch showed $1 items,OOD,single_annotator_text_only
+ecx_1044,ecx_1044,1044,1,Military discount required annual reverification,OOD,single_annotator_text_only
+ecx_1045,ecx_1045,1045,1,Coupon only worked on mobile app (not web),OOD,single_annotator_text_only
+ecx_1046,ecx_1046,1046,1,Limited stock sale showed available when sold out,OOD,single_annotator_text_only
+ecx_1047,ecx_1047,1047,1,Promo excluded sizes not mentioned,OOD,single_annotator_text_only
+ecx_1048,ecx_1048,1048,1,Referral discount didn't apply for both parties,OOD,single_annotator_text_only
+ecx_1049,ecx_1049,1049,1,Coupon required social media post proof,OOD,single_annotator_text_only
+ecx_1050,ecx_1050,1050,1,Price match denied for identical item,OOD,single_annotator_text_only
+ecx_1051,ecx_1051,1051,1,Promo countdown timer reset repeatedly,OOD,single_annotator_text_only
+ecx_1052,ecx_1052,1052,1,New customer offer available to existing users,OOD,single_annotator_text_only
+ecx_1053,ecx_1053,1053,1,Coupon terms changed after distribution,OOD,single_annotator_text_only
+ecx_1054,ecx_1054,1054,1,Sale price showed before login only,OOD,single_annotator_text_only
+ecx_1055,ecx_1055,1055,1,Bulk discount tiers calculated wrong,OOD,single_annotator_text_only
+ecx_1056,ecx_1056,1056,1,Promo banner showed expired discount,OOD,single_annotator_text_only
+ecx_1057,ecx_1057,1057,1,Coupon didn't stack with clearance items,OOD,single_annotator_text_only
+ecx_1058,ecx_1058,1058,1,Price error blamed on 'system glitch',OOD,single_annotator_text_only
+ecx_1059,ecx_1059,1059,1,Limited edition restock excluded from sale,OOD,single_annotator_text_only
+ecx_1060,ecx_1060,1060,1,Promo required newsletter signup after purchase,OOD,single_annotator_text_only
+ecx_1061,ecx_1061,1061,1,Coupon valid only at certain hours (undisclosed),OOD,single_annotator_text_only
+ecx_1062,ecx_1062,1062,1,Sale extended but prices increased,OOD,single_annotator_text_only
+ecx_1063,ecx_1063,1063,1,Price showed discount before adding to cart,OOD,single_annotator_text_only
+ecx_1064,ecx_1064,1064,1,Promo items removed from cart automatically,OOD,single_annotator_text_only
+ecx_1065,ecx_1065,1065,1,Coupon required minimum quantity not shown,OOD,single_annotator_text_only
+ecx_1066,ecx_1066,1066,1,Early bird special sold out instantly,OOD,single_annotator_text_only
+ecx_1067,ecx_1067,1067,1,Discount showed in cart but not checkout,OOD,single_annotator_text_only
+ecx_1068,ecx_1068,1068,1,Promo excluded payment methods not listed,OOD,single_annotator_text_only
+ecx_1069,ecx_1069,1069,1,Coupon code case-sensitive without indication,OOD,single_annotator_text_only
+ecx_1070,ecx_1070,1070,1,Price increased during coupon application,OOD,single_annotator_text_only
+ecx_1071,ecx_1071,1071,1,Member-only sale leaked to public,OOD,single_annotator_text_only
+ecx_1072,ecx_1072,1072,1,Promo required survey completion post-purchase,OOD,single_annotator_text_only
+ecx_1073,ecx_1073,1073,1,Coupon didn't work with gift cards,OOD,single_annotator_text_only
+ecx_1074,ecx_1074,1074,1,Sale countdown showed wrong timezone,OOD,single_annotator_text_only
+ecx_1075,ecx_1075,1075,1,Price mistake on multi-pack items,OOD,single_annotator_text_only
+ecx_1076,ecx_1076,1076,1,Promo items changed after campaign started,OOD,single_annotator_text_only
+ecx_1077,ecx_1077,1077,1,Coupon required app download to activate,OOD,single_annotator_text_only
+ecx_1078,ecx_1078,1078,1,Limited-quantity deal showed no limit,OOD,single_annotator_text_only
+ecx_1079,ecx_1079,1079,1,Discount disappeared when changing quantity,OOD,single_annotator_text_only
+ecx_1080,ecx_1080,1080,1,Promo credit expired before notification,OOD,single_annotator_text_only
+ecx_1081,ecx_1081,1081,1,Coupon only for first-time use (undisclosed),OOD,single_annotator_text_only
+ecx_1082,ecx_1082,1082,1,Price showed after rebate (not instant),OOD,single_annotator_text_only
+ecx_1083,ecx_1083,1083,1,Secret sale page found via Google search,OOD,single_annotator_text_only
+ecx_1084,ecx_1084,1084,1,Promo required in-store pickup for online order,OOD,single_annotator_text_only
+ecx_1085,ecx_1085,1085,1,Coupon valid only for future purchases,OOD,single_annotator_text_only
+ecx_1086,ecx_1086,1086,1,Sale price showed to some users but not others,OOD,single_annotator_text_only
+ecx_1087,ecx_1087,1087,1,Price glitch during currency conversion,payment_issue,single_annotator_text_only
+ecx_1088,ecx_1088,1088,1,Promo items had hidden higher shipping,OOD,single_annotator_text_only
+ecx_1089,ecx_1089,1089,1,Coupon required minimum spend after tax,OOD,single_annotator_text_only
+ecx_1090,ecx_1090,1090,1,Limited-time offer timer ran too fast,OOD,single_annotator_text_only
+ecx_1091,ecx_1091,1091,1,Discount applied then removed post-purchase,OOD,single_annotator_text_only
+ecx_1092,ecx_1092,1092,1,Promo excluded colors not mentioned,OOD,single_annotator_text_only
+ecx_1093,ecx_1093,1093,1,Coupon worked only with specific payment,OOD,single_annotator_text_only
+ecx_1094,ecx_1094,1094,1,Price showed discount from inflated MSRP,OOD,single_annotator_text_only
+ecx_1095,ecx_1095,1095,1,Early access sale had broken queue system,OOD,single_annotator_text_only
+ecx_1096,ecx_1096,1096,1,Promo required following social accounts,OOD,single_annotator_text_only
+ecx_1097,ecx_1097,1097,1,Coupon didn't work on sale items (undisclosed),OOD,single_annotator_text_only
+ecx_1098,ecx_1098,1098,1,Bulk discount didn't apply automatically,OOD,single_annotator_text_only
+ecx_1099,ecx_1099,1099,1,Price showed before mandatory fees,payment_issue,single_annotator_text_only
+ecx_1100,ecx_1100,1100,1,Promo items had different return policy,OOD,single_annotator_text_only
+ecx_1101,ecx_1101,1101,1,Coupon required age verification at checkout,OOD,single_annotator_text_only
+ecx_1102,ecx_1102,1102,1,Sale advertised wrong percentage off,OOD,single_annotator_text_only
+ecx_1103,ecx_1103,1103,1,Discount code leaked before launch,OOD,single_annotator_text_only
+ecx_1104,ecx_1104,1104,1,Promo required manual credit after purchase,OOD,single_annotator_text_only
+ecx_1105,ecx_1105,1105,1,Coupon valid only for certain regions,OOD,single_annotator_text_only
+ecx_1106,ecx_1106,1106,1,Price showed comparison to wrong product,OOD,single_annotator_text_only
+ecx_1107,ecx_1107,1107,1,VIP sale allowed non-VIPs to checkout,OOD,single_annotator_text_only
+ecx_1108,ecx_1108,1108,1,Promo items had no warranty coverage,OOD,single_annotator_text_only
+ecx_1109,ecx_1109,1109,1,Coupon required minimum account age,OOD,single_annotator_text_only
+ecx_1110,ecx_1110,1110,1,Sale price showed only after email signup,OOD,single_annotator_text_only
+ecx_1111,ecx_1111,1111,1,Price error blamed on 'caching issue',OOD,single_annotator_text_only
+ecx_1112,ecx_1112,1112,1,Promo excluded certain configurations,OOD,single_annotator_text_only
+ecx_1113,ecx_1113,1113,1,Coupon required video testimonial,OOD,single_annotator_text_only
+ecx_1114,ecx_1114,1114,1,Limited stock showed available at all stores,OOD,single_annotator_text_only
+ecx_1115,ecx_1115,1115,1,Discount didn't apply to required accessories,OOD,single_annotator_text_only
+ecx_1116,ecx_1116,1116,1,Promo credit split across future orders,OOD,single_annotator_text_only
+ecx_1117,ecx_1117,1117,1,Coupon required biometric verification,OOD,single_annotator_text_only
+ecx_1118,ecx_1118,1118,1,Sale advertised limited colors but all worked,OOD,single_annotator_text_only
+ecx_1119,ecx_1119,1119,1,Price showed dynamic pricing fluctuations,OOD,single_annotator_text_only
+ecx_1120,ecx_1120,1120,1,Promo items had different specs,OOD,single_annotator_text_only
+ecx_1121,ecx_1121,1121,1,Coupon required friend's purchase first,OOD,single_annotator_text_only
+ecx_1122,ecx_1122,1122,1,Early access sale had broken password system,OOD,single_annotator_text_only
+ecx_1123,ecx_1123,1123,1,Discount terms changed post-launch,OOD,single_annotator_text_only
+ecx_1124,ecx_1124,1124,1,Package marked 'delivered' but never arrived,track_order,single_annotator_text_only
+ecx_1125,ecx_1125,1125,1,Carrier left package in obvious theft location,track_order,single_annotator_text_only
+ecx_1126,ecx_1126,1126,1,Wrong shipping method used despite selection,OOD,single_annotator_text_only
+ecx_1127,ecx_1127,1127,1,Address autofill inserted incorrect unit number,change_shipping_address,single_annotator_text_only
+ecx_1128,ecx_1128,1128,1,International shipment stuck in customs,track_order,single_annotator_text_only
+ecx_1129,ecx_1129,1129,1,Carrier rerouted package to wrong state,track_order,single_annotator_text_only
+ecx_1130,ecx_1130,1130,1,Signature required but left without signature,track_order,single_annotator_text_only
+ecx_1131,ecx_1131,1131,1,Address change requested but ignored,change_shipping_address,single_annotator_text_only
+ecx_1132,ecx_1132,1132,1,Package damaged during transit (crushed box),OOD,single_annotator_text_only
+ecx_1133,ecx_1133,1133,1,Carrier delivered to neighbor without permission,track_order,single_annotator_text_only
+ecx_1134,ecx_1134,1134,1,Shipping label printed with wrong zip code,OOD,single_annotator_text_only
+ecx_1135,ecx_1135,1135,1,Express shipping took longer than standard,delivery_period,single_annotator_text_only
+ecx_1136,ecx_1136,1136,1,Package left in rain without protection,track_order,single_annotator_text_only
+ecx_1137,ecx_1137,1137,1,Carrier marked 'delivery attempted' but no notice,track_order,single_annotator_text_only
+ecx_1138,ecx_1138,1138,1,Address confirmation email had typos,OOD,single_annotator_text_only
+ecx_1139,ecx_1139,1139,1,Signature confirmation package left unattended,track_order,single_annotator_text_only
+ecx_1140,ecx_1140,1140,1,International duties higher than calculated,payment_issue,single_annotator_text_only
+ecx_1141,ecx_1141,1141,1,Carrier delivered to wrong business hours,track_order,single_annotator_text_only
+ecx_1142,ecx_1142,1142,1,Shipping weight incorrect causing overcharge,payment_issue,single_annotator_text_only
+ecx_1143,ecx_1143,1143,1,Package scanned at wrong facility repeatedly,track_order,single_annotator_text_only
+ecx_1144,ecx_1144,1144,1,Address autocomplete removed apartment number,change_shipping_address,single_annotator_text_only
+ecx_1145,ecx_1145,1145,1,Carrier left perishables in hot sun,track_order,single_annotator_text_only
+ecx_1146,ecx_1146,1146,1,Signature forged on delivery confirmation,track_order,single_annotator_text_only
+ecx_1147,ecx_1147,1147,1,Shipping insurance claim denied unfairly,OOD,single_annotator_text_only
+ecx_1148,ecx_1148,1148,1,Package dimensions misreported by carrier,OOD,single_annotator_text_only
+ecx_1149,ecx_1149,1149,1,Carrier refused to climb stairs for delivery,track_order,single_annotator_text_only
+ecx_1150,ecx_1150,1150,1,Address change option disappeared at checkout,change_shipping_address,single_annotator_text_only
+ecx_1151,ecx_1151,1151,1,Signature required but delivered to wrong person,track_order,single_annotator_text_only
+ecx_1152,ecx_1152,1152,1,International package returned to sender,track_order,single_annotator_text_only
+ecx_1153,ecx_1153,1153,1,Carrier left 'fragile' package upside down,track_order,single_annotator_text_only
+ecx_1154,ecx_1154,1154,1,Shipping cost calculated incorrectly,payment_issue,single_annotator_text_only
+ecx_1155,ecx_1155,1155,1,Package marked 'undeliverable' with good address,track_order,single_annotator_text_only
+ecx_1156,ecx_1156,1156,1,Address verification rejected valid address,set_up_shipping_address,single_annotator_text_only
+ecx_1157,ecx_1157,1157,1,Carrier delivered to vacant neighboring property,track_order,single_annotator_text_only
+ecx_1158,ecx_1158,1158,1,Shipping delay due to carrier mis-sort,track_order,single_annotator_text_only
+ecx_1159,ecx_1159,1159,1,Package lost between carrier facilities,track_order,single_annotator_text_only
+ecx_1160,ecx_1160,1160,1,Address autofill used outdated information,change_shipping_address,single_annotator_text_only
+ecx_1161,ecx_1161,1161,1,Carrier left package visible from street,track_order,single_annotator_text_only
+ecx_1162,ecx_1162,1162,1,Shipping label damaged during transit,track_order,single_annotator_text_only
+ecx_1163,ecx_1163,1163,1,Package delivered to wrong city with similar name,track_order,single_annotator_text_only
+ecx_1164,ecx_1164,1164,1,Address change deadline passed too quickly,change_shipping_address,single_annotator_text_only
+ecx_1165,ecx_1165,1165,1,Carrier left package at closed business,track_order,single_annotator_text_only
+ecx_1166,ecx_1166,1166,1,Shipping notification came after delivery,track_order,single_annotator_text_only
+ecx_1167,ecx_1167,1167,1,Package scanned as delivered one day early,track_order,single_annotator_text_only
+ecx_1168,ecx_1168,1168,1,Address system doesn't accept special characters,set_up_shipping_address,single_annotator_text_only
+ecx_1169,ecx_1169,1169,1,Carrier refused to release without ID present,track_order,single_annotator_text_only
+ecx_1170,ecx_1170,1170,1,Shipping method downgraded without notice,OOD,single_annotator_text_only
+ecx_1171,ecx_1171,1171,1,Package left with unauthorized building staff,track_order,single_annotator_text_only
+ecx_1172,ecx_1172,1172,1,Address fields rearranged during checkout,OOD,single_annotator_text_only
+ecx_1173,ecx_1173,1173,1,Carrier delivered to wrong floor in apartment,track_order,single_annotator_text_only
+ecx_1174,ecx_1174,1174,1,Shipping cost not shown until final step,payment_issue,single_annotator_text_only
+ecx_1175,ecx_1175,1175,1,Package marked 'weather delay' falsely,track_order,single_annotator_text_only
+ecx_1176,ecx_1176,1176,1,Address auto-correct changed valid input,change_shipping_address,single_annotator_text_only
+ecx_1177,ecx_1177,1177,1,Carrier left package at wrong business entrance,track_order,single_annotator_text_only
+ecx_1178,ecx_1178,1178,1,Shipping timeline estimates were inaccurate,delivery_period,single_annotator_text_only
+ecx_1179,ecx_1179,1179,1,Package shows 'in transit' for 3 weeks,track_order,single_annotator_text_only
+ecx_1180,ecx_1180,1180,1,Address system rejected PO Box unnecessarily,set_up_shipping_address,single_annotator_text_only
+ecx_1181,ecx_1181,1181,1,Carrier delivered to wrong unit in complex,track_order,single_annotator_text_only
+ecx_1182,ecx_1182,1182,1,Shipping restrictions not disclosed upfront,OOD,single_annotator_text_only
+ecx_1183,ecx_1183,1183,1,Package rerouted to carrier's wrong facility,track_order,single_annotator_text_only
+ecx_1184,ecx_1184,1184,1,Address confirmation didn't show corrections,change_shipping_address,single_annotator_text_only
+ecx_1185,ecx_1185,1185,1,Carrier left package at demolition site,track_order,single_annotator_text_only
+ecx_1186,ecx_1186,1186,1,Shipping label missing return address,OOD,single_annotator_text_only
+ecx_1187,ecx_1187,1187,1,Package dimensions caused oversized fees,OOD,single_annotator_text_only
+ecx_1188,ecx_1188,1188,1,Address change required phone confirmation,change_shipping_address,single_annotator_text_only
+ecx_1189,ecx_1189,1189,1,Carrier delivered to previous tenant,track_order,single_annotator_text_only
+ecx_1190,ecx_1190,1190,1,Shipping options disappeared at checkout,OOD,single_annotator_text_only
+ecx_1191,ecx_1191,1191,1,Package scanned 'delivered' while on truck,track_order,single_annotator_text_only
+ecx_1192,ecx_1192,1192,1,Address system doesn't support military addresses,OOD,single_annotator_text_only
+ecx_1193,ecx_1193,1193,1,Carrier left perishables without refrigeration,track_order,single_annotator_text_only
+ecx_1194,ecx_1194,1194,1,Shipping price changed after address entered,payment_issue,single_annotator_text_only
+ecx_1195,ecx_1195,1195,1,Package stuck at 'label created' for days,track_order,single_annotator_text_only
+ecx_1196,ecx_1196,1196,1,Address autofill ignored manual corrections,change_shipping_address,single_annotator_text_only
+ecx_1197,ecx_1197,1197,1,Carrier delivered to wrong rural mailbox,track_order,single_annotator_text_only
+ecx_1198,ecx_1198,1198,1,Shipping method unavailable after order placed,OOD,single_annotator_text_only
+ecx_1199,ecx_1199,1199,1,Package weight changed during transit,track_order,single_annotator_text_only
+ecx_1200,ecx_1200,1200,1,Address system merged two valid addresses,OOD,single_annotator_text_only
+ecx_1201,ecx_1201,1201,1,Carrier left package at construction site,track_order,single_annotator_text_only
+ecx_1202,ecx_1202,1202,1,Shipping deadline passed without pickup,track_order,single_annotator_text_only
+ecx_1203,ecx_1203,1203,1,Package contents shifted due to poor packing,OOD,single_annotator_text_only
+ecx_1204,ecx_1204,1204,1,Address change required faxed request,change_shipping_address,single_annotator_text_only
+ecx_1205,ecx_1205,1205,1,Carrier delivered to similarly named business,track_order,single_annotator_text_only
+ecx_1206,ecx_1206,1206,1,Shipping restrictions changed post-purchase,OOD,single_annotator_text_only
+ecx_1207,ecx_1207,1207,1,Package marked 'delivered' before shipping,track_order,single_annotator_text_only
+ecx_1208,ecx_1208,1208,1,Address system truncated long street names,OOD,single_annotator_text_only
+ecx_1209,ecx_1209,1209,1,Carrier left package at wrong dorm building,track_order,single_annotator_text_only
+ecx_1210,ecx_1210,1210,1,Shipping cost higher than advertised,payment_issue,single_annotator_text_only
+ecx_1211,ecx_1211,1211,1,Package routing added unnecessary stops,track_order,single_annotator_text_only
+ecx_1212,ecx_1212,1212,1,Address confirmation didn't include country,set_up_shipping_address,single_annotator_text_only
+ecx_1213,ecx_1213,1213,1,Carrier delivered to wrong military base,track_order,single_annotator_text_only
+ecx_1214,ecx_1214,1214,1,Shipping speed not honored despite payment,delivery_period,single_annotator_text_only
+ecx_1215,ecx_1215,1215,1,Package scanned at impossible locations,track_order,single_annotator_text_only
+ecx_1216,ecx_1216,1216,1,Address system rejected valid special characters,set_up_shipping_address,single_annotator_text_only
+ecx_1217,ecx_1217,1217,1,Carrier left package at foreclosed property,track_order,single_annotator_text_only
+ecx_1218,ecx_1218,1218,1,Shipping options limited without explanation,OOD,single_annotator_text_only
+ecx_1219,ecx_1219,1219,1,Package delivered to vacant vacation home,track_order,single_annotator_text_only
+ecx_1220,ecx_1220,1220,1,Address change required notarized letter,OOD,single_annotator_text_only
+ecx_1221,ecx_1221,1221,1,Carrier delivered to wrong church office,track_order,single_annotator_text_only
+ecx_1222,ecx_1222,1222,1,Shipping insurance didn't cover damage,OOD,single_annotator_text_only
+ecx_1223,ecx_1223,1223,1,Package left at community mailbox illegally,track_order,single_annotator_text_only
+ecx_1224,ecx_1224,1224,1,Address system auto-changed correct input,change_shipping_address,single_annotator_text_only
+ecx_1225,ecx_1225,1225,1,Carrier delivered to wrong hospital department,track_order,single_annotator_text_only
+ecx_1226,ecx_1226,1226,1,Shipping label had illegible barcode,OOD,single_annotator_text_only
+ecx_1227,ecx_1227,1227,1,Package routing skipped nearest facility,track_order,single_annotator_text_only
+ecx_1228,ecx_1228,1228,1,Address verification failed for new development,set_up_shipping_address,single_annotator_text_only
+ecx_1229,ecx_1229,1229,1,Carrier left package at wrong school office,track_order,single_annotator_text_only
+ecx_1230,ecx_1230,1230,1,Shipping method unavailable for gift orders,OOD,single_annotator_text_only
+ecx_1231,ecx_1231,1231,1,Package delivered to demolished address,track_order,single_annotator_text_only
+ecx_1232,ecx_1232,1232,1,Gift message not included as requested,OOD,single_annotator_text_only
+ecx_1233,ecx_1233,1233,1,Delivery instructions completely ignored,track_order,single_annotator_text_only
+ecx_1234,ecx_1234,1234,1,Personalization misspelled customer's name,OOD,single_annotator_text_only
+ecx_1235,ecx_1235,1235,1,Gift packaging option was unavailable at checkout,OOD,single_annotator_text_only
+ecx_1236,ecx_1236,1236,1,Driver left package despite 'do not leave' instructions,OOD,single_annotator_text_only
+ecx_1237,ecx_1237,1237,1,Custom engraving had wrong date format,OOD,single_annotator_text_only
+ecx_1238,ecx_1238,1238,1,Requested gift receipt was missing,OOD,single_annotator_text_only
+ecx_1239,ecx_1239,1239,1,Delivery came on restricted date,track_order,single_annotator_text_only
+ecx_1240,ecx_1240,1240,1,Handwritten note was typed instead,OOD,single_annotator_text_only
+ecx_1241,ecx_1241,1241,1,Signature required ignored for alcohol delivery,track_order,single_annotator_text_only
+ecx_1242,ecx_1242,1242,1,Gift message printed on invoice instead of card,OOD,single_annotator_text_only
+ecx_1243,ecx_1243,1243,1,'Leave at back door' instruction not followed,track_order,single_annotator_text_only
+ecx_1244,ecx_1244,1244,1,Monogram was upside down,OOD,single_annotator_text_only
+ecx_1245,ecx_1245,1245,1,Gift wrapping added creases to product,OOD,single_annotator_text_only
+ecx_1246,ecx_1246,1246,1,Delivery arrived before requested date,track_order,single_annotator_text_only
+ecx_1247,ecx_1247,1247,1,Custom color request was substituted,OOD,single_annotator_text_only
+ecx_1248,ecx_1248,1248,1,Requested call before delivery never came,OOD,single_annotator_text_only
+ecx_1249,ecx_1249,1249,1,Gift note paper quality was poor,OOD,single_annotator_text_only
+ecx_1250,ecx_1250,1250,1,Delivery left with wrong apartment neighbor,track_order,single_annotator_text_only
+ecx_1251,ecx_1251,1251,1,Personalized message cut off mid-sentence,OOD,single_annotator_text_only
+ecx_1252,ecx_1252,1252,1,Gift option added unexpected charges,OOD,single_annotator_text_only
+ecx_1253,ecx_1253,1253,1,'Fragile' stickers were missing,OOD,single_annotator_text_only
+ecx_1254,ecx_1254,1254,1,Custom sizing request was ignored,OOD,single_annotator_text_only
+ecx_1255,ecx_1255,1255,1,Delivery came during requested blackout hours,track_order,single_annotator_text_only
+ecx_1256,ecx_1256,1256,1,Hand-painted detail was sloppy,OOD,single_annotator_text_only
+ecx_1257,ecx_1257,1257,1,Gift message contained typos,OOD,single_annotator_text_only
+ecx_1258,ecx_1258,1258,1,Driver rang bell despite 'do not disturb' note,track_order,single_annotator_text_only
+ecx_1259,ecx_1259,1259,1,Custom embroidery had wrong thread color,OOD,single_annotator_text_only
+ecx_1260,ecx_1260,1260,1,Requested eco-friendly packaging was plastic,OOD,single_annotator_text_only
+ecx_1261,ecx_1261,1261,1,Delivery left in plain view despite instructions,track_order,single_annotator_text_only
+ecx_1262,ecx_1262,1262,1,Personalized dates were formatted wrong,OOD,single_annotator_text_only
+ecx_1263,ecx_1263,1263,1,Gift receipt showed original price,OOD,single_annotator_text_only
+ecx_1264,ecx_1264,1264,1,'Require ID' instruction was ignored,OOD,single_annotator_text_only
+ecx_1265,ecx_1265,1265,1,Custom engraving depth was inconsistent,OOD,single_annotator_text_only
+ecx_1266,ecx_1266,1266,1,Requested morning delivery came at night,track_order,single_annotator_text_only
+ecx_1267,ecx_1267,1267,1,Gift wrapping color was wrong,OOD,single_annotator_text_only
+ecx_1268,ecx_1268,1268,1,Delivery came to old address after update,track_order,single_annotator_text_only
+ecx_1269,ecx_1269,1269,1,Handwritten message was illegible,OOD,single_annotator_text_only
+ecx_1270,ecx_1270,1270,1,Special occasion card was missing,OOD,single_annotator_text_only
+ecx_1271,ecx_1271,1271,1,Driver didn't follow gate code instructions,track_order,single_annotator_text_only
+ecx_1272,ecx_1272,1272,1,Personalized coordinates were inaccurate,OOD,single_annotator_text_only
+ecx_1273,ecx_1273,1273,1,Gift message arrived separately from package,OOD,single_annotator_text_only
+ecx_1274,ecx_1274,1274,1,'Perishable' stickers weren't used,OOD,single_annotator_text_only
+ecx_1275,ecx_1275,1275,1,Custom font request was substituted,OOD,single_annotator_text_only
+ecx_1276,ecx_1276,1276,1,Delivery left outside in rain despite garage option,track_order,single_annotator_text_only
+ecx_1277,ecx_1277,1277,1,Requested vegan packaging contained leather,OOD,single_annotator_text_only
+ecx_1278,ecx_1278,1278,1,Gift note was placed inside package,OOD,single_annotator_text_only
+ecx_1279,ecx_1279,1279,1,Signature required was bypassed,track_order,single_annotator_text_only
+ecx_1280,ecx_1280,1280,1,Personalized jewelry had wrong engraving,OOD,single_annotator_text_only
+ecx_1281,ecx_1281,1281,1,'Do not fold' instruction was ignored,OOD,single_annotator_text_only
+ecx_1282,ecx_1282,1282,1,Delivery came after recipient left town,track_order,single_annotator_text_only
+ecx_1283,ecx_1283,1283,1,Custom photo print was cropped wrong,OOD,single_annotator_text_only
+ecx_1284,ecx_1284,1284,1,Gift wrapping crushed delicate item,OOD,single_annotator_text_only
+ecx_1285,ecx_1285,1285,1,Driver left package with unauthorized person,track_order,single_annotator_text_only
+ecx_1286,ecx_1286,1286,1,Requested discreet packaging had logos,OOD,single_annotator_text_only
+ecx_1287,ecx_1287,1287,1,Hand-painted design didn't match sample,OOD,single_annotator_text_only
+ecx_1288,ecx_1288,1288,1,Gift message was on wrong language,OOD,single_annotator_text_only
+ecx_1289,ecx_1289,1289,1,Delivery instructions were cut off in app,OOD,single_annotator_text_only
+ecx_1290,ecx_1290,1290,1,Personalized text exceeded character limit silently,OOD,single_annotator_text_only
+ecx_1291,ecx_1291,1291,1,Special delivery window was missed,track_order,single_annotator_text_only
+ecx_1292,ecx_1292,1292,1,'This Side Up' sticker was missing,OOD,single_annotator_text_only
+ecx_1293,ecx_1293,1293,1,Custom embroidery had loose threads,OOD,single_annotator_text_only
+ecx_1294,ecx_1294,1294,1,Requested gift boxing was just tissue paper,OOD,single_annotator_text_only
+ecx_1295,ecx_1295,1295,1,Driver ignored 'leave with concierge',track_order,single_annotator_text_only
+ecx_1296,ecx_1296,1296,1,Personalized dates used wrong calendar,OOD,single_annotator_text_only
+ecx_1297,ecx_1297,1297,1,Gift receipt included return shipping cost,OOD,single_annotator_text_only
+ecx_1298,ecx_1298,1298,1,Delivery came during funeral requested to avoid,track_order,single_annotator_text_only
+ecx_1299,ecx_1299,1299,1,Handwritten note looked photocopied,OOD,single_annotator_text_only
+ecx_1300,ecx_1300,1300,1,Special instructions disappeared from order,OOD,single_annotator_text_only
+ecx_1301,ecx_1301,1301,1,Custom monogram had wrong initials,OOD,single_annotator_text_only
+ecx_1302,ecx_1302,1302,1,Requested signature confirmation was skipped,track_order,single_annotator_text_only
+ecx_1303,ecx_1303,1303,1,Gift message paper was see-through,OOD,single_annotator_text_only
+ecx_1304,ecx_1304,1304,1,Delivery left at wrong business entrance,track_order,single_annotator_text_only
+ecx_1305,ecx_1305,1305,1,Personalized engraving had typos,OOD,single_annotator_text_only
+ecx_1306,ecx_1306,1306,1,'Fragile - Glass' marking was missing,OOD,single_annotator_text_only
+ecx_1307,ecx_1307,1307,1,Special occasion delivery was one day late,track_order,single_annotator_text_only
+ecx_1308,ecx_1308,1308,1,Custom color mix was incorrect,OOD,single_annotator_text_only
+ecx_1309,ecx_1309,1309,1,Requested call on arrival never came,OOD,single_annotator_text_only
+ecx_1310,ecx_1310,1310,1,Gift wrapping damaged collectible item,OOD,single_annotator_text_only
+ecx_1311,ecx_1311,1311,1,Driver ignored 'no safe drop location' note,track_order,single_annotator_text_only
+ecx_1312,ecx_1312,1312,1,Personalized message was truncated,OOD,single_annotator_text_only
+ecx_1313,ecx_1313,1313,1,Delivery came before requested surprise time,track_order,single_annotator_text_only
+ecx_1314,ecx_1314,1314,1,Special font request defaulted to basic,OOD,single_annotator_text_only
+ecx_1315,ecx_1315,1315,1,Hand-painted item had smudges,OOD,single_annotator_text_only
+ecx_1316,ecx_1316,1316,1,Gift note ink smeared easily,OOD,single_annotator_text_only
+ecx_1317,ecx_1317,1317,1,Requested discreet shipping showed contents,OOD,single_annotator_text_only
+ecx_1318,ecx_1318,1318,1,Custom sizing chart was inaccurate,OOD,single_annotator_text_only
+ecx_1319,ecx_1319,1319,1,Delivery left at vacant neighbor's house,track_order,single_annotator_text_only
+ecx_1320,ecx_1320,1320,1,Personalized coordinates were reversed,OOD,single_annotator_text_only
+ecx_1321,ecx_1321,1321,1,Special handling instructions were ignored,OOD,single_annotator_text_only
+ecx_1322,ecx_1322,1322,1,Gift message card was bent,OOD,single_annotator_text_only
+ecx_1323,ecx_1323,1323,1,Driver didn't use provided gate remote,track_order,single_annotator_text_only
+ecx_1324,ecx_1324,1324,1,Requested vegan ink contained animal products,OOD,single_annotator_text_only
+ecx_1325,ecx_1325,1325,1,Custom embroidery missed stitches,OOD,single_annotator_text_only
+ecx_1326,ecx_1326,1326,1,Delivery arrived after birthday passed,track_order,single_annotator_text_only
+ecx_1327,ecx_1327,1327,1,Special occasion card was generic,OOD,single_annotator_text_only
+ecx_1328,ecx_1328,1328,1,Personalized dates used wrong format,OOD,single_annotator_text_only
+ecx_1329,ecx_1329,1329,1,Gift packaging crushed corners,OOD,single_annotator_text_only
+ecx_1330,ecx_1330,1330,1,Requested signature was forged,track_order,single_annotator_text_only
+ecx_1331,ecx_1331,1331,1,Handwritten note was printed font,OOD,single_annotator_text_only
+ecx_1332,ecx_1332,1332,1,Custom engraving was off-center,OOD,single_annotator_text_only
+ecx_1333,ecx_1333,1333,1,Delivery left outside security gate,track_order,single_annotator_text_only
+ecx_1334,ecx_1334,1334,1,Special instructions were in order notes only,OOD,single_annotator_text_only
+ecx_1335,ecx_1335,1335,1,Gift message arrived after package,OOD,single_annotator_text_only
+
