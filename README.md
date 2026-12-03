@@ -26,7 +26,7 @@
 
 ## Демо в Gradio
 
-Запустите одну ячейку в Colab. Она загрузит готовую модель и запустит Gradio 6.0. Для показа преподавателю скопируйте полученную ссылку `gradio.live` и оставьте среду Colab подключённой. [Открыть запуск демо в Colab](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/108810070f5db43d8306897907c30fe79f9bb335/notebooks/Demo_Gradio_Colab.ipynb)
+Запустите ячейку ▶ и нажмите **Открыть полный интерфейс в новой вкладке**. Для совместного просмотра можно отправить преподавателю выданный адрес `gradio.live`. При сбое публичного туннеля ноутбук предложит личную ссылку Colab и встроенную форму. Оставьте среду подключённой на время показа. [Открыть запуск демо в Colab](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/d7edd6a5ff643ad56ab63a8a79fc14875c6fa789/notebooks/Demo_Gradio_Colab.ipynb)
 
 Из локального клона интерфейс с готовой моделью запускается командой `python app.py --models models/colab --share` после установки `pip install -e ".[demo,semantic]"`. Ссылка появится в терминале.
 
