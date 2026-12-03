@@ -1,5 +1,6 @@
 {
-  "model_id": "intake-tfidf-logreg-v1-b05ae7ff0d49",
-  "sha256": "b05ae7ff0d49b2f6afddc394531388b837adfe79947d3c4fd54791d6e59f858d",
-  "threshold": 0.95
+  "model_id": "intake-tfidf-logreg-v2-8c319f68f202",
+  "sha256": "8c319f68f20207712baf5fdc5f3dc1b08a4cf16c27ddb88110db2a9446cf6572",
+  "threshold": 0.9189,
+  "policy": "scored"
 }

@@ -119,13 +119,14 @@ def test_intake_enforces_context_and_quarantines_until_released(tmp_path):
     gate = IntakeGate(load_intake_filter(), "enforce", store)
     app = create_app(model=ApiModel(), intake_gate=gate)
     with TestClient(app) as c:
-        for text in ("", "???", "asdfgh"):
+        for text in ("", "???", "asdfgh", "123456"):
             clarified = c.post("/v1/intake", json={"text": text}).json()
             assert clarified["action"] == "CLARIFY"
             assert clarified["clarification_prompt"]
             assert clarified["routing"] is None
         for request in (
             {"text": "???", "open_ticket": True},
+            {"text": "123456", "previous_agent_message": "Could you give me your order number?"},
             {"text": "???", "clarification_attempted": True},
             {"text": SPAM_MESSAGE, "open_ticket": True},
             {"text": "I received a scam text asking me to claim a prize at https://example.com"},
@@ -135,6 +136,15 @@ def test_intake_enforces_context_and_quarantines_until_released(tmp_path):
             forwarded = c.post("/v1/intake", json=request).json()
             assert forwarded["action"] == "FORWARD", request
             assert forwarded["routing"] is not None, request
+        for text in (
+            "Where is my refund?",
+            "I received a scam text asking me to claim a prize at https://example.com",
+            "Stop sending me ads that say 'claim your prize' at https://example.com",
+            "https://example.com/screenshot",
+        ):
+            observed = c.post("/v1/intake", json={"text": text}).json()
+            assert observed["action"] == "FORWARD"
+            assert isinstance(observed["score"], float)
         payload = {"text": SPAM_MESSAGE, "request_id": "spam-1"}
         held = c.post("/v1/intake", json=payload).json()
         entry_id = held["quarantine_id"]

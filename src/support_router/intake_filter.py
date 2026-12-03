@@ -23,22 +23,13 @@ _EMAIL = re.compile(r"[\w.+-]+@[\w.-]+\.\w+")
 _NUMBER = re.compile(r"\d+")
 _GREETING = re.compile(r"(?:hi|hello|hey|help|please help|hello there|good morning|good afternoon)[\s!.?]*")
 _KEYBOARD = re.compile(r"(?:asdf(?:ghj?k?l?)?|qwer(?:tyu?i?o?p?)?|zxcv(?:bnm?)?|hjkl)[\s!?.]*")
-_SUPPORT = re.compile(
-    r"\b(?:my|our|your|the|this|a)\W+(?:(?:new|last|same|missing|next|current)\W+)?"
-    r"(?:order|subscription|account|parcel|package|invoice|receipt|refund|payment|promo code|password|card|delivery)\b"
-    r"|\b(?:not|never|didn.t|wasn.t|can.t|cannot|won.t|haven.t|doesn.t|don.t)\b"
-    r"|\b(?:stop|report|scam|fraud|unauthori[sz]ed|charged|unsubscribe|complaint|broken|declined|failed|issue)\b"
+_SHORT_REPLY = re.compile(r"\d{5,}|(?:yes(?: please)?|no|ok(?:ay)?|thanks|thank you|alright)[!?.]*")
+_LOW_CONTEXT_TEXT = re.compile(r"([a-z])\1{3,}[!?.]*|hmm+[!?.]*")
+_REPORTING_PROMOTION = re.compile(
+    r"\b(?:i|we) (?:just )?(?:received|got|was sent|were sent)\b.{0,80}"
+    r"\b(?:scam|phishing|suspicious|spam)\b.{0,35}\b(?:text|email|message|sms|link)\b"
+    r"|\bstop sending me (?:these |those |the )?(?:ads|advertisements|promotions|marketing (?:emails|texts))\b"
 )
-_OFFER = re.compile(
-    r"\b(?:claim|win|won|winner|congratulations|earn|jackpot|lottery|prize|cash reward|free entry|"
-    r"guaranteed returns?|giveaway|subscribers?|subscribe|check out|watch my|visit my|follow me|discount)\b"
-)
-_ACTION = re.compile(r"\b(?:click|visit|call|reply|text|join|register|subscribe|follow|enter)\b")
-_SELF_PROMOTION = re.compile(
-    r"\b(?:(?:subscribe|sub) to (?:my|our) channel|sub for sub|check out (?:my|our) (?:channel|video|music)|"
-    r"follow (?:me|us) (?:on|for)|visit (?:my|our) (?:website|channel|profile|page))\b"
-)
-_REWARD = re.compile(r"[$£€]\s*\d|\b(?:cash|prize|reward|jackpot|giveaway|guaranteed)\b")
 
 
 def normalize_spam_text(text: str) -> str:
@@ -55,43 +46,6 @@ class IntakeDecision:
     score: float | None = None
 
 
-@dataclass(frozen=True)
-class IntakeFilter:
-    model: object
-    threshold: float
-    model_id: str
-
-    def decide(self, text: str, *, open_ticket: bool = False,
-               clarification_attempted: bool = False) -> IntakeDecision:
-        normalized = " ".join(unicodedata.normalize("NFKC", text).casefold().split())
-        if not normalized:
-            return IntakeDecision(CLARIFY, "empty_input")
-        if open_ticket:
-            return IntakeDecision(FORWARD, "existing_ticket")
-        if (
-            not any(char.isalnum() for char in normalized)
-            or _GREETING.fullmatch(normalized)
-            or _KEYBOARD.fullmatch(normalized)
-            or re.fullmatch(r"([a-z])\1{3,}[!?.]*", normalized)
-        ):
-            if clarification_attempted:
-                return IntakeDecision(FORWARD, "clarification_already_sent")
-            return IntakeDecision(CLARIFY, "needs_context")
-
-        if _SUPPORT.search(normalized):
-            return IntakeDecision(FORWARD, "support_context")
-        promotional = _OFFER.search(normalized) and (
-            _URL.search(normalized) or _ACTION.search(normalized) and _REWARD.search(normalized)
-        )
-        if not (promotional or _SELF_PROMOTION.search(normalized)):
-            return IntakeDecision(FORWARD, "no_strong_spam_signals")
-
-        score = float(self.model.predict_proba([normalize_spam_text(normalized)])[0, 1])
-        if score >= self.threshold:
-            return IntakeDecision(QUARANTINE, "high_confidence_promotion", score)
-        return IntakeDecision(FORWARD, "below_spam_threshold", score)
-
-
 @lru_cache
 def load_intake_filter() -> IntakeFilter:
     metadata = json.loads((MODEL_DIR / "manifest.json").read_text(encoding="utf-8"))
@@ -101,4 +55,62 @@ def load_intake_filter() -> IntakeFilter:
     model = joblib.load(io.BytesIO(payload))
     if list(model.classes_) != [0, 1]:
         raise ValueError("Intake filter label mismatch")
+    if metadata["policy"] != "scored" or not 0 <= metadata["threshold"] <= 1:
+        raise ValueError("Unsupported intake policy or threshold")
     return IntakeFilter(model, metadata["threshold"], metadata["model_id"])
+
+
+def intake_features(text: str, previous_agent_message: str | None = None) -> str:
+    message = normalize_spam_text(text)
+    previous = normalize_spam_text(previous_agent_message or "")
+    return f"{message} __agent_turn__ {previous}" if previous else message
+
+
+def context_decision(text: str, *, previous_agent_message: str | None = None, open_ticket: bool = False,
+                     clarification_attempted: bool = False) -> IntakeDecision | None:
+    message = " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+    if not message:
+        return IntakeDecision(CLARIFY, "empty_input")
+    if open_ticket:
+        return IntakeDecision(FORWARD, "existing_ticket")
+    if _URL.fullmatch(message):
+        return IntakeDecision(FORWARD, "link_only")
+    if _REPORTING_PROMOTION.search(message):
+        return IntakeDecision(FORWARD, "reported_promotion")
+    short_reply = _SHORT_REPLY.fullmatch(message)
+    if (
+        short_reply
+        or not any(char.isalnum() for char in message)
+        or _GREETING.fullmatch(message)
+        or _KEYBOARD.fullmatch(message)
+        or _LOW_CONTEXT_TEXT.fullmatch(message)
+    ):
+        previous = (previous_agent_message or "").strip().casefold()
+        if short_reply and (
+            "?" in previous or previous.startswith(("please ", "could you ", "can you ", "would you "))
+        ):
+            return IntakeDecision(FORWARD, "reply_to_agent")
+        if clarification_attempted:
+            return IntakeDecision(FORWARD, "clarification_already_sent")
+        return IntakeDecision(CLARIFY, "needs_context")
+    return None
+
+
+@dataclass(frozen=True)
+class IntakeFilter:
+    model: object
+    threshold: float
+    model_id: str
+
+    def decide(self, text: str, *, previous_agent_message: str | None = None, open_ticket: bool = False,
+               clarification_attempted: bool = False) -> IntakeDecision:
+        context = context_decision(text, previous_agent_message=previous_agent_message, open_ticket=open_ticket,
+                                   clarification_attempted=clarification_attempted)
+        if context and context.reason == "empty_input":
+            return context
+        score = float(self.model.predict_proba([intake_features(text, previous_agent_message)])[0, 1])
+        if context:
+            return IntakeDecision(context.action, context.reason, score)
+        if score >= self.threshold:
+            return IntakeDecision(QUARANTINE, "high_spam_score", score)
+        return IntakeDecision(FORWARD, "below_spam_threshold", score)

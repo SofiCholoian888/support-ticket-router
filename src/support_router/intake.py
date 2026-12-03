@@ -28,10 +28,14 @@ class IntakeGate:
         store = Quarantine(path) if mode == "enforce" and path else None
         return cls(load_intake_filter(), mode, store)
 
-    def assess(self, text, *, request_id=None, open_ticket=False, clarification_attempted=False):
+    def assess(self, text, *, request_id=None, open_ticket=False, clarification_attempted=False,
+               previous_agent_message=None):
         entry = self.quarantine.find_request(request_id) if self.quarantine is not None else None
         if entry is None:
-            decision = self.filter.decide(text, open_ticket=open_ticket, clarification_attempted=clarification_attempted)
+            decision = self.filter.decide(
+                text, open_ticket=open_ticket, clarification_attempted=clarification_attempted,
+                previous_agent_message=previous_agent_message,
+            )
             if self.mode == "enforce" and decision.action == QUARANTINE:
                 entry = self.quarantine.hold(text=text, request_id=request_id, decision=decision,
                                              model_id=self.filter.model_id)

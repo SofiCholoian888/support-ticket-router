@@ -159,14 +159,17 @@ def build_ui(model, metadata, feedback_path=None):
             gr.Examples(examples=[["Where is my refund?"], ["???"], [
                 "Congratulations! You've won a cash prize. Claim now at https://example.com/win"
             ]], inputs=intake_text)
+            previous_agent_message = gr.Textbox(label="Предыдущая реплика оператора", max_length=MAX_TEXT_CHARS)
             open_ticket = gr.Checkbox(label="Обращение уже открыто")
             clarified = gr.Checkbox(label="Уточнение уже запрошено")
             intake_submit = gr.Button("Проверить сообщение")
             intake_output = gr.JSON(label="Результат входной проверки")
 
-            def preview_intake(text, existing, attempted):
+            def preview_intake(text, existing, attempted, previous=None):
                 filter_ = load_intake_filter()
-                result = filter_.decide(text, open_ticket=existing, clarification_attempted=attempted)
+                result = filter_.decide(
+                    text, open_ticket=existing, clarification_attempted=attempted, previous_agent_message=previous,
+                )
                 return {
                     "action": result.action,
                     "reason": result.reason,
@@ -175,7 +178,7 @@ def build_ui(model, metadata, feedback_path=None):
                     "routing": run(text) if result.action == FORWARD else None,
                 }
 
-            intake_submit.click(preview_intake, inputs=[intake_text, open_ticket, clarified],
+            intake_submit.click(preview_intake, inputs=[intake_text, open_ticket, clarified, previous_agent_message],
                                 outputs=intake_output, api_name="preview_intake")
     return demo
 

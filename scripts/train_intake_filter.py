@@ -6,7 +6,10 @@ import csv
 import hashlib
 import io
 import json
+import re
+import unicodedata
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 from urllib.request import urlopen
 from zipfile import ZipFile
@@ -18,7 +21,16 @@ from sklearn.neighbors import NearestNeighbors
 from sklearn.pipeline import FeatureUnion, make_pipeline
 from threadpoolctl import threadpool_limits
 
-from support_router.intake_filter import CLARIFY, FORWARD, QUARANTINE, IntakeFilter, normalize_spam_text
+from support_router.intake_filter import (
+    _GREETING,
+    _KEYBOARD,
+    _URL,
+    CLARIFY,
+    FORWARD,
+    QUARANTINE,
+    IntakeDecision,
+    normalize_spam_text,
+)
 
 SOURCES = {
     "sms.zip": (
@@ -56,6 +68,60 @@ EDGE_CASES = [
     ("Congratulations! You've won a cash prize. Claim now at https://example.com/win", QUARANTINE, {}),
 ]
 
+
+_SUPPORT = re.compile(
+    r"\b(?:my|our|your|the|this|a)\W+(?:(?:new|last|same|missing|next|current)\W+)?"
+    r"(?:order|subscription|account|parcel|package|invoice|receipt|refund|payment|promo code|password|card|delivery)\b"
+    r"|\b(?:not|never|didn.t|wasn.t|can.t|cannot|won.t|haven.t|doesn.t|don.t)\b"
+    r"|\b(?:stop|report|scam|fraud|unauthori[sz]ed|charged|unsubscribe|complaint|broken|declined|failed|issue)\b"
+)
+_OFFER = re.compile(
+    r"\b(?:claim|win|won|winner|congratulations|earn|jackpot|lottery|prize|cash reward|free entry|"
+    r"guaranteed returns?|giveaway|subscribers?|subscribe|check out|watch my|visit my|follow me|discount)\b"
+)
+_ACTION = re.compile(r"\b(?:click|visit|call|reply|text|join|register|subscribe|follow|enter)\b")
+_SELF_PROMOTION = re.compile(
+    r"\b(?:(?:subscribe|sub) to (?:my|our) channel|sub for sub|check out (?:my|our) (?:channel|video|music)|"
+    r"follow (?:me|us) (?:on|for)|visit (?:my|our) (?:website|channel|profile|page))\b"
+)
+_REWARD = re.compile(r"[$£€]\s*\d|\b(?:cash|prize|reward|jackpot|giveaway|guaranteed)\b")
+
+
+@dataclass(frozen=True)
+class LegacyIntakeFilter:
+    model: object
+    threshold: float
+    model_id: str
+
+    def decide(self, text: str, *, open_ticket: bool = False,
+               clarification_attempted: bool = False) -> IntakeDecision:
+        normalized = " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+        if not normalized:
+            return IntakeDecision(CLARIFY, "empty_input")
+        if open_ticket:
+            return IntakeDecision(FORWARD, "existing_ticket")
+        if (
+            not any(char.isalnum() for char in normalized)
+            or _GREETING.fullmatch(normalized)
+            or _KEYBOARD.fullmatch(normalized)
+            or re.fullmatch(r"([a-z])\1{3,}[!?.]*", normalized)
+        ):
+            if clarification_attempted:
+                return IntakeDecision(FORWARD, "clarification_already_sent")
+            return IntakeDecision(CLARIFY, "needs_context")
+
+        if _SUPPORT.search(normalized):
+            return IntakeDecision(FORWARD, "support_context")
+        promotional = _OFFER.search(normalized) and (
+            _URL.search(normalized) or _ACTION.search(normalized) and _REWARD.search(normalized)
+        )
+        if not (promotional or _SELF_PROMOTION.search(normalized)):
+            return IntakeDecision(FORWARD, "no_strong_spam_signals")
+
+        score = float(self.model.predict_proba([normalize_spam_text(normalized)])[0, 1])
+        if score >= self.threshold:
+            return IntakeDecision(QUARANTINE, "high_confidence_promotion", score)
+        return IntakeDecision(FORWARD, "below_spam_threshold", score)
 
 def source_bytes(cache, name):
     url, sha = SOURCES[name]
@@ -159,6 +225,19 @@ def dedupe_against(rows, protected):
                                   return_distance=True)[0].ravel()
     return [row for row, distance in zip(rows, distances) if distance > 0.22]
 
+
+def load_corpora(cache):
+    sms = sms_splits(source_bytes(cache, "sms.zip"))
+    abcd_test = unique_rows(abcd_rows("test"), keys(sms["train"] + sms["dev"]))
+    abcd_dev = unique_rows(abcd_rows("dev"), keys(sms["train"] + sms["test"] + abcd_test))
+    abcd_train = unique_rows(abcd_rows("train"), keys(sms["train"] + sms["dev"] + sms["test"] + abcd_dev + abcd_test))
+    base_rows = sms["train"] + sms["dev"] + sms["test"] + abcd_train + abcd_dev + abcd_test
+    yt_train, yt_dev, yt_test = youtube_splits(source_bytes(cache, "youtube.zip"), keys(base_rows))
+    excluded = keys(base_rows + yt_train + yt_dev + yt_test)
+    banking = unique_rows(((row["text"], 0) for row in csv.DictReader(
+        io.StringIO(source_bytes(cache, "banking.csv").decode("utf-8")))), excluded)
+    return sms, abcd_train, abcd_dev, abcd_test, yt_train, yt_dev, yt_test, banking
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, required=True)
@@ -168,12 +247,7 @@ def main():
     args.cache.mkdir(parents=True, exist_ok=True)
 
     with threadpool_limits(limits=1):
-        sms = sms_splits(source_bytes(args.cache, "sms.zip"))
-        abcd_test = unique_rows(abcd_rows("test"), keys(sms["train"] + sms["dev"]))
-        abcd_dev = unique_rows(abcd_rows("dev"), keys(sms["train"] + sms["test"] + abcd_test))
-        abcd_train = unique_rows(abcd_rows("train"), keys(sms["train"] + sms["dev"] + sms["test"] + abcd_dev + abcd_test))
-        base_rows = sms["train"] + sms["dev"] + sms["test"] + abcd_train + abcd_dev + abcd_test
-        yt_train, yt_dev, yt_test = youtube_splits(source_bytes(args.cache, "youtube.zip"), keys(base_rows))
+        sms, abcd_train, abcd_dev, abcd_test, yt_train, yt_dev, yt_test, banking = load_corpora(args.cache)
         words = TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True)
         chars = TfidfVectorizer(analyzer="char", ngram_range=(3, 5), min_df=3, sublinear_tf=True)
         model = make_pipeline(FeatureUnion([("words", words), ("chars", chars)]),
@@ -181,7 +255,7 @@ def main():
         train = sms["train"] + abcd_train + yt_train
         model.fit([normalize_spam_text(text) for text, _ in train], [label for _, label in train])
         dev = sms["dev"] + abcd_dev + yt_dev
-        candidates = [(threshold, metrics(dev, IntakeFilter(model, threshold, "dev")))
+        candidates = [(threshold, metrics(dev, LegacyIntakeFilter(model, threshold, "dev")))
                       for threshold in (0.80, 0.85, 0.90, 0.95, 0.98, 1.0)]
         threshold, dev_result = max((pair for pair in candidates if pair[1]["non_spam_quarantined"] == 0),
                                     key=lambda pair: (pair[1]["spam_quarantined"], pair[0]))
@@ -191,10 +265,7 @@ def main():
     artifact = buffer.getvalue()
     sha = hashlib.sha256(artifact).hexdigest()
     model_id = f"intake-tfidf-logreg-v1-{sha[:12]}"
-    filter_ = IntakeFilter(model, threshold, model_id)
-    excluded = keys(train + dev + sms["test"] + abcd_test + yt_test)
-    banking = unique_rows(((row["text"], 0) for row in csv.DictReader(
-        io.StringIO(source_bytes(args.cache, "banking.csv").decode("utf-8")))), excluded)
+    filter_ = LegacyIntakeFilter(model, threshold, model_id)
     edge_results = Counter()
     for text, expected, context in EDGE_CASES:
         actual = filter_.decide(text, **context).action

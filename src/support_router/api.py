@@ -46,6 +46,7 @@ class ClassificationIn(BaseModel):
 class IntakeIn(ClassificationIn):
     open_ticket: bool = Field(default=False, strict=True)
     clarification_attempted: bool = Field(default=False, strict=True)
+    previous_agent_message: str | None = Field(default=None, strict=True, max_length=MAX_TEXT_CHARS)
 
 
 class BatchIn(BaseModel):
@@ -148,6 +149,7 @@ def create_app(models_directory=None, registry=None, *, model=None, metadata=Non
             decision = request.app.state.intake_gate.assess(
                 payload.text, request_id=payload.request_id, open_ticket=payload.open_ticket,
                 clarification_attempted=payload.clarification_attempted,
+                previous_agent_message=payload.previous_agent_message,
             )
         except IntakeConflict:
             return JSONResponse(status_code=409, content={"detail": "request_id is already in use"})

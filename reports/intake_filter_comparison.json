@@ -1,0 +1,1658 @@
+{
+  "data_sha256": {
+    "sms.zip": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3",
+    "youtube.zip": "bd6182891adb3cfc8334b82c062176dfbebc563bf0ba07e31c2645f916865a0a",
+    "banking.csv": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+    "abcd_train": "141396a1088284bee1490d878141216eeaee206a80988c3047b9de7d91b4762c",
+    "abcd_dev": "63aa81e09067e8813458d9ef6e48b7a60917e92fd1cc6a6814e202d420875df0",
+    "abcd_test": "38b2f4639fe4177d9e59bdd920f39eff277dd28e7da7ac1ecaacbc5318b50d87",
+    "authored": "5a8d6e90a64cef3bb141461d3a6bdb9784f98a82fad35c7de63eb40d6e3e19b7"
+  },
+  "train_size": 5132,
+  "legacy_threshold": 0.95,
+  "legacy_missed_spam": {
+    "sms": {
+      "no_strong_spam_signals": {
+        "total": 40,
+        "at_or_above_old_cutoff": 27
+      },
+      "support_context": {
+        "total": 25,
+        "at_or_above_old_cutoff": 17
+      },
+      "high_confidence_promotion": {
+        "total": 14,
+        "at_or_above_old_cutoff": 14
+      }
+    },
+    "youtube": {
+      "no_strong_spam_signals": {
+        "total": 239,
+        "at_or_above_old_cutoff": 128
+      },
+      "support_context": {
+        "total": 36,
+        "at_or_above_old_cutoff": 20
+      },
+      "high_confidence_promotion": {
+        "total": 71,
+        "at_or_above_old_cutoff": 71
+      },
+      "below_spam_threshold": {
+        "total": 4,
+        "at_or_above_old_cutoff": 0
+      }
+    },
+    "support_scenarios": {
+      "no_strong_spam_signals": {
+        "total": 9,
+        "at_or_above_old_cutoff": 0
+      },
+      "below_spam_threshold": {
+        "total": 1,
+        "at_or_above_old_cutoff": 0
+      },
+      "support_context": {
+        "total": 2,
+        "at_or_above_old_cutoff": 0
+      }
+    }
+  },
+  "legacy_decisions": {
+    "dev": {
+      "SUPPORT": {
+        "FORWARD": 947,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      },
+      "SPAM": {
+        "FORWARD": 171,
+        "CLARIFY": 0,
+        "QUARANTINE": 48
+      },
+      "INSUFFICIENT_CONTEXT": {
+        "FORWARD": 0,
+        "CLARIFY": 2,
+        "QUARANTINE": 0
+      }
+    },
+    "authored_dev": {
+      "SUPPORT": {
+        "FORWARD": 10,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      },
+      "SPAM": {
+        "FORWARD": 7,
+        "CLARIFY": 0,
+        "QUARANTINE": 1
+      },
+      "INSUFFICIENT_CONTEXT": {
+        "FORWARD": 0,
+        "CLARIFY": 2,
+        "QUARANTINE": 0
+      }
+    },
+    "known_support_guards": {
+      "SUPPORT": {
+        "FORWARD": 9,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      },
+      "SPAM": {
+        "FORWARD": 0,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      },
+      "INSUFFICIENT_CONTEXT": {
+        "FORWARD": 0,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      }
+    },
+    "sms": {
+      "SUPPORT": {
+        "FORWARD": 708,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      },
+      "SPAM": {
+        "FORWARD": 65,
+        "CLARIFY": 0,
+        "QUARANTINE": 14
+      },
+      "INSUFFICIENT_CONTEXT": {
+        "FORWARD": 0,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      }
+    },
+    "youtube": {
+      "SUPPORT": {
+        "FORWARD": 367,
+        "CLARIFY": 3,
+        "QUARANTINE": 0
+      },
+      "SPAM": {
+        "FORWARD": 279,
+        "CLARIFY": 0,
+        "QUARANTINE": 71
+      },
+      "INSUFFICIENT_CONTEXT": {
+        "FORWARD": 0,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      }
+    },
+    "abcd": {
+      "SUPPORT": {
+        "FORWARD": 184,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      },
+      "SPAM": {
+        "FORWARD": 0,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      },
+      "INSUFFICIENT_CONTEXT": {
+        "FORWARD": 0,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      }
+    },
+    "banking77": {
+      "SUPPORT": {
+        "FORWARD": 3079,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      },
+      "SPAM": {
+        "FORWARD": 0,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      },
+      "INSUFFICIENT_CONTEXT": {
+        "FORWARD": 0,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      }
+    },
+    "support_scenarios": {
+      "SUPPORT": {
+        "FORWARD": 15,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      },
+      "SPAM": {
+        "FORWARD": 12,
+        "CLARIFY": 0,
+        "QUARANTINE": 0
+      },
+      "INSUFFICIENT_CONTEXT": {
+        "FORWARD": 2,
+        "CLARIFY": 1,
+        "QUARANTINE": 0
+      }
+    }
+  },
+  "candidates": {
+    "legacy_score_only": {
+      "threshold": 0.9848,
+      "datasets": {
+        "dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 945,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 95,
+              "CLARIFY": 0,
+              "QUARANTINE": 124
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9544134699137059,
+          "at_legacy_cutoff": {
+            "SUPPORT": {
+              "FORWARD": 943,
+              "CLARIFY": 2,
+              "QUARANTINE": 2
+            },
+            "SPAM": {
+              "FORWARD": 70,
+              "CLARIFY": 0,
+              "QUARANTINE": 149
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          }
+        },
+        "authored_dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 8,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 7,
+              "CLARIFY": 0,
+              "QUARANTINE": 1
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.7939484126984128,
+          "at_legacy_cutoff": {
+            "SUPPORT": {
+              "FORWARD": 7,
+              "CLARIFY": 2,
+              "QUARANTINE": 1
+            },
+            "SPAM": {
+              "FORWARD": 7,
+              "CLARIFY": 0,
+              "QUARANTINE": 1
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          }
+        },
+        "known_support_guards": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 9,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null,
+          "at_legacy_cutoff": {
+            "SUPPORT": {
+              "FORWARD": 9,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          }
+        },
+        "sms": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 706,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 31,
+              "CLARIFY": 0,
+              "QUARANTINE": 48
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9754594622406517,
+          "at_legacy_cutoff": {
+            "SUPPORT": {
+              "FORWARD": 706,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 21,
+              "CLARIFY": 0,
+              "QUARANTINE": 58
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          }
+        },
+        "youtube": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 367,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 205,
+              "CLARIFY": 0,
+              "QUARANTINE": 145
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9795547741394552,
+          "at_legacy_cutoff": {
+            "SUPPORT": {
+              "FORWARD": 367,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 132,
+              "CLARIFY": 0,
+              "QUARANTINE": 218
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          }
+        },
+        "abcd": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 184,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null,
+          "at_legacy_cutoff": {
+            "SUPPORT": {
+              "FORWARD": 184,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          }
+        },
+        "banking77": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 3079,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null,
+          "at_legacy_cutoff": {
+            "SUPPORT": {
+              "FORWARD": 3079,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          }
+        },
+        "support_scenarios": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 12,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 12,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.5629740561725856,
+          "at_legacy_cutoff": {
+            "SUPPORT": {
+              "FORWARD": 12,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 12,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            }
+          }
+        }
+      }
+    },
+    "tfidf_text": {
+      "threshold": 0.9771,
+      "datasets": {
+        "dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 945,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 85,
+              "CLARIFY": 0,
+              "QUARANTINE": 134
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9598124218616539
+        },
+        "authored_dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 8,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 7,
+              "CLARIFY": 0,
+              "QUARANTINE": 1
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.8338789682539683
+        },
+        "known_support_guards": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 9,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "sms": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 706,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 29,
+              "CLARIFY": 0,
+              "QUARANTINE": 50
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9763732012075959
+        },
+        "youtube": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 367,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 182,
+              "CLARIFY": 0,
+              "QUARANTINE": 168
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9806703796407445
+        },
+        "abcd": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 184,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "banking77": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 3079,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "support_scenarios": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 12,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 11,
+              "CLARIFY": 0,
+              "QUARANTINE": 1
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.8199938949938951
+        }
+      }
+    },
+    "tfidf_context": {
+      "threshold": 0.9771,
+      "datasets": {
+        "dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 947,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 85,
+              "CLARIFY": 0,
+              "QUARANTINE": 134
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9596699383364002
+        },
+        "authored_dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 10,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 7,
+              "CLARIFY": 0,
+              "QUARANTINE": 1
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.8338789682539683
+        },
+        "known_support_guards": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 9,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "sms": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 706,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 29,
+              "CLARIFY": 0,
+              "QUARANTINE": 50
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9763732012075959
+        },
+        "youtube": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 367,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 183,
+              "CLARIFY": 0,
+              "QUARANTINE": 167
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9806394052881713
+        },
+        "abcd": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 184,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "banking77": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 3079,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "support_scenarios": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 15,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 11,
+              "CLARIFY": 0,
+              "QUARANTINE": 1
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.781695917386707
+        }
+      }
+    },
+    "tfidf_context_weight_4": {
+      "threshold": 0.9649,
+      "datasets": {
+        "dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 947,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 81,
+              "CLARIFY": 0,
+              "QUARANTINE": 138
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9591753783311204
+        },
+        "authored_dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 10,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 7,
+              "CLARIFY": 0,
+              "QUARANTINE": 1
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.8338789682539683
+        },
+        "known_support_guards": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 9,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "sms": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 706,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 24,
+              "CLARIFY": 0,
+              "QUARANTINE": 55
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.975038641957616
+        },
+        "youtube": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 367,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 162,
+              "CLARIFY": 0,
+              "QUARANTINE": 188
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9793398524087727
+        },
+        "abcd": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 184,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "banking77": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 3079,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "support_scenarios": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 15,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 10,
+              "CLARIFY": 0,
+              "QUARANTINE": 2
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.7947777429685325
+        }
+      }
+    },
+    "tfidf_context_weight_12": {
+      "threshold": 0.9503,
+      "datasets": {
+        "dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 947,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 73,
+              "CLARIFY": 0,
+              "QUARANTINE": 146
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9609767728178357
+        },
+        "authored_dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 10,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 6,
+              "CLARIFY": 0,
+              "QUARANTINE": 2
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.875545634920635
+        },
+        "known_support_guards": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 9,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "sms": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 706,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 22,
+              "CLARIFY": 0,
+              "QUARANTINE": 57
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.976239276986332
+        },
+        "youtube": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 367,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 153,
+              "CLARIFY": 0,
+              "QUARANTINE": 197
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9797802672808783
+        },
+        "abcd": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 184,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "banking77": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 3079,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "support_scenarios": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 15,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 9,
+              "CLARIFY": 0,
+              "QUARANTINE": 3
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.8227081458989355
+        }
+      }
+    },
+    "tfidf_context_weight_30": {
+      "threshold": 0.9189,
+      "datasets": {
+        "dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 947,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 64,
+              "CLARIFY": 0,
+              "QUARANTINE": 155
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9624666223897884
+        },
+        "authored_dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 10,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 3,
+              "CLARIFY": 0,
+              "QUARANTINE": 5
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9526289682539683
+        },
+        "known_support_guards": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 9,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "sms": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 706,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 19,
+              "CLARIFY": 0,
+              "QUARANTINE": 60
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9753239901288124
+        },
+        "youtube": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 367,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 130,
+              "CLARIFY": 0,
+              "QUARANTINE": 220
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9792696075645653
+        },
+        "abcd": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 184,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "banking77": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 3079,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "support_scenarios": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 15,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 8,
+              "CLARIFY": 0,
+              "QUARANTINE": 4
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.8339506014138368
+        }
+      }
+    },
+    "minilm_text": {
+      "threshold": 0.9932,
+      "datasets": {
+        "dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 945,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 126,
+              "CLARIFY": 0,
+              "QUARANTINE": 93
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.8993022485833938
+        },
+        "authored_dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 8,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 6,
+              "CLARIFY": 0,
+              "QUARANTINE": 2
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.906795634920635
+        },
+        "known_support_guards": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 9,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "sms": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 706,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 43,
+              "CLARIFY": 0,
+              "QUARANTINE": 36
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9542331121995221
+        },
+        "youtube": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 367,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 249,
+              "CLARIFY": 0,
+              "QUARANTINE": 101
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.90321179619538
+        },
+        "abcd": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 183,
+              "CLARIFY": 0,
+              "QUARANTINE": 1
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "banking77": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 3079,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "support_scenarios": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 12,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 10,
+              "CLARIFY": 0,
+              "QUARANTINE": 2
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.8565247252747253
+        }
+      }
+    },
+    "minilm_context": {
+      "threshold": 0.9936,
+      "datasets": {
+        "dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 947,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 127,
+              "CLARIFY": 0,
+              "QUARANTINE": 92
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.8991192707800783
+        },
+        "authored_dev": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 10,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 6,
+              "CLARIFY": 0,
+              "QUARANTINE": 2
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.906795634920635
+        },
+        "known_support_guards": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 9,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "sms": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 706,
+              "CLARIFY": 2,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 43,
+              "CLARIFY": 0,
+              "QUARANTINE": 36
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9541757054807668
+        },
+        "youtube": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 367,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 252,
+              "CLARIFY": 0,
+              "QUARANTINE": 98
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9029817645615537
+        },
+        "abcd": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 183,
+              "CLARIFY": 0,
+              "QUARANTINE": 1
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "banking77": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 3079,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": null
+        },
+        "support_scenarios": {
+          "actions": {
+            "SUPPORT": {
+              "FORWARD": 15,
+              "CLARIFY": 0,
+              "QUARANTINE": 0
+            },
+            "SPAM": {
+              "FORWARD": 10,
+              "CLARIFY": 0,
+              "QUARANTINE": 2
+            },
+            "INSUFFICIENT_CONTEXT": {
+              "FORWARD": 0,
+              "CLARIFY": 3,
+              "QUARANTINE": 0
+            }
+          },
+          "average_precision": 0.9118427868427869
+        }
+      }
+    }
+  },
+  "serving_candidate": "tfidf_context_weight_30"
+}

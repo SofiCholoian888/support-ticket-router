@@ -1,0 +1,95 @@
+split	group	label	previous_agent_message	text
+train	paid-search	SPAM		I run a paid search agency. Can I send you a proposal to manage your Google Ads?
+train	paid-search	SUPPORT		Your paid search ad sends me to a checkout error. Can you fix the link?
+train	supplier-packaging	SPAM		We supply wholesale boxes and padded envelopes. Who buys packaging for your warehouse?
+train	supplier-packaging	SUPPORT		My order arrived in a box with no padding. The glass inside broke.
+train	coupon-exchange	SPAM		We can feature your store on our coupon site for a small listing fee. Shall I send our rates?
+train	coupon-exchange	SUPPORT		Your coupon site listed a code for this store and it expired before I could pay.
+train	bulk-contact	SPAM		Our verified database contains 5,000 retailer contacts. Reply for a sample spreadsheet.
+train	bulk-contact	SUPPORT		I received a spreadsheet with 5,000 contacts supposedly from your store. Who should I report this to?
+train	translation-offer	SPAM		Our translators can localize your catalog into six languages. Set up a call for an estimate.
+train	translation-offer	SUPPORT		The French product description lists the wrong size. Can you confirm which size you ship?
+train	link-placement	SPAM		I want to buy a guest post with a backlink on your website. Send me your price.
+train	link-placement	SUPPORT		The guest checkout link on your website always sends me to the login page.
+train	subscription-bot	SPAM		Check out my channel and subscribe for daily deals. I will subscribe back.
+train	subscription-bot	SUPPORT		I was subscribed to your daily deals after checkout. Please remove my email.
+train	business-loan	SPAM		We offer fast working capital for online stores. Call to request our rates.
+train	business-loan	SUPPORT		A charge called WORKING CAPITAL appeared alongside my order payment. Is it yours?
+train	dropship-sourcing	SPAM		We are a dropshipping supplier with same-day dispatch. Reply to get our catalog.
+train	dropship-sourcing	SUPPORT		Your website says same-day dispatch, but my order has been pending for a week.
+train	messaging-automation	SPAM		Our outreach tool sends bulk messages to your shoppers. Would you like a free demo?
+train	messaging-automation	SUPPORT		I keep getting bulk messages in your app after I switched off notifications.
+train	gift-claim	SPAM		Claim a free gift card at https://example.com/claim before the offer closes.
+train	gift-claim	SUPPORT		Someone asked me to claim a gift card at https://example.com/claim and enter my store password.
+train	store-redesign	SPAM		I redesign ecommerce stores and can boost your conversion rate. Can I send you my portfolio?
+train	store-redesign	SUPPORT		Since the store redesign I can't see my saved addresses when I check out.
+train	photo-services	SPAM		We offer product photography packages starting at £99. Can I send our rates?
+train	photo-services	SUPPORT		The photos showed two products for £99 but only one was in my order.
+train	courier-sales	SPAM		Our courier service offers discounted shipping for ecommerce sellers. Who is your logistics manager?
+train	courier-sales	SUPPORT		Which courier will deliver my order and will they leave it at a pickup point?
+train	seo-audit	SPAM		We noticed your shop ranks poorly. Reply for a free SEO audit and monthly packages.
+train	seo-audit	SUPPORT		The mobile site doesn't show my loyalty points after I sign in. Could you check my account?
+train	social-boost	SPAM		Buy followers for your shop and grow your social reach. Contact us for bulk discounts.
+train	social-boost	SUPPORT		An account offering to sell followers is impersonating your store. Can you confirm your real profile?
+train	affiliate-outreach	SPAM		I offer paid affiliate placements for retail brands. Send your commission schedule.
+train	affiliate-outreach	SUPPORT		The affiliate link added a subscription I didn't select. Please cancel it.
+train	marketplace-listing	SPAM		We can list your inventory on ten marketplaces. Let me send you a pricing sheet.
+train	marketplace-listing	SUPPORT		I bought the item through a marketplace and your support link sent me here. Can you check the warranty?
+train	warehouse-sales	SPAM		We provide third-party fulfillment and stock management. Book a call to discuss our fees.
+train	warehouse-sales	SUPPORT		My delivery arrived from a different warehouse. Do I have to return it there?
+train	business-coaching	SPAM		I coach shop owners to scale their stores. Reply for a free strategy session.
+train	business-coaching	SUPPORT		My account was charged for a strategy session I never booked. Please check the transaction.
+dev	video-editing	SPAM		Our editors make product videos for retail websites. Are you available for a sales call?
+dev	video-editing	SUPPORT		The video says the shoes are waterproof but your product description says water resistant. Which is right?
+dev	email-growth	SPAM		Want more repeat sales? We run email campaigns for shops. I can send you a quote today.
+dev	email-growth	SUPPORT		I unsubscribed from your email campaigns but I still receive them every morning.
+dev	merchant-credit	SPAM		We finance growing ecommerce businesses. Send your monthly turnover for a free funding quote.
+dev	merchant-credit	SUPPORT		The finance option charged the deposit twice. Can someone reverse the extra charge?
+dev	storefront-hosting	SPAM		I can move your storefront to our hosting for 30 percent less. Shall I send our plans?
+dev	storefront-hosting	SUPPORT		Since your storefront moved my old order history is missing. Can you restore it?
+dev	offer-localization	SPAM		Our agency translates store listings and checkout pages. Reply to book a paid consultation.
+dev	offer-localization	SUPPORT		The translation says the discount is applied at checkout but my receipt has the full price.
+dev	promo-kit	SPAM		Promote our contest and we will send you a free media kit. Check out https://example.com/media.
+dev	promo-kit	SUPPORT		Is https://example.com/media the real page for the contest your store advertised?
+dev	app-install	SPAM		Install our sales app and double your conversions. Schedule a free walkthrough this week.
+dev	app-install	SUPPORT		I installed your app to track a delivery and it keeps asking me to sign in again.
+dev	consultancy-pitch	SPAM		We set up automated returns for retailers. May I send you the details of our service?
+dev	consultancy-pitch	SUPPORT		Your automated returns form won't accept my postcode, even though it's the delivery postcode.
+test	account-leads	SPAM		Can we send you an offer for lead generation? We create accounts for your next 500 prospects.
+test	account-leads	SUPPORT		A message offered to create accounts for 500 prospects in your name. Can I forward it for you to check?
+test	creative-service	SPAM		Hi, our team produces advertising banners. Who should I speak to about buying a design package?
+test	creative-service	SUPPORT		Hi, the advertising banner promised free delivery. Why does the checkout still add a fee?
+test	local-rewards	SPAM		Congratulations, you've been chosen for our rewards draw. Reply today to claim your cash prize.
+test	local-rewards	SUPPORT		I received a message saying I was chosen for your rewards draw. Did you send it?
+test	price-monitoring	SPAM		We sell a tool that monitors competitors' prices. May I send you a quote for a trial?
+test	price-monitoring	SUPPORT		Your price-match form doesn't accept the competitor's product page. Can you review it?
+test	staff-recruiting	SPAM		We supply temporary warehouse staff. Please put me in touch with the person who handles recruitment.
+test	staff-recruiting	SUPPORT		A warehouse employee wrote the wrong postcode on my label. Who can change it before it ships?
+test	listing-service	SPAM		We can put your products in our sponsored shopping directory. Packages start at £199.
+test	listing-service	SUPPORT		The shopping directory said the set costs £199. Why did you charge me a higher amount?
+test	chat-service	SPAM		I supply live-chat operators for online stores. Can I send a commercial proposal to your manager?
+test	chat-service	SUPPORT		Your live-chat operator closed my case while I still needed to exchange the broken item.
+test	warranty-pitch	SPAM		We sell warranty add-ons for online retailers. Can we arrange a call about a reseller agreement?
+test	warranty-pitch	SUPPORT		I need to use the warranty on a blender that stopped working after a week.
+test	marketing-data	SPAM		Here is my account for invoice settlement. We have marketing lists for retail campaigns if you are interested.
+test	marketing-data	SUPPORT		There is an invoice for a marketing list in my account. I have never ordered one.
+test	website-abuse	SPAM		Send your website link and I will add it to our paid directory. Subscribe for a placement discount.
+test	website-abuse	SUPPORT		A paid directory is linking to a counterfeit copy of your website. Where can I report it?
+test	no-link-pitch	SPAM		Would you be interested in letting our agency take over your customer acquisition? I can send a proposal tomorrow.
+test	no-link-pitch	SUPPORT		I was promised a new-customer benefit and I still can't see it on my receipt.
+test	tracking-data	SPAM		Our package-tracking API covers 300 carriers. Request pricing for your store today.
+test	tracking-data	SUPPORT		Your tracking page lists two different carriers. Who has my package?
+train	context-yes	SUPPORT	Could you confirm whether you need a replacement?	yes
+train	context-okay	SUPPORT	Would you like us to cancel the order?	okay
+train	context-hmmm	INSUFFICIENT_CONTEXT		hmmm
+train	context-!!	INSUFFICIENT_CONTEXT		!!
+dev	context-no	SUPPORT	Has the refund reached your payment card?	no
+dev	context-alright	SUPPORT	Please tell us if a replacement works for you.	alright
+dev	context-hey	INSUFFICIENT_CONTEXT		hey
+dev	context-???	INSUFFICIENT_CONTEXT		???
+test	context-123456	SUPPORT	Could you give me your order number?	123456
+test	context-123456	INSUFFICIENT_CONTEXT		123456
+test	context-thanks	SUPPORT	Can you confirm we may close the ticket?	thanks
+test	context-thanks	INSUFFICIENT_CONTEXT		thanks
+test	context-asdfgh	INSUFFICIENT_CONTEXT		asdfgh
+test	context-yes please	SUPPORT	Would you like a new label for your return?	yes please
