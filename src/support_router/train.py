@@ -23,7 +23,8 @@ from .data import (
 from .evaluation import calibration_diagnostics, hierarchical_metrics
 from .models import CONFIG_NAMES, fit_calibrated_bundle
 from .paths import models_dir, project_root
-from .taxonomy import DATASET_HASH, DATASET_ID, DATASET_VERSION, TAXONOMY_VERSION
+from .taxonomy import DATASET_HASH, DATASET_ID, DATASET_VERSION, INTENTS, TAXONOMY_VERSION
+from .text import preprocess
 from .utils import sha256_file, write_json
 
 DEFAULT_RAW = "data/raw/20000-Utterances-Training-dataset-for-chatbots-virtual-assistant-Bitext-sample.csv"
@@ -87,7 +88,27 @@ def build_splits(raw_path, processed_dir):
     return splits, manifest
 
 
-def train(raw_path, out_dir, model_name=DEFAULT_MODEL, processed_dir=None, log=print, *, calibration_method=None):
+def add_domain_training(training, splits, path):
+    """Add labelled training examples and reject overlap with the Bitext partitions."""
+    supplemental = pd.read_csv(path, sep="\t", keep_default_na=False, dtype=str)
+    if not {"case_id", "intent", "text"}.issubset(supplemental.columns) or supplemental.empty:
+        raise ValueError("Domain TSV must have case_id, intent and text with at least one row")
+    ids = supplemental.case_id.str.strip()
+    if ids.eq("").any() or ids.duplicated().any():
+        raise ValueError("Domain TSV must have unique non-empty case IDs")
+    if set(supplemental.intent) - set(INTENTS):
+        raise ValueError("Domain training labels must be original Bitext intents")
+    normalized = supplemental.text.map(preprocess)
+    if normalized.eq("").any() or normalized.duplicated().any():
+        raise ValueError("Domain training texts must be non-empty and unique after normalization")
+    if any(set(normalized) & set(frame.text) for frame in splits.values()):
+        raise ValueError("Domain training text overlaps a Bitext partition")
+    extra = supplemental[["text", "intent"]].copy()
+    extra["group"] = "domain:" + ids
+    return pd.concat([training, extra], ignore_index=True)
+
+
+def train(raw_path, out_dir, model_name=DEFAULT_MODEL, processed_dir=None, log=print, *, calibration_method=None, domain_train=None):
     started = time.time()
     raw_path, out_dir = Path(raw_path), Path(out_dir)
     processed_dir = Path(processed_dir) if processed_dir else out_dir.parent / "data" / "processed" / "intent_v1"
@@ -97,9 +118,19 @@ def train(raw_path, out_dir, model_name=DEFAULT_MODEL, processed_dir=None, log=p
     splits, manifest = build_splits(raw_path, processed_dir)
     training, calibration, validation = (splits[name] for name in ("train", "calibration", "val"))
     log("Splits: " + ", ".join(f"{name}={len(part)}" for name, part in splits.items()))
-    method = calibration_method or ("temperature" if model_name == DEFAULT_MODEL else "sigmoid")
+    supplemental = {}
+    if domain_train is not None:
+        bitext_rows = len(training)
+        domain_hash = sha256_file(domain_train)
+        training = add_domain_training(training, splits, domain_train)
+        if sha256_file(domain_train) != domain_hash:
+            raise ValueError("Domain training file changed while it was read")
+        supplemental = {"domain_train_sha256": domain_hash, "domain_training_rows": len(training) - bitext_rows}
+    method = calibration_method or ("temperature" if model_name == DEFAULT_MODEL or supplemental else "sigmoid")
     bundle = fit_calibrated_bundle(model_name, training, calibration, method=method)
     bundle.model_id = f"intent-{model_name}-{method}-{manifest['splits']['train']['sha256'][:12]}"
+    if supplemental:
+        bundle.model_id += f"-domain-{supplemental['domain_train_sha256'][:12]}"
     bundle.metadata = {
         "dataset_id": DATASET_ID,
         "dataset_version": DATASET_VERSION,
@@ -115,6 +146,7 @@ def train(raw_path, out_dir, model_name=DEFAULT_MODEL, processed_dir=None, log=p
         "feature_columns": ["text"],
         "target_column": "intent",
         "trained_by": "support_router.train",
+        **supplemental,
     }
     metrics = hierarchical_metrics(validation.intent, bundle.predict(validation.text))
     report = {
@@ -129,6 +161,7 @@ def train(raw_path, out_dir, model_name=DEFAULT_MODEL, processed_dir=None, log=p
         "model_name": model_name,
         "calibration_method": method,
         "evaluation_split": report["split"],
+        **supplemental,
         "validation_sha256": report["split_sha256"],
         "artifact": str(path),
         "intent_accuracy": metrics["intent"]["accuracy"],
@@ -173,6 +206,7 @@ def main(argv=None):
     parser.add_argument("--processed", default=None, help="where to write reproducible data splits")
     parser.add_argument("--model", default=DEFAULT_MODEL, choices=CONFIG_NAMES)
     parser.add_argument("--calibration", choices=["sigmoid", "temperature"])
+    parser.add_argument("--domain-train", type=Path, help="optional TSV of labelled domain training examples")
     parser.add_argument("--evaluate-test", action="store_true", help="score a previously exported model on its test split")
     args = parser.parse_args(argv)
     processed = Path(args.processed) if args.processed else Path(args.out).resolve().parent / "data/processed/intent_v1"
@@ -181,7 +215,8 @@ def main(argv=None):
         return
     if not Path(args.raw).is_file():
         parser.error(f"Raw dataset not found: {args.raw}")
-    train(args.raw, args.out, model_name=args.model, processed_dir=processed, calibration_method=args.calibration)
+    train(args.raw, args.out, model_name=args.model, processed_dir=processed,
+          calibration_method=args.calibration, domain_train=args.domain_train)
 
 
 if __name__ == "__main__":

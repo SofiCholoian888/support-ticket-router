@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import re
 
 import numpy as np
 
@@ -133,30 +134,38 @@ def classify_batch(texts, model, *, top_k: int = 5) -> list[dict]:
     return [classify_text_multi(text, model, top_k=top_k) for text in texts]
 
 
+_REQUEST_VERBS = (
+    r"check|track|cancel|change|update|reset|recover|return|refund|close|explain|file|"
+    r"subscribe|unsubscribe|pay|create|send|add|remove|find|tell|show|help|fix|access"
+)
+_REQUEST_START = (
+    rf"(?:(?:please|can you|could you|would you)\s+)?(?:{_REQUEST_VERBS})\b"
+    r"|(?:can|could|would) you\b"
+)
+_REQUEST_BOUNDARY = re.compile(
+    rf";\s*|(?<=[.!?])\s+(?=(?:also|additionally)\b|{_REQUEST_START})"
+    rf"|\s*\band\s+also\b\s*|\s*\band\s+(?={_REQUEST_START}|I (?:also )?(?:need|want)\b)"
+    r"|(?<=[,.;!?])\s+(?:also|additionally)\b\s*"
+    r"|\s*\bplus\b\s*(?=(?:please|I (?:need|want)|can you)\b)",
+    re.IGNORECASE,
+)
+
+
+def split_request_clauses(text: str) -> list[str]:
+    """Suggest standalone requests while keeping sentence punctuation."""
+    parts = [part.strip(" ,\t\r\n") for part in _REQUEST_BOUNDARY.split(text)]
+    return [part for part in parts if preprocess(part).strip(" .!?;")]
+
+
 def classify_text_multi(text: str, model, *, top_k: int = 5, max_intents: int = 5) -> dict:
     """Conservatively classify independently phrased clauses in one message.
 
     This is a heuristic decomposition. Every multi-clause result remains subject
     to human review until the detector has independent validation.
     """
-    import re
-
     if not isinstance(text, str) or len(text) > MAX_TEXT_CHARS:
         return classify_text(text, model, top_k=top_k)
-    # Split on explicit clause boundaries or a coordinated request with its own action.
-    # An unqualified "and" can instead join two objects of the same request.
-    parts = re.split(
-        r"\s*(?:;|[.?!]\s+(?=(?:please|also|additionally)\b)"
-        r"|\band\s+(?=(?:(?:please|can you|could you|would you)\s+)?"
-        r"(?:check|track|cancel|change|update|reset|recover|return|refund|close|explain|file|"
-        r"subscribe|unsubscribe|pay|create|send|add|remove|find|tell|show|help|fix|access)\b)"
-        r"|\band\s+(?=(?:I (?:also )?(?:need|want)|(?:can|could|would) you)\b)"
-        r"|\band\s+also\b|(?<=[,.;!?])\s+(?:also|additionally)\b"
-        r"|\bplus\b(?=\s+(?:please|I (?:need|want)|can you)\b))\s*",
-        text,
-        flags=re.IGNORECASE,
-    )
-    parts = [part.strip(" ,.!?\t\r\n") for part in parts if part.strip(" ,.!?\t\r\n")]
+    parts = split_request_clauses(text)
     if len(parts) < 2 or len(parts) > max_intents:
         return classify_text(text, model, top_k=top_k)
 
@@ -177,14 +186,18 @@ def classify_text_multi(text: str, model, *, top_k: int = 5, max_intents: int = 
             }
     if len(by_intent) < 2:
         return classify_text(text, model, top_k=top_k)
+    full_signals = detect_signals(text)
     return {
         "schema_version": SCHEMA_VERSION,
         "classification": {"intents": list(by_intent.values())},
         "status": "MULTI_INTENT_REVIEW",
         "review_required": True,
-        "risk_flags": list(dict.fromkeys(flag for result in results for flag in result.get("risk_flags", []))),
+        "risk_flags": list(dict.fromkeys(full_signals["risk_flags"] + [
+            flag for result in results for flag in result.get("risk_flags", [])
+        ])),
         "reason_codes": list(dict.fromkeys(
             ["MULTIPLE_INTENTS_HEURISTIC_DECOMPOSITION"]
+            + full_signals["input_reasons"]
             + [reason for result in results for reason in result.get("reason_codes", [])]
         )),
         "model": {"model_id": getattr(model, "model_id", "unidentified"),

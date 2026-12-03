@@ -1,0 +1,1386 @@
+{
+  "bitext_hashes": {
+    "train": "afca20259836113a0fe5d8dd23f88431db9d880e575e622dc836ba6af1b547c8",
+    "calibration": "cdc9f9f76696b3b7789383e5dacf457c601bc0c419dd774dd1b3d0a430397d8a",
+    "val": "bbcc0a332778f671f61533bbb172b9fc5a341a48a013fc107e59addd14103a86"
+  },
+  "domain_hashes": {
+    "train": "9b2d811bf1e6c852db7de2fbbdf652f40925c4d8a95bf2521d624e3c0694d309",
+    "dev": "952308cfd5d25058ab73b3e96494cfdbc522184fb4878929c091f2e84a2f2f94",
+    "test": "f4e1f1e336aa0df2f4ba724bb32434193f5bcafd795f4e986b41aeb72deef6f0",
+    "multi": "723d890bd4ffde98549ce3ab30f61bbfa2d38eca9b7b0b09049efbcbc4bdf0da"
+  },
+  "source": "synthetic cases authored and labelled by a single assistant in one session",
+  "counts": {
+    "train": {
+      "payment_issue": 12,
+      "check_payment_methods": 12,
+      "track_refund": 12,
+      "get_refund": 12,
+      "track_order": 12,
+      "delivery_period": 12
+    },
+    "dev": {
+      "OOD": 24,
+      "AMBIGUOUS": 12,
+      "payment_issue": 6,
+      "check_payment_methods": 6,
+      "get_refund": 6,
+      "track_refund": 6,
+      "delivery_period": 6,
+      "track_order": 6
+    },
+    "test": {
+      "OOD": 24,
+      "AMBIGUOUS": 12,
+      "payment_issue": 8,
+      "check_payment_methods": 8,
+      "get_refund": 8,
+      "track_refund": 8,
+      "delivery_period": 8,
+      "track_order": 8
+    }
+  },
+  "selected_on_dev_macro_f1": "semantic_svc_C1/augmented",
+  "policy_targets": {
+    "accepted_error_rate": 0.1,
+    "ood_false_accept_rate": 0.1
+  },
+  "models": {
+    "linsvc_char_C1/bitext": {
+      "temperature": 0.17031486621304878,
+      "train_rows": 11749,
+      "dev": {
+        "n": 36,
+        "macro_f1": 0.4134680134680135,
+        "accuracy": 0.3611111111111111,
+        "top3_accuracy": 0.4722222222222222,
+        "recall": {
+          "payment_issue": {
+            "n": 6,
+            "correct": 4
+          },
+          "check_payment_methods": {
+            "n": 6,
+            "correct": 2
+          },
+          "track_refund": {
+            "n": 6,
+            "correct": 0
+          },
+          "get_refund": {
+            "n": 6,
+            "correct": 2
+          },
+          "track_order": {
+            "n": 6,
+            "correct": 3
+          },
+          "delivery_period": {
+            "n": 6,
+            "correct": 2
+          }
+        }
+      },
+      "bitext_validation_macro_f1": 0.9873624469516817,
+      "policies": {
+        "confidence": {
+          "thresholds": null,
+          "dev": null,
+          "test": null
+        },
+        "confidence+margin": {
+          "thresholds": null,
+          "dev": null,
+          "test": null
+        },
+        "confidence+lexical": {
+          "thresholds": null,
+          "dev": null,
+          "test": null
+        },
+        "confidence+semantic": {
+          "thresholds": null,
+          "dev": null,
+          "test": null
+        }
+      },
+      "test": {
+        "n": 48,
+        "macro_f1": 0.27866599631305516,
+        "accuracy": 0.22916666666666666,
+        "top3_accuracy": 0.3958333333333333,
+        "recall": {
+          "payment_issue": {
+            "n": 8,
+            "correct": 3
+          },
+          "check_payment_methods": {
+            "n": 8,
+            "correct": 1
+          },
+          "track_refund": {
+            "n": 8,
+            "correct": 0
+          },
+          "get_refund": {
+            "n": 8,
+            "correct": 1
+          },
+          "track_order": {
+            "n": 8,
+            "correct": 5
+          },
+          "delivery_period": {
+            "n": 8,
+            "correct": 1
+          }
+        }
+      },
+      "confidence_at_0_85": {
+        "n": 84,
+        "accepted": 8,
+        "coverage": 0.09523809523809523,
+        "errors": 5,
+        "error_rate": 0.625,
+        "error_wilson_95_upper": 0.8631557141764027,
+        "ood_accepted": 2,
+        "ood_n": 24,
+        "ood_false_accept_rate": 0.08333333333333333,
+        "ood_wilson_95_upper": 0.2584880219321068,
+        "ambiguous_accepted": 2,
+        "ambiguous_n": 12
+      }
+    },
+    "linsvc_char_C1/augmented": {
+      "temperature": 0.1732818066438233,
+      "train_rows": 11821,
+      "dev": {
+        "n": 36,
+        "macro_f1": 0.6254023754023754,
+        "accuracy": 0.6388888888888888,
+        "top3_accuracy": 0.8611111111111112,
+        "recall": {
+          "payment_issue": {
+            "n": 6,
+            "correct": 1
+          },
+          "check_payment_methods": {
+            "n": 6,
+            "correct": 5
+          },
+          "track_refund": {
+            "n": 6,
+            "correct": 3
+          },
+          "get_refund": {
+            "n": 6,
+            "correct": 3
+          },
+          "track_order": {
+            "n": 6,
+            "correct": 5
+          },
+          "delivery_period": {
+            "n": 6,
+            "correct": 6
+          }
+        }
+      },
+      "bitext_validation_macro_f1": 0.9881720893619047,
+      "policies": {
+        "confidence": {
+          "thresholds": {
+            "confidence": 0.99
+          },
+          "dev": {
+            "n": 72,
+            "accepted": 5,
+            "coverage": 0.06944444444444445,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_wilson_95_upper": 0.43448246478317476,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 0,
+            "ambiguous_n": 12
+          },
+          "test": {
+            "n": 84,
+            "accepted": 4,
+            "coverage": 0.047619047619047616,
+            "errors": 1,
+            "error_rate": 0.25,
+            "error_wilson_95_upper": 0.6993581574175981,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 1,
+            "ambiguous_n": 12
+          }
+        },
+        "confidence+margin": {
+          "thresholds": {
+            "confidence": 0.99,
+            "margin": 0.75
+          },
+          "dev": {
+            "n": 72,
+            "accepted": 5,
+            "coverage": 0.06944444444444445,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_wilson_95_upper": 0.43448246478317476,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 0,
+            "ambiguous_n": 12
+          },
+          "test": {
+            "n": 84,
+            "accepted": 4,
+            "coverage": 0.047619047619047616,
+            "errors": 1,
+            "error_rate": 0.25,
+            "error_wilson_95_upper": 0.6993581574175981,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 1,
+            "ambiguous_n": 12
+          }
+        },
+        "confidence+lexical": {
+          "thresholds": {
+            "confidence": 0.99,
+            "lexical": 0.2
+          },
+          "dev": {
+            "n": 72,
+            "accepted": 5,
+            "coverage": 0.06944444444444445,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_wilson_95_upper": 0.43448246478317476,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 0,
+            "ambiguous_n": 12
+          },
+          "test": {
+            "n": 84,
+            "accepted": 4,
+            "coverage": 0.047619047619047616,
+            "errors": 1,
+            "error_rate": 0.25,
+            "error_wilson_95_upper": 0.6993581574175981,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 1,
+            "ambiguous_n": 12
+          }
+        },
+        "confidence+semantic": {
+          "thresholds": {
+            "confidence": 0.99,
+            "semantic": 0.3
+          },
+          "dev": {
+            "n": 72,
+            "accepted": 5,
+            "coverage": 0.06944444444444445,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_wilson_95_upper": 0.43448246478317476,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 0,
+            "ambiguous_n": 12
+          },
+          "test": {
+            "n": 84,
+            "accepted": 4,
+            "coverage": 0.047619047619047616,
+            "errors": 1,
+            "error_rate": 0.25,
+            "error_wilson_95_upper": 0.6993581574175981,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 1,
+            "ambiguous_n": 12
+          }
+        }
+      },
+      "test": {
+        "n": 48,
+        "macro_f1": 0.5984665661136249,
+        "accuracy": 0.5833333333333334,
+        "top3_accuracy": 0.875,
+        "recall": {
+          "payment_issue": {
+            "n": 8,
+            "correct": 2
+          },
+          "check_payment_methods": {
+            "n": 8,
+            "correct": 5
+          },
+          "track_refund": {
+            "n": 8,
+            "correct": 5
+          },
+          "get_refund": {
+            "n": 8,
+            "correct": 7
+          },
+          "track_order": {
+            "n": 8,
+            "correct": 4
+          },
+          "delivery_period": {
+            "n": 8,
+            "correct": 5
+          }
+        }
+      },
+      "confidence_at_0_85": {
+        "n": 84,
+        "accepted": 17,
+        "coverage": 0.20238095238095238,
+        "errors": 4,
+        "error_rate": 0.23529411764705882,
+        "error_wilson_95_upper": 0.4726179811956498,
+        "ood_accepted": 2,
+        "ood_n": 24,
+        "ood_false_accept_rate": 0.08333333333333333,
+        "ood_wilson_95_upper": 0.2584880219321068,
+        "ambiguous_accepted": 2,
+        "ambiguous_n": 12
+      }
+    },
+    "semantic_svc_C1/bitext": {
+      "temperature": 0.18798802863811667,
+      "train_rows": 11749,
+      "dev": {
+        "n": 36,
+        "macro_f1": 0.6528379028379029,
+        "accuracy": 0.5833333333333334,
+        "top3_accuracy": 0.75,
+        "recall": {
+          "payment_issue": {
+            "n": 6,
+            "correct": 2
+          },
+          "check_payment_methods": {
+            "n": 6,
+            "correct": 5
+          },
+          "track_refund": {
+            "n": 6,
+            "correct": 1
+          },
+          "get_refund": {
+            "n": 6,
+            "correct": 2
+          },
+          "track_order": {
+            "n": 6,
+            "correct": 5
+          },
+          "delivery_period": {
+            "n": 6,
+            "correct": 6
+          }
+        }
+      },
+      "bitext_validation_macro_f1": 0.9877305013578491,
+      "policies": {
+        "confidence": {
+          "thresholds": {
+            "confidence": 0.99
+          },
+          "dev": {
+            "n": 72,
+            "accepted": 6,
+            "coverage": 0.08333333333333333,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_wilson_95_upper": 0.39033428790216534,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 0,
+            "ambiguous_n": 12
+          },
+          "test": {
+            "n": 84,
+            "accepted": 5,
+            "coverage": 0.05952380952380952,
+            "errors": 1,
+            "error_rate": 0.2,
+            "error_wilson_95_upper": 0.6244653702374747,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 1,
+            "ambiguous_n": 12
+          }
+        },
+        "confidence+margin": {
+          "thresholds": {
+            "confidence": 0.99,
+            "margin": 0.75
+          },
+          "dev": {
+            "n": 72,
+            "accepted": 6,
+            "coverage": 0.08333333333333333,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_wilson_95_upper": 0.39033428790216534,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 0,
+            "ambiguous_n": 12
+          },
+          "test": {
+            "n": 84,
+            "accepted": 5,
+            "coverage": 0.05952380952380952,
+            "errors": 1,
+            "error_rate": 0.2,
+            "error_wilson_95_upper": 0.6244653702374747,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 1,
+            "ambiguous_n": 12
+          }
+        },
+        "confidence+lexical": {
+          "thresholds": {
+            "confidence": 0.99,
+            "lexical": 0.2
+          },
+          "dev": {
+            "n": 72,
+            "accepted": 6,
+            "coverage": 0.08333333333333333,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_wilson_95_upper": 0.39033428790216534,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 0,
+            "ambiguous_n": 12
+          },
+          "test": {
+            "n": 84,
+            "accepted": 5,
+            "coverage": 0.05952380952380952,
+            "errors": 1,
+            "error_rate": 0.2,
+            "error_wilson_95_upper": 0.6244653702374747,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 1,
+            "ambiguous_n": 12
+          }
+        },
+        "confidence+semantic": {
+          "thresholds": {
+            "confidence": 0.99,
+            "semantic": 0.45
+          },
+          "dev": {
+            "n": 72,
+            "accepted": 6,
+            "coverage": 0.08333333333333333,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_wilson_95_upper": 0.39033428790216534,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 0,
+            "ambiguous_n": 12
+          },
+          "test": {
+            "n": 84,
+            "accepted": 4,
+            "coverage": 0.047619047619047616,
+            "errors": 1,
+            "error_rate": 0.25,
+            "error_wilson_95_upper": 0.6993581574175981,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 1,
+            "ambiguous_n": 12
+          }
+        }
+      },
+      "test": {
+        "n": 48,
+        "macro_f1": 0.5925569800569801,
+        "accuracy": 0.5208333333333334,
+        "top3_accuracy": 0.75,
+        "recall": {
+          "payment_issue": {
+            "n": 8,
+            "correct": 5
+          },
+          "check_payment_methods": {
+            "n": 8,
+            "correct": 5
+          },
+          "track_refund": {
+            "n": 8,
+            "correct": 1
+          },
+          "get_refund": {
+            "n": 8,
+            "correct": 1
+          },
+          "track_order": {
+            "n": 8,
+            "correct": 6
+          },
+          "delivery_period": {
+            "n": 8,
+            "correct": 7
+          }
+        }
+      },
+      "confidence_at_0_85": {
+        "n": 84,
+        "accepted": 20,
+        "coverage": 0.23809523809523808,
+        "errors": 10,
+        "error_rate": 0.5,
+        "error_wilson_95_upper": 0.7007019918017877,
+        "ood_accepted": 2,
+        "ood_n": 24,
+        "ood_false_accept_rate": 0.08333333333333333,
+        "ood_wilson_95_upper": 0.2584880219321068,
+        "ambiguous_accepted": 3,
+        "ambiguous_n": 12
+      }
+    },
+    "semantic_svc_C1/augmented": {
+      "temperature": 0.1929168015885149,
+      "train_rows": 11821,
+      "dev": {
+        "n": 36,
+        "macro_f1": 0.7664724164724165,
+        "accuracy": 0.7222222222222222,
+        "top3_accuracy": 0.8888888888888888,
+        "recall": {
+          "payment_issue": {
+            "n": 6,
+            "correct": 2
+          },
+          "check_payment_methods": {
+            "n": 6,
+            "correct": 6
+          },
+          "track_refund": {
+            "n": 6,
+            "correct": 3
+          },
+          "get_refund": {
+            "n": 6,
+            "correct": 4
+          },
+          "track_order": {
+            "n": 6,
+            "correct": 5
+          },
+          "delivery_period": {
+            "n": 6,
+            "correct": 6
+          }
+        }
+      },
+      "bitext_validation_macro_f1": 0.9877305013578491,
+      "policies": {
+        "confidence": {
+          "thresholds": {
+            "confidence": 0.99
+          },
+          "dev": {
+            "n": 72,
+            "accepted": 12,
+            "coverage": 0.16666666666666666,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_wilson_95_upper": 0.24249400665524087,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 0,
+            "ambiguous_n": 12
+          },
+          "test": {
+            "n": 84,
+            "accepted": 12,
+            "coverage": 0.14285714285714285,
+            "errors": 1,
+            "error_rate": 0.08333333333333333,
+            "error_wilson_95_upper": 0.35387991114111694,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 1,
+            "ambiguous_n": 12
+          }
+        },
+        "confidence+margin": {
+          "thresholds": {
+            "confidence": 0.99,
+            "margin": 0.75
+          },
+          "dev": {
+            "n": 72,
+            "accepted": 12,
+            "coverage": 0.16666666666666666,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_wilson_95_upper": 0.24249400665524087,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 0,
+            "ambiguous_n": 12
+          },
+          "test": {
+            "n": 84,
+            "accepted": 12,
+            "coverage": 0.14285714285714285,
+            "errors": 1,
+            "error_rate": 0.08333333333333333,
+            "error_wilson_95_upper": 0.35387991114111694,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 1,
+            "ambiguous_n": 12
+          }
+        },
+        "confidence+lexical": {
+          "thresholds": {
+            "confidence": 0.99,
+            "lexical": 0.2
+          },
+          "dev": {
+            "n": 72,
+            "accepted": 12,
+            "coverage": 0.16666666666666666,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_wilson_95_upper": 0.24249400665524087,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 0,
+            "ambiguous_n": 12
+          },
+          "test": {
+            "n": 84,
+            "accepted": 12,
+            "coverage": 0.14285714285714285,
+            "errors": 1,
+            "error_rate": 0.08333333333333333,
+            "error_wilson_95_upper": 0.35387991114111694,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 1,
+            "ambiguous_n": 12
+          }
+        },
+        "confidence+semantic": {
+          "thresholds": {
+            "confidence": 0.99,
+            "semantic": 0.3
+          },
+          "dev": {
+            "n": 72,
+            "accepted": 12,
+            "coverage": 0.16666666666666666,
+            "errors": 0,
+            "error_rate": 0.0,
+            "error_wilson_95_upper": 0.24249400665524087,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 0,
+            "ambiguous_n": 12
+          },
+          "test": {
+            "n": 84,
+            "accepted": 12,
+            "coverage": 0.14285714285714285,
+            "errors": 1,
+            "error_rate": 0.08333333333333333,
+            "error_wilson_95_upper": 0.35387991114111694,
+            "ood_accepted": 0,
+            "ood_n": 24,
+            "ood_false_accept_rate": 0.0,
+            "ood_wilson_95_upper": 0.1379762046749802,
+            "ambiguous_accepted": 1,
+            "ambiguous_n": 12
+          }
+        }
+      },
+      "test": {
+        "n": 48,
+        "macro_f1": 0.818202793938088,
+        "accuracy": 0.7708333333333334,
+        "top3_accuracy": 0.9166666666666666,
+        "recall": {
+          "payment_issue": {
+            "n": 8,
+            "correct": 5
+          },
+          "check_payment_methods": {
+            "n": 8,
+            "correct": 7
+          },
+          "track_refund": {
+            "n": 8,
+            "correct": 6
+          },
+          "get_refund": {
+            "n": 8,
+            "correct": 5
+          },
+          "track_order": {
+            "n": 8,
+            "correct": 6
+          },
+          "delivery_period": {
+            "n": 8,
+            "correct": 8
+          }
+        }
+      },
+      "confidence_at_0_85": {
+        "n": 84,
+        "accepted": 33,
+        "coverage": 0.39285714285714285,
+        "errors": 9,
+        "error_rate": 0.2727272727272727,
+        "error_wilson_95_upper": 0.44217559002872625,
+        "ood_accepted": 1,
+        "ood_n": 24,
+        "ood_false_accept_rate": 0.041666666666666664,
+        "ood_wilson_95_upper": 0.20241806478655938,
+        "ambiguous_accepted": 5,
+        "ambiguous_n": 12
+      }
+    }
+  },
+  "multi": {
+    "linsvc_char_C1/bitext": {
+      "boundary_exact": 9,
+      "single_request_over_split": 0,
+      "automatic": {
+        "n": 12,
+        "exact": 4,
+        "exact_match": 0.3333333333333333,
+        "intent_micro_precision": 0.5555555555555556,
+        "intent_micro_recall": 0.5
+      },
+      "reference": {
+        "n": 12,
+        "exact": 4,
+        "exact_match": 0.3333333333333333,
+        "intent_micro_precision": 0.5,
+        "intent_micro_recall": 0.5
+      },
+      "cases": [
+        {
+          "text": "Please cancel my order. Send me an invoice.",
+          "clauses": [
+            "Please cancel my order.",
+            "Send me an invoice."
+          ],
+          "intents": [
+            "cancel_order",
+            "get_invoice"
+          ],
+          "automatic_fragments": [
+            "Please cancel my order.",
+            "Send me an invoice."
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "cancel_order",
+            "get_invoice"
+          ],
+          "reference_fragment_intents": [
+            "cancel_order",
+            "get_invoice"
+          ]
+        },
+        {
+          "text": "Where is my suitcase? Could you also update my shipping address?",
+          "clauses": [
+            "Where is my suitcase?",
+            "Could you also update my shipping address?"
+          ],
+          "intents": [
+            "track_order",
+            "change_shipping_address"
+          ],
+          "automatic_fragments": [
+            "Where is my suitcase?",
+            "Could you also update my shipping address?"
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "change_shipping_address",
+            "track_order"
+          ],
+          "reference_fragment_intents": [
+            "change_shipping_address",
+            "track_order"
+          ]
+        },
+        {
+          "text": "Please change my shipping address. I moved last Friday.",
+          "clauses": [
+            "Please change my shipping address."
+          ],
+          "intents": [
+            "change_shipping_address"
+          ],
+          "automatic_fragments": [
+            "Please change my shipping address. I moved last Friday."
+          ],
+          "boundary_exact": false,
+          "automatic_intents": [
+            "change_shipping_address"
+          ],
+          "reference_fragment_intents": [
+            "change_shipping_address"
+          ]
+        },
+        {
+          "text": "I want a refund and a receipt for the original purchase.",
+          "clauses": [
+            "I want a refund",
+            "a receipt for the original purchase."
+          ],
+          "intents": [
+            "get_refund",
+            "get_invoice"
+          ],
+          "automatic_fragments": [
+            "I want a refund and a receipt for the original purchase."
+          ],
+          "boundary_exact": false,
+          "automatic_intents": [
+            "get_refund"
+          ],
+          "reference_fragment_intents": [
+            "change_order",
+            "get_refund"
+          ]
+        },
+        {
+          "text": "Is the card reversal still pending? Please cancel my latest order too.",
+          "clauses": [
+            "Is the card reversal still pending?",
+            "Please cancel my latest order too."
+          ],
+          "intents": [
+            "track_refund",
+            "cancel_order"
+          ],
+          "automatic_fragments": [
+            "Is the card reversal still pending?",
+            "Please cancel my latest order too."
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "cancel_order",
+            "review"
+          ],
+          "reference_fragment_intents": [
+            "cancel_order",
+            "review"
+          ]
+        },
+        {
+          "text": "The parcel is marked delivered. Nobody in my building received it.",
+          "clauses": [
+            "The parcel is marked delivered. Nobody in my building received it."
+          ],
+          "intents": [
+            "track_order"
+          ],
+          "automatic_fragments": [
+            "The parcel is marked delivered. Nobody in my building received it."
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "delivery_options"
+          ],
+          "reference_fragment_intents": [
+            "delivery_options"
+          ]
+        },
+        {
+          "text": "My card was declined. Tell me which wallets your site accepts.",
+          "clauses": [
+            "My card was declined.",
+            "Tell me which wallets your site accepts."
+          ],
+          "intents": [
+            "payment_issue",
+            "check_payment_methods"
+          ],
+          "automatic_fragments": [
+            "My card was declined.",
+            "Tell me which wallets your site accepts."
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "check_payment_methods",
+            "payment_issue"
+          ],
+          "reference_fragment_intents": [
+            "check_payment_methods",
+            "payment_issue"
+          ]
+        },
+        {
+          "text": "What is the shipping time for a new order? How do I pay for it?",
+          "clauses": [
+            "What is the shipping time for a new order?",
+            "How do I pay for it?"
+          ],
+          "intents": [
+            "delivery_period",
+            "check_payment_methods"
+          ],
+          "automatic_fragments": [
+            "What is the shipping time for a new order? How do I pay for it?"
+          ],
+          "boundary_exact": false,
+          "automatic_intents": [
+            "payment_issue"
+          ],
+          "reference_fragment_intents": [
+            "change_shipping_address",
+            "payment_issue"
+          ]
+        },
+        {
+          "text": "I'd like to know when my parcel and my replacement part will arrive.",
+          "clauses": [
+            "I'd like to know when my parcel and my replacement part will arrive."
+          ],
+          "intents": [
+            "track_order"
+          ],
+          "automatic_fragments": [
+            "I'd like to know when my parcel and my replacement part will arrive."
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "delivery_period"
+          ],
+          "reference_fragment_intents": [
+            "delivery_period"
+          ]
+        },
+        {
+          "text": "The bank shows two debits for one order. Send me a copy of the receipt.",
+          "clauses": [
+            "The bank shows two debits for one order.",
+            "Send me a copy of the receipt."
+          ],
+          "intents": [
+            "payment_issue",
+            "get_invoice"
+          ],
+          "automatic_fragments": [
+            "The bank shows two debits for one order.",
+            "Send me a copy of the receipt."
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "create_account",
+            "newsletter_subscription"
+          ],
+          "reference_fragment_intents": [
+            "create_account",
+            "newsletter_subscription"
+          ]
+        },
+        {
+          "text": "Can you help me track my order and update my account address?",
+          "clauses": [
+            "Can you help me track my order",
+            "update my account address?"
+          ],
+          "intents": [
+            "track_order",
+            "edit_account"
+          ],
+          "automatic_fragments": [
+            "Can you help me track my order",
+            "update my account address?"
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "change_shipping_address",
+            "track_order"
+          ],
+          "reference_fragment_intents": [
+            "change_shipping_address",
+            "track_order"
+          ]
+        },
+        {
+          "text": "You approved my refund last week. It still hasn't reached my card.",
+          "clauses": [
+            "You approved my refund last week. It still hasn't reached my card."
+          ],
+          "intents": [
+            "track_refund"
+          ],
+          "automatic_fragments": [
+            "You approved my refund last week. It still hasn't reached my card."
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "check_invoices"
+          ],
+          "reference_fragment_intents": [
+            "check_invoices"
+          ]
+        }
+      ]
+    },
+    "semantic_svc_C1/augmented": {
+      "boundary_exact": 9,
+      "single_request_over_split": 0,
+      "automatic": {
+        "n": 12,
+        "exact": 7,
+        "exact_match": 0.5833333333333334,
+        "intent_micro_precision": 0.7777777777777778,
+        "intent_micro_recall": 0.7
+      },
+      "reference": {
+        "n": 12,
+        "exact": 8,
+        "exact_match": 0.6666666666666666,
+        "intent_micro_precision": 0.75,
+        "intent_micro_recall": 0.75
+      },
+      "cases": [
+        {
+          "text": "Please cancel my order. Send me an invoice.",
+          "clauses": [
+            "Please cancel my order.",
+            "Send me an invoice."
+          ],
+          "intents": [
+            "cancel_order",
+            "get_invoice"
+          ],
+          "automatic_fragments": [
+            "Please cancel my order.",
+            "Send me an invoice."
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "cancel_order",
+            "get_invoice"
+          ],
+          "reference_fragment_intents": [
+            "cancel_order",
+            "get_invoice"
+          ]
+        },
+        {
+          "text": "Where is my suitcase? Could you also update my shipping address?",
+          "clauses": [
+            "Where is my suitcase?",
+            "Could you also update my shipping address?"
+          ],
+          "intents": [
+            "track_order",
+            "change_shipping_address"
+          ],
+          "automatic_fragments": [
+            "Where is my suitcase?",
+            "Could you also update my shipping address?"
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "change_shipping_address",
+            "track_order"
+          ],
+          "reference_fragment_intents": [
+            "change_shipping_address",
+            "track_order"
+          ]
+        },
+        {
+          "text": "Please change my shipping address. I moved last Friday.",
+          "clauses": [
+            "Please change my shipping address."
+          ],
+          "intents": [
+            "change_shipping_address"
+          ],
+          "automatic_fragments": [
+            "Please change my shipping address. I moved last Friday."
+          ],
+          "boundary_exact": false,
+          "automatic_intents": [
+            "change_shipping_address"
+          ],
+          "reference_fragment_intents": [
+            "change_shipping_address"
+          ]
+        },
+        {
+          "text": "I want a refund and a receipt for the original purchase.",
+          "clauses": [
+            "I want a refund",
+            "a receipt for the original purchase."
+          ],
+          "intents": [
+            "get_refund",
+            "get_invoice"
+          ],
+          "automatic_fragments": [
+            "I want a refund and a receipt for the original purchase."
+          ],
+          "boundary_exact": false,
+          "automatic_intents": [
+            "get_refund"
+          ],
+          "reference_fragment_intents": [
+            "get_refund",
+            "track_order"
+          ]
+        },
+        {
+          "text": "Is the card reversal still pending? Please cancel my latest order too.",
+          "clauses": [
+            "Is the card reversal still pending?",
+            "Please cancel my latest order too."
+          ],
+          "intents": [
+            "track_refund",
+            "cancel_order"
+          ],
+          "automatic_fragments": [
+            "Is the card reversal still pending?",
+            "Please cancel my latest order too."
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "cancel_order",
+            "check_cancellation_fee"
+          ],
+          "reference_fragment_intents": [
+            "cancel_order",
+            "check_cancellation_fee"
+          ]
+        },
+        {
+          "text": "The parcel is marked delivered. Nobody in my building received it.",
+          "clauses": [
+            "The parcel is marked delivered. Nobody in my building received it."
+          ],
+          "intents": [
+            "track_order"
+          ],
+          "automatic_fragments": [
+            "The parcel is marked delivered. Nobody in my building received it."
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "track_order"
+          ],
+          "reference_fragment_intents": [
+            "track_order"
+          ]
+        },
+        {
+          "text": "My card was declined. Tell me which wallets your site accepts.",
+          "clauses": [
+            "My card was declined.",
+            "Tell me which wallets your site accepts."
+          ],
+          "intents": [
+            "payment_issue",
+            "check_payment_methods"
+          ],
+          "automatic_fragments": [
+            "My card was declined.",
+            "Tell me which wallets your site accepts."
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "check_payment_methods",
+            "payment_issue"
+          ],
+          "reference_fragment_intents": [
+            "check_payment_methods",
+            "payment_issue"
+          ]
+        },
+        {
+          "text": "What is the shipping time for a new order? How do I pay for it?",
+          "clauses": [
+            "What is the shipping time for a new order?",
+            "How do I pay for it?"
+          ],
+          "intents": [
+            "delivery_period",
+            "check_payment_methods"
+          ],
+          "automatic_fragments": [
+            "What is the shipping time for a new order? How do I pay for it?"
+          ],
+          "boundary_exact": false,
+          "automatic_intents": [
+            "delivery_period"
+          ],
+          "reference_fragment_intents": [
+            "check_payment_methods",
+            "delivery_period"
+          ]
+        },
+        {
+          "text": "I'd like to know when my parcel and my replacement part will arrive.",
+          "clauses": [
+            "I'd like to know when my parcel and my replacement part will arrive."
+          ],
+          "intents": [
+            "track_order"
+          ],
+          "automatic_fragments": [
+            "I'd like to know when my parcel and my replacement part will arrive."
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "track_order"
+          ],
+          "reference_fragment_intents": [
+            "track_order"
+          ]
+        },
+        {
+          "text": "The bank shows two debits for one order. Send me a copy of the receipt.",
+          "clauses": [
+            "The bank shows two debits for one order.",
+            "Send me a copy of the receipt."
+          ],
+          "intents": [
+            "payment_issue",
+            "get_invoice"
+          ],
+          "automatic_fragments": [
+            "The bank shows two debits for one order.",
+            "Send me a copy of the receipt."
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "check_payment_methods",
+            "track_order"
+          ],
+          "reference_fragment_intents": [
+            "check_payment_methods",
+            "track_order"
+          ]
+        },
+        {
+          "text": "Can you help me track my order and update my account address?",
+          "clauses": [
+            "Can you help me track my order",
+            "update my account address?"
+          ],
+          "intents": [
+            "track_order",
+            "edit_account"
+          ],
+          "automatic_fragments": [
+            "Can you help me track my order",
+            "update my account address?"
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "change_shipping_address",
+            "track_order"
+          ],
+          "reference_fragment_intents": [
+            "change_shipping_address",
+            "track_order"
+          ]
+        },
+        {
+          "text": "You approved my refund last week. It still hasn't reached my card.",
+          "clauses": [
+            "You approved my refund last week. It still hasn't reached my card."
+          ],
+          "intents": [
+            "track_refund"
+          ],
+          "automatic_fragments": [
+            "You approved my refund last week. It still hasn't reached my card."
+          ],
+          "boundary_exact": true,
+          "automatic_intents": [
+            "track_refund"
+          ],
+          "reference_fragment_intents": [
+            "track_refund"
+          ]
+        }
+      ]
+    }
+  }
+}

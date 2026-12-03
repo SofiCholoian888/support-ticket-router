@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from support_router.classification import classify_text, classify_text_multi
+from support_router.classification import classify_text, classify_text_multi, split_request_clauses
 from support_router.taxonomy import INTENTS
 
 
@@ -114,3 +114,19 @@ def test_multi_intent_cannot_bypass_input_length_limit():
     result = classify_text_multi("Cancel my order; " + "x" * 5000, StubModel())
     assert result["status"] == "INVALID_INPUT"
     assert result["reason_codes"] == ["TEXT_TOO_LONG"]
+
+
+def test_independent_sentence_requests_retain_punctuation():
+    message = "Reset my password. Check my refund?"
+    assert split_request_clauses(message) == ["Reset my password.", "Check my refund?"]
+    result = classify_text_multi(message, StubModel())
+    assert result["status"] == "MULTI_INTENT_REVIEW"
+    assert [item["intent"] for item in result["classification"]["intents"]] == ["recover_password", "track_refund"]
+
+
+@pytest.mark.parametrize("message", [
+    "Please send the return label. I need it by Friday.",
+    "Please track my parcel and my replacement part.",
+])
+def test_explanation_and_coordinated_objects_stay_with_request(message):
+    assert split_request_clauses(message) == [message]

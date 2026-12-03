@@ -1,0 +1,73 @@
+case_id	intent	text
+train-001	payment_issue	Checkout says my debit card was declined even though the balance is enough.
+train-002	payment_issue	The gift card amount disappeared but the order never completed.
+train-003	payment_issue	I was billed twice for one purchase after pressing the button again.
+train-004	payment_issue	There is a pending charge and the store says the purchase did not go through.
+train-005	payment_issue	The payment page rejects the verification code every time I submit it.
+train-006	payment_issue	My bank approved the transaction but your checkout shows it as failed.
+train-007	payment_issue	You charged a different amount from the price shown at checkout.
+train-008	payment_issue	I approved the payment in my banking app and got an error when I switched back.
+train-009	payment_issue	The balance on my store credit did not apply to the total as expected.
+train-010	payment_issue	Your payment link marks my card as invalid despite the details being current.
+train-011	payment_issue	The instalment was collected twice this month for the same order.
+train-012	payment_issue	I cannot get past the payment step with any of my cards.
+train-013	check_payment_methods	Can customers use a debit card when ordering through the website?
+train-014	check_payment_methods	Do you accept bank transfers or only credit cards?
+train-015	check_payment_methods	Is payment in instalments available on this order?
+train-016	check_payment_methods	Which digital wallets can I use to pay at checkout?
+train-017	check_payment_methods	I'd like to know whether I can pay in cash at collection.
+train-018	check_payment_methods	Can I apply store credit and cover the rest with a card?
+train-019	check_payment_methods	Does your shop accept prepaid Visa cards?
+train-020	check_payment_methods	Is there a pay on delivery option for my address?
+train-021	check_payment_methods	What forms of payment do you take over the phone?
+train-022	check_payment_methods	Can I use a gift card to pay for an online purchase?
+train-023	check_payment_methods	Will the checkout let me split the total between two cards?
+train-024	check_payment_methods	Is direct debit one of the ways I can settle the bill?
+train-025	track_refund	I was told that a refund had been issued. Where is the money now?
+train-026	track_refund	The merchant approved my refund last Friday and it is still missing.
+train-027	track_refund	Can you check whether my reimbursement has reached my bank?
+train-028	track_refund	The return was accepted but I have not received any credit yet.
+train-029	track_refund	Has the refund you promised already been transferred?
+train-030	track_refund	The account says refunded but the balance has not changed.
+train-031	track_refund	Where can I see the progress of the refund request I submitted?
+train-032	track_refund	How much longer will my approved refund take to appear?
+train-033	track_refund	I received a refund reference number. Can you look up its status?
+train-034	track_refund	Your agent sent a refund confirmation but I cannot see the credit.
+train-035	track_refund	My refund has been pending for a week. Is it still processing?
+train-036	track_refund	Did the money from my cancelled order get sent back already?
+train-037	get_refund	Please refund this damaged item to my original payment method.
+train-038	get_refund	I want my money back for the product I never received.
+train-039	get_refund	Could you issue a refund for the second charge?
+train-040	get_refund	Can you reimburse me for the defective item I just returned?
+train-041	get_refund	I did not get the service I paid for. Please return the money.
+train-042	get_refund	I would like to start a refund request for this purchase.
+train-043	get_refund	The product was unusable out of the box and I want a refund.
+train-044	get_refund	Please credit my account for the missing item in the order.
+train-045	get_refund	I am asking you to reverse the payment for this cancelled booking.
+train-046	get_refund	Can you return the amount I paid for the extra delivery fee?
+train-047	get_refund	I was billed for an item you could not supply. I'd like that amount back.
+train-048	get_refund	I do not want a replacement. Please send the purchase price back.
+train-049	track_order	Can you tell me where my parcel is right now?
+train-050	track_order	The tracking link for my existing order has not updated since Wednesday.
+train-051	track_order	My order was dispatched. Has the courier picked it up yet?
+train-052	track_order	The status says delivered but nothing is at my door.
+train-053	track_order	Where is the package from the order I placed last week?
+train-054	track_order	Please look up the latest scan on my shipment.
+train-055	track_order	Is my order still at the warehouse or already with a driver?
+train-056	track_order	My order number is 7502. When is it due to arrive now?
+train-057	track_order	The courier missed the scheduled date. Can you locate the parcel?
+train-058	track_order	Your confirmation says shipped but the tracking number does not work.
+train-059	track_order	Has the package made it to the local pickup point?
+train-060	track_order	I ordered this two weeks ago and haven't seen a status update.
+train-061	delivery_period	How many business days does standard delivery take?
+train-062	delivery_period	What is the usual shipping time for orders sent to my postcode?
+train-063	delivery_period	If I order today, when would it normally arrive?
+train-064	delivery_period	How soon can a new order get to Northern Ireland?
+train-065	delivery_period	What is the estimated transit time for economy delivery?
+train-066	delivery_period	Do orders usually reach my city within a week?
+train-067	delivery_period	How long does it take to deliver large items after I buy them?
+train-068	delivery_period	Would a new order reach me in time for next weekend?
+train-069	delivery_period	What's the typical wait between dispatch and delivery?
+train-070	delivery_period	If I choose express, how many days should I allow?
+train-071	delivery_period	Is the delivery window for furniture usually longer than a fortnight?
+train-072	delivery_period	What delivery time do you quote before I place an order?

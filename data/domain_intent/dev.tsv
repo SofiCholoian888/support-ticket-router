@@ -1,0 +1,73 @@
+case_id	intent	text
+dev-001	payment_issue	I entered my wallet PIN and the final button keeps bouncing me back.
+dev-002	payment_issue	The confirmation page says unpaid but the money has already left my account.
+dev-003	payment_issue	The bank transfer went through yesterday but the basket is still marked unpaid.
+dev-004	payment_issue	The gift voucher was debited without completing the purchase.
+dev-005	payment_issue	The second attempt left two matching entries on my card statement.
+dev-006	payment_issue	The app refuses every payment although my bank says there is no block.
+dev-007	check_payment_methods	Can I put part on a voucher and the balance on my bank card?
+dev-008	check_payment_methods	What options do I have to settle up if I don't own a credit card?
+dev-009	check_payment_methods	Do you take PayPal for international orders?
+dev-010	check_payment_methods	Would I be able to hand the courier cash when they arrive?
+dev-011	check_payment_methods	Can the bill be spread out over three monthly payments?
+dev-012	check_payment_methods	Is Apple Pay supported in the mobile shop?
+dev-013	track_refund	Support agreed to reverse the charge on Tuesday. Is it still in the queue?
+dev-014	track_refund	The email says the credit was processed but my wallet is unchanged.
+dev-015	track_refund	Has the reimbursement for the missing part reached my account yet?
+dev-016	track_refund	I returned the jacket and the refund was confirmed, but I am still waiting.
+dev-017	track_refund	Could you trace the reversal that customer service promised?
+dev-018	track_refund	My refund request shows pending since the shop acknowledged it. What's the ETA?
+dev-019	get_refund	I'd like the deposit returned because the reservation was never honoured.
+dev-020	get_refund	The chair arrived broken. Can you put the amount back onto my debit card?
+dev-021	get_refund	The seller shipped a different model. Please reimburse my purchase.
+dev-022	get_refund	Can I open a claim to have the amount sent back for the missing accessory?
+dev-023	get_refund	I didn't get the add-on I paid for; credit the amount back to me, please.
+dev-024	get_refund	I'm returning the shoes and would like a refund instead of store credit.
+dev-025	track_order	The dispatch email links to a blank screen. Could you see where the box is?
+dev-026	track_order	My order has been stuck on packing all morning. Is it going out today?
+dev-027	track_order	The driver marked my shipment as left in the mailroom but there's nothing here.
+dev-028	track_order	Has the item I ordered on Monday crossed the border yet?
+dev-029	track_order	I can see the first parcel but there is no movement on the second one.
+dev-030	track_order	Could someone locate my shipment after it stopped updating at the depot?
+dev-031	delivery_period	I'm deciding whether to buy. How soon could a shipment reach rural Wales?
+dev-032	delivery_period	How much time should I allow if I buy this as a birthday gift?
+dev-033	delivery_period	What lead time is normal for new orders from the outlet?
+dev-034	delivery_period	If I go ahead this afternoon, is two-day arrival realistic?
+dev-035	delivery_period	How long are oversized items usually in transit?
+dev-036	delivery_period	Could a fresh order reach a city address before the end of the month?
+dev-037	AMBIGUOUS	I need help with my card.
+dev-038	AMBIGUOUS	Something's wrong with it again.
+dev-039	AMBIGUOUS	Can you sort out the refund situation?
+dev-040	AMBIGUOUS	I have a quick question about shipping.
+dev-041	AMBIGUOUS	I'd like to check on something.
+dev-042	AMBIGUOUS	I'm having a problem with the order.
+dev-043	AMBIGUOUS	Could you help me with how to pay?
+dev-044	AMBIGUOUS	I want to know what happens next.
+dev-045	AMBIGUOUS	There is an issue with my delivery.
+dev-046	AMBIGUOUS	Can you tell me about the money?
+dev-047	AMBIGUOUS	Why is it taking this long?
+dev-048	AMBIGUOUS	Can you help me with a payment question?
+dev-049	OOD	Is there a warranty on this vacuum cleaner?
+dev-050	OOD	Can you tell me which size of boots runs wider?
+dev-051	OOD	Do you have the blue mug back in stock?
+dev-052	OOD	Add my partner to the loyalty scheme.
+dev-053	OOD	Can I send this as a gift with no price on the label?
+dev-054	OOD	How do I redeem the points I earned?
+dev-055	OOD	My coupon says it has expired even though the promotion is still displayed.
+dev-056	OOD	What fabric is used in the grey curtains?
+dev-057	OOD	Are the replacement filters compatible with model B?
+dev-058	OOD	Please extend the warranty on the dishwasher.
+dev-059	OOD	Which ingredients are in the cereal?
+dev-060	OOD	Will you price match the other shop?
+dev-061	OOD	Do you offer assembly for the wardrobe?
+dev-062	OOD	Where can I recycle the old battery?
+dev-063	OOD	Is this lamp suitable for outdoor use?
+dev-064	OOD	I need spare screws for the bookcase.
+dev-065	OOD	Is it possible to pause the monthly subscription?
+dev-066	OOD	Can you confirm whether this is cruelty-free?
+dev-067	OOD	How do I install this doorbell?
+dev-068	OOD	Do you sell a travel adapter that fits this model?
+dev-069	OOD	Can you arrange for my old sofa to be taken away?
+dev-070	OOD	Please add a message to the gift wrapper.
+dev-071	OOD	Does the kitchen scale come with batteries?
+dev-072	OOD	My discount code is missing from this month's rewards.

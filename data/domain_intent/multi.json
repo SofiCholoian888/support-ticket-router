@@ -1,0 +1,14 @@
+[
+  {"text": "Please cancel my order. Send me an invoice.", "clauses": ["Please cancel my order.", "Send me an invoice."], "intents": ["cancel_order", "get_invoice"]},
+  {"text": "Where is my suitcase? Could you also update my shipping address?", "clauses": ["Where is my suitcase?", "Could you also update my shipping address?"], "intents": ["track_order", "change_shipping_address"]},
+  {"text": "Please change my shipping address. I moved last Friday.", "clauses": ["Please change my shipping address."], "intents": ["change_shipping_address"]},
+  {"text": "I want a refund and a receipt for the original purchase.", "clauses": ["I want a refund", "a receipt for the original purchase."], "intents": ["get_refund", "get_invoice"]},
+  {"text": "Is the card reversal still pending? Please cancel my latest order too.", "clauses": ["Is the card reversal still pending?", "Please cancel my latest order too."], "intents": ["track_refund", "cancel_order"]},
+  {"text": "The parcel is marked delivered. Nobody in my building received it.", "clauses": ["The parcel is marked delivered. Nobody in my building received it."], "intents": ["track_order"]},
+  {"text": "My card was declined. Tell me which wallets your site accepts.", "clauses": ["My card was declined.", "Tell me which wallets your site accepts."], "intents": ["payment_issue", "check_payment_methods"]},
+  {"text": "What is the shipping time for a new order? How do I pay for it?", "clauses": ["What is the shipping time for a new order?", "How do I pay for it?"], "intents": ["delivery_period", "check_payment_methods"]},
+  {"text": "I'd like to know when my parcel and my replacement part will arrive.", "clauses": ["I'd like to know when my parcel and my replacement part will arrive."], "intents": ["track_order"]},
+  {"text": "The bank shows two debits for one order. Send me a copy of the receipt.", "clauses": ["The bank shows two debits for one order.", "Send me a copy of the receipt."], "intents": ["payment_issue", "get_invoice"]},
+  {"text": "Can you help me track my order and update my account address?", "clauses": ["Can you help me track my order", "update my account address?"], "intents": ["track_order", "edit_account"]},
+  {"text": "You approved my refund last week. It still hasn't reached my card.", "clauses": ["You approved my refund last week. It still hasn't reached my card."], "intents": ["track_refund"]}
+]

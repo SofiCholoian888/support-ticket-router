@@ -1,0 +1,85 @@
+case_id	intent	text
+test-001	payment_issue	The register took the money and then said there was nothing to pay for.
+test-002	payment_issue	I tapped confirm, the amount vanished from my balance, and I never got an order number.
+test-003	payment_issue	It says the card details are wrong, but the same details work elsewhere.
+test-004	payment_issue	Your checkout keeps asking me to verify the same transaction in a loop.
+test-005	payment_issue	My statement has three separate debits for the one thing I bought.
+test-006	payment_issue	I have a declined purchase message and the sum is still reserved on the card.
+test-007	payment_issue	The voucher covered the entire total yet the final screen insists that I owe money.
+test-008	payment_issue	The billing screen times out after I approve the bank prompt.
+test-009	check_payment_methods	I only have a virtual card. Will that work in your shop?
+test-010	check_payment_methods	I'd prefer to settle when I collect the package. Is that possible?
+test-011	check_payment_methods	Before buying this, I want to know whether you accept a wire transfer.
+test-012	check_payment_methods	Does your web store take a balance from a digital wallet?
+test-013	check_payment_methods	Can a company pay for this by bank draft?
+test-014	check_payment_methods	The basket is quite expensive. Is financing available?
+test-015	check_payment_methods	Can I combine the funds on two gift vouchers at checkout?
+test-016	check_payment_methods	Which ways of paying work for someone ordering from abroad?
+test-017	track_refund	You already signed off on giving me the money back. When will I actually see it?
+test-018	track_refund	I got a message saying the credit was sent, yet nothing has landed.
+test-019	track_refund	The case for sending my deposit back was approved. Has anyone paid it out?
+test-020	track_refund	Is the amount you reversed last month still on its way?
+test-021	track_refund	Your colleague raised a reimbursement ticket days ago. Has it moved?
+test-022	track_refund	The returned item was marked received and the credit memo shows completed. Where's the money?
+test-023	track_refund	My card was replaced after you sent the refund. Can you check where it went?
+test-024	track_refund	I already requested my money back online. What's the current state of that request?
+test-025	get_refund	There was nothing in the sealed box. I'd like you to reverse what I paid.
+test-026	get_refund	The purchase was cancelled by the shop. Put the money back on my account, please.
+test-027	get_refund	The replacement was damaged too. I want to be reimbursed for the price of the first one.
+test-028	get_refund	I was charged for a subscription add-on that was never turned on. Send that amount back.
+test-029	get_refund	The store never provided my booked service. How do I request my money back?
+test-030	get_refund	The extra delivery fee shouldn't have been taken. Please return that amount.
+test-031	get_refund	This appliance doesn't work, and I would prefer my purchase price returned to me.
+test-032	get_refund	Can you give me back what I paid for the missing piece of the set?
+test-033	track_order	The box from last week's purchase never showed up. Can you locate it?
+test-034	track_order	I've got a dispatch notice but no clue whether it reached the pickup locker.
+test-035	track_order	Is the coat I ordered actually out with the driver?
+test-036	track_order	Can you trace the second box from my split shipment?
+test-037	track_order	The latest scan on this one says exception. Has it moved since then?
+test-038	track_order	The package passed its promised date yesterday. What's the updated arrival estimate?
+test-039	track_order	I got your shipping text on Friday. Where is the parcel today?
+test-040	track_order	My purchase says delivered in the app, and the concierge hasn't received anything.
+test-041	delivery_period	Can I expect a new order to reach an island address in under a week?
+test-042	delivery_period	I haven't checked out yet. Roughly how long is shipping to the suburbs?
+test-043	delivery_period	How soon would I have the table if I purchased it tomorrow?
+test-044	delivery_period	What's a realistic arrival window for a first order using economy post?
+test-045	delivery_period	Before I buy, is there enough time to get this here before the wedding?
+test-046	delivery_period	How many weekdays usually pass between paying and getting the package?
+test-047	delivery_period	Does shipping abroad typically take several weeks?
+test-048	delivery_period	If I pay this evening, what date range would you give for delivery?
+test-049	AMBIGUOUS	It's about the money from yesterday.
+test-050	AMBIGUOUS	Could you look into my parcel query?
+test-051	AMBIGUOUS	Please sort this checkout thing out.
+test-052	AMBIGUOUS	I need help with something that was bought.
+test-053	AMBIGUOUS	I'm writing about a refund and need advice.
+test-054	AMBIGUOUS	Can I ask you something about my debit card?
+test-055	AMBIGUOUS	We need to deal with the shipping matter.
+test-056	AMBIGUOUS	What's happening with my purchase?
+test-057	AMBIGUOUS	The timing worries me.
+test-058	AMBIGUOUS	I'm stuck. Can someone check this?
+test-059	AMBIGUOUS	Can you explain my payment situation?
+test-060	AMBIGUOUS	I want to talk about the return.
+test-061	OOD	Can you check if the kettle works on an induction hob?
+test-062	OOD	What brand makes the replacement cushions?
+test-063	OOD	I'd like to reserve the green coat until Friday.
+test-064	OOD	Can you remove my membership from the points programme?
+test-065	OOD	Does the backpack fit a sixteen-inch laptop?
+test-066	OOD	Can I buy a protection plan for the TV?
+test-067	OOD	Where do I dispose of the packaging foam?
+test-068	OOD	Are sale prices valid in your physical stores?
+test-069	OOD	What country did this coffee come from?
+test-070	OOD	Can you put my initials on the notebook?
+test-071	OOD	How can I recycle a worn-out light bulb?
+test-072	OOD	When is the new season catalogue coming out?
+test-073	OOD	Can you identify this spare part from its serial number?
+test-074	OOD	Will you be restocking the tall size?
+test-075	OOD	Please delay the next recurring subscription shipment without cancelling it.
+test-076	OOD	Can your courier install this washing machine after arrival?
+test-077	OOD	What length of cable is included with the charger?
+test-078	OOD	Can I select a gift bag in a different colour?
+test-079	OOD	Are any of these paints safe for children's furniture?
+test-080	OOD	Do you have a selection of gluten-free snacks?
+test-081	OOD	Can I register the serial number for the extended guarantee?
+test-082	OOD	I need the ingredients listed on the candle label.
+test-083	OOD	What is my current loyalty tier?
+test-084	OOD	Could you add an engraving to the watch case?

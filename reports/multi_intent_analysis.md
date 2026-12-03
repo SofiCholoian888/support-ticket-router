@@ -4,7 +4,7 @@
 
 Источник — 12 авторских примеров с двумя ожидаемыми интентами. Они помечены в коде как `post_selection_single_author_pending_independent_review`; это регрессионный набор для эвристического разбиения, а не независимая оценка.
 
-Exact-set match: **8/12 = 66.7%**. Micro precision: 0.864; micro recall: 0.792. Статусы: {'MANUAL_REVIEW': 2, 'MULTI_INTENT_REVIEW': 10}; review_required=12/12.
+Exact-set match: **8/12 = 66.7%**. Micro precision: 0.818; micro recall: 0.750. Статусы: {'MANUAL_REVIEW': 2, 'MULTI_INTENT_REVIEW': 10}; review_required=12/12.
 
 | # | Expected intents | Predicted intents | Exact set | Status |
 |---:|---|---|:---:|---|
@@ -14,7 +14,7 @@ Exact-set match: **8/12 = 66.7%**. Micro precision: 0.864; micro recall: 0.792. 
 | 4 | change_shipping_address, track_order | change_shipping_address, delete_account | no | `MULTI_INTENT_REVIEW` |
 | 5 | get_invoice, get_refund | check_invoices | no | `MANUAL_REVIEW` |
 | 6 | delete_account, recover_password | delete_account, recover_password | yes | `MULTI_INTENT_REVIEW` |
-| 7 | get_invoice, payment_issue | get_invoice, track_order | no | `MULTI_INTENT_REVIEW` |
+| 7 | get_invoice, payment_issue | get_refund, track_order | no | `MULTI_INTENT_REVIEW` |
 | 8 | delivery_options, track_order | delivery_options, track_order | yes | `MULTI_INTENT_REVIEW` |
 | 9 | change_shipping_address, recover_password | change_shipping_address, recover_password | yes | `MULTI_INTENT_REVIEW` |
 | 10 | check_refund_policy, get_invoice | check_refund_policy, get_invoice | yes | `MULTI_INTENT_REVIEW` |
