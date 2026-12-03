@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -11,7 +12,16 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import support_router as router  # noqa: E402
 from support_router.config import MAX_TEXT_CHARS  # noqa: E402
-
+from support_router.feedback import (  # noqa: E402
+    MULTIPLE,
+    NEEDS_CLARIFICATION,
+    OUT_OF_SCOPE,
+    ROUTED,
+    append_feedback,
+    make_triage_feedback_event,
+)
+from support_router.taxonomy import INTENTS  # noqa: E402
+from support_router.text import text_id  # noqa: E402
 
 EXAMPLES = [
     "I want to cancel my order",
@@ -62,7 +72,7 @@ def classify_csv(src, dst, model):
     return len(rows)
 
 
-def build_ui(model, metadata):
+def build_ui(model, metadata, feedback_path=None):
     import gradio as gr
 
     card = {
@@ -89,8 +99,58 @@ def build_ui(model, metadata):
         gr.Examples(examples=[[item] for item in EXAMPLES], inputs=text)
         submit = gr.Button("Классифицировать", variant="primary")
         output = gr.JSON(label="Результат")
-        submit.click(run, inputs=text, outputs=output, api_name="classify")
-        text.submit(run, inputs=text, outputs=output, api_visibility="private")
+        if feedback_path is None:
+            submit.click(run, inputs=text, outputs=output, api_name="classify")
+            text.submit(run, inputs=text, outputs=output, api_visibility="private")
+        else:
+            review_state = gr.State()
+            suggestions = gr.Markdown()
+            gr.Markdown("### Проверка оператором")
+            reviewer = gr.Textbox(label="Идентификатор оператора")
+            decision = gr.Radio(
+                choices=[("Один маршрут", ROUTED), ("Несколько просьб", MULTIPLE),
+                         ("Вне таксономии", OUT_OF_SCOPE), ("Нужно уточнение", NEEDS_CLARIFICATION)],
+                label="Решение оператора",
+            )
+            labels = gr.Dropdown(choices=list(INTENTS), multiselect=True, label="Подтверждённые интенты")
+            safe_text = gr.Textbox(label="Обезличенный текст для обучения (необязательно)", max_length=MAX_TEXT_CHARS)
+            save = gr.Button("Записать решение")
+            message = gr.Markdown()
+
+            def classify_for_review(text):
+                result = router.classify_text_multi(text, model, top_k=3)
+                classification = result.get("classification") or {}
+                ranked = (classification.get("intent") or {}).get("top_k", [])
+                shown = [option["label"] for option in ranked] or [
+                    item["intent"] for item in classification.get("intents", [])
+                ]
+                preview = "**Подсказки модели** " + ", ".join(shown) if shown else "Модель не предложила маршрут."
+                return result, (result, time.monotonic(), text_id(text)), preview, None, [], "", ""
+
+            def save_review(state, outcome, intents, reviewer_id, deidentified, current_text):
+                if state is None:
+                    return state, "Сначала классифицируйте обращение."
+                result, started, classified_text = state
+                if text_id(current_text) != classified_text:
+                    return None, "Текст изменился. Классифицируйте обращение заново."
+                try:
+                    event = make_triage_feedback_event(
+                        result, outcome, intents or [], reviewer_id=reviewer_id,
+                        deidentified_text=deidentified.strip() if deidentified and deidentified.strip() else None,
+                        review_seconds=time.monotonic() - started,
+                    )
+                    append_feedback(feedback_path, event)
+                except (ValueError, OSError) as exc:
+                    return state, str(exc)
+                return None, "Решение записано."
+
+            review_outputs = [output, review_state, suggestions, decision, labels, safe_text, message]
+            submit.click(classify_for_review, inputs=text, outputs=review_outputs, api_name="classify")
+            text.submit(classify_for_review, inputs=text, outputs=review_outputs, api_visibility="private")
+            text.input(lambda: (None, {}, "", None, [], "", ""), outputs=[review_state, output, suggestions,
+                       decision, labels, safe_text, message], api_visibility="private")
+            save.click(save_review, inputs=[review_state, decision, labels, reviewer, safe_text, text],
+                       outputs=[review_state, message], api_visibility="private", concurrency_limit=1)
     return demo
 
 
@@ -101,6 +161,7 @@ def main(argv=None):
     parser.add_argument("--out", help="CSV output for --batch")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=7860)
+    parser.add_argument("--feedback", type=Path, help="enable local triage mode and save review events to this JSONL file")
     parser.add_argument("--check", action="store_true", help="load the model and classify fixed smoke examples")
     args = parser.parse_args(argv)
     model, metadata = load_classifier(args.models)
@@ -116,7 +177,7 @@ def main(argv=None):
         return
     if args.out:
         parser.error("--out can only be used with --batch")
-    build_ui(model, metadata).launch(server_name=args.host, server_port=args.port, show_error=False)
+    build_ui(model, metadata, args.feedback).launch(server_name=args.host, server_port=args.port, show_error=False)
 
 
 if __name__ == "__main__":

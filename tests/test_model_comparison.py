@@ -124,3 +124,33 @@ def test_frozen_sentence_encoder_can_skip_persistent_vector_cache(monkeypatch):
     assert calls == ["support request"]
 
 
+
+
+def test_training_can_encode_after_serving_cache_was_cleared(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    from support_router import semantic_encoder
+
+    tokenizer = SimpleNamespace(encode=lambda text: text)
+    directory = str(tmp_path.resolve())
+    monkeypatch.setattr(semantic_encoder, "_ENGINES", {directory: (object(), tokenizer)})
+    monkeypatch.setattr(semantic_encoder, "_VECTORS", {directory: {"old": np.ones(384)}})
+    monkeypatch.setattr(semantic_encoder, "_vector", lambda tokens, session: np.ones(384))
+    semantic_encoder.clear_embedding_cache()
+
+    assert semantic_encoder.encode(["new training example"], tmp_path).shape == (1, 384)
+
+
+def test_domain_calibration_cannot_sharpen_original_temperature(monkeypatch):
+    from types import SimpleNamespace
+
+    from support_router import models
+
+    base = SimpleNamespace(classes_=np.array(["a", "b"]), decision_function=lambda texts: np.ones((len(texts), 2)))
+    data = SimpleNamespace(text=np.array(["ticket"]), intent=["a"])
+    bundle = SimpleNamespace(base_model=base, model=models.TemperatureProbabilityModel(base, 0.2),
+                             classes_=base.classes_)
+    monkeypatch.setattr(models, "fit_temperature", lambda *args: 0.05)
+
+    assert models.calibrate_on_domain(bundle, data) == (0.05, 0.2)
+    assert bundle.model.temperature == 0.2

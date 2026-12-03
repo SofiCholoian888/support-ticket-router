@@ -1,0 +1,3933 @@
+{
+  "selected_on_dev_mean_macro_f1": "minilm_external",
+  "policy_targets": {
+    "error": 0.1,
+    "ood": 0.1
+  },
+  "external_hashes": {
+    "test": "38b2f4639fe4177d9e59bdd920f39eff277dd28e7da7ac1ecaacbc5318b50d87",
+    "dev": "63aa81e09067e8813458d9ef6e48b7a60917e92fd1cc6a6814e202d420875df0",
+    "calibration": "d85aee6cfda6ba355f7e49493f2080addfbb87475dbe2a58816f88d3ed534e61",
+    "neurocheckout_transfer": "cca9f659131bc0dc4e14b3923440624ef118f988aaaf8289c47f0d78b8b56fbe",
+    "train": "141396a1088284bee1490d878141216eeaee206a80988c3047b9de7d91b4762c"
+  },
+  "text_label_audit": {
+    "n": 31,
+    "agreements": 31,
+    "sha256": "af499feb4d2bbcd50a19e1736dc39e6e73645f831cf13c9b441a7e84a3f86b05"
+  },
+  "bitext_hashes": {
+    "train": "afca20259836113a0fe5d8dd23f88431db9d880e575e622dc836ba6af1b547c8",
+    "calibration": "cdc9f9f76696b3b7789383e5dacf457c601bc0c419dd774dd1b3d0a430397d8a",
+    "val": "bbcc0a332778f671f61533bbb172b9fc5a341a48a013fc107e59addd14103a86",
+    "test": "542f5ce1c84f4de7eff94a273723297a809409ddcaf194750517a0978c7af45d"
+  },
+  "candidates": {
+    "char_bitext": {
+      "train_rows": 11749,
+      "bitext_temperature": 0.17031486621304878,
+      "domain_temperature": 0.2521561339857178,
+      "unconstrained_domain_temperature": 0.2521561339857178,
+      "abcd_dev": {
+        "n": 54,
+        "exact": 30,
+        "accuracy": 0.5555555555555556,
+        "macro_f1": 0.5346334185848253,
+        "top3": 39,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 4,
+            "exact": 0
+          },
+          "get_refund": {
+            "n": 4,
+            "exact": 3
+          },
+          "payment_issue": {
+            "n": 11,
+            "exact": 1
+          },
+          "recover_password": {
+            "n": 12,
+            "exact": 10
+          },
+          "track_order": {
+            "n": 11,
+            "exact": 11
+          },
+          "track_refund": {
+            "n": 12,
+            "exact": 5
+          }
+        },
+        "label_counts": {
+          "OOD": 93,
+          "track_refund": 12,
+          "recover_password": 12,
+          "track_order": 11,
+          "payment_issue": 11,
+          "AMBIGUOUS": 4,
+          "get_refund": 4,
+          "edit_account": 4
+        }
+      },
+      "authored_dev": {
+        "n": 36,
+        "exact": 13,
+        "accuracy": 0.3611111111111111,
+        "macro_f1": 0.4134680134680135,
+        "top3": 17,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 6,
+            "exact": 2
+          },
+          "delivery_period": {
+            "n": 6,
+            "exact": 2
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 2
+          },
+          "payment_issue": {
+            "n": 6,
+            "exact": 4
+          },
+          "track_order": {
+            "n": 6,
+            "exact": 3
+          },
+          "track_refund": {
+            "n": 6,
+            "exact": 0
+          }
+        },
+        "label_counts": {
+          "payment_issue": 6,
+          "check_payment_methods": 6,
+          "track_refund": 6,
+          "get_refund": 6,
+          "track_order": 6,
+          "delivery_period": 6,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        }
+      },
+      "bitext_validation_f1": 0.9873624469516817,
+      "abcd_test": {
+        "n": 99,
+        "exact": 62,
+        "accuracy": 0.6262626262626263,
+        "macro_f1": 0.6294017094017094,
+        "top3": 74,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 9,
+            "exact": 0
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 6
+          },
+          "payment_issue": {
+            "n": 21,
+            "exact": 4
+          },
+          "recover_password": {
+            "n": 21,
+            "exact": 19
+          },
+          "track_order": {
+            "n": 19,
+            "exact": 18
+          },
+          "track_refund": {
+            "n": 21,
+            "exact": 15
+          }
+        },
+        "label_counts": {
+          "payment_issue": 21,
+          "OOD": 85,
+          "edit_account": 9,
+          "recover_password": 21,
+          "track_order": 19,
+          "AMBIGUOUS": 3,
+          "track_refund": 21,
+          "get_refund": 8
+        }
+      },
+      "authored_test": {
+        "n": 48,
+        "exact": 11,
+        "accuracy": 0.22916666666666666,
+        "macro_f1": 0.27866599631305516,
+        "top3": 19,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 8,
+            "exact": 1
+          },
+          "delivery_period": {
+            "n": 8,
+            "exact": 1
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 1
+          },
+          "payment_issue": {
+            "n": 8,
+            "exact": 3
+          },
+          "track_order": {
+            "n": 8,
+            "exact": 5
+          },
+          "track_refund": {
+            "n": 8,
+            "exact": 0
+          }
+        },
+        "label_counts": {
+          "payment_issue": 8,
+          "check_payment_methods": 8,
+          "track_refund": 8,
+          "get_refund": 8,
+          "track_order": 8,
+          "delivery_period": 8,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        }
+      },
+      "neurocheckout_transfer": {
+        "n": 28,
+        "exact": 8,
+        "accuracy": 0.2857142857142857,
+        "macro_f1": 0.1590909090909091,
+        "top3": 12,
+        "false_splits": 0,
+        "per_intent": {
+          "cancel_order": {
+            "n": 1,
+            "exact": 0
+          },
+          "change_shipping_address": {
+            "n": 1,
+            "exact": 0
+          },
+          "check_refund_policy": {
+            "n": 2,
+            "exact": 0
+          },
+          "complaint": {
+            "n": 6,
+            "exact": 2
+          },
+          "contact_human_agent": {
+            "n": 1,
+            "exact": 0
+          },
+          "delivery_options": {
+            "n": 1,
+            "exact": 0
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 3
+          },
+          "payment_issue": {
+            "n": 1,
+            "exact": 0
+          },
+          "track_order": {
+            "n": 7,
+            "exact": 3
+          },
+          "track_refund": {
+            "n": 2,
+            "exact": 0
+          }
+        },
+        "label_counts": {
+          "complaint": 6,
+          "AMBIGUOUS": 2,
+          "OOD": 20,
+          "payment_issue": 1,
+          "contact_human_agent": 1,
+          "track_order": 7,
+          "change_shipping_address": 1,
+          "check_refund_policy": 2,
+          "delivery_options": 1,
+          "track_refund": 2,
+          "get_refund": 6,
+          "cancel_order": 1
+        }
+      },
+      "abcd_test_calibration": {
+        "n": 99,
+        "intent_log_loss": 1.3478253169074301,
+        "intent_multiclass_brier": 0.43971137827440265,
+        "intent_ece_top_label": 0.08110896186146997,
+        "intent_reliability_bins": [
+          {
+            "low": 0.1,
+            "high": 0.2,
+            "n": 5,
+            "confidence": 0.18044140791697566,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.2,
+            "high": 0.30000000000000004,
+            "n": 14,
+            "confidence": 0.23925162361326674,
+            "accuracy": 0.07142857142857142
+          },
+          {
+            "low": 0.30000000000000004,
+            "high": 0.4,
+            "n": 8,
+            "confidence": 0.3383337021163432,
+            "accuracy": 0.125
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "n": 7,
+            "confidence": 0.4364048596291164,
+            "accuracy": 0.42857142857142855
+          },
+          {
+            "low": 0.5,
+            "high": 0.6000000000000001,
+            "n": 5,
+            "confidence": 0.5433210260030554,
+            "accuracy": 0.4
+          },
+          {
+            "low": 0.6000000000000001,
+            "high": 0.7000000000000001,
+            "n": 9,
+            "confidence": 0.6428504120126529,
+            "accuracy": 0.7777777777777778
+          },
+          {
+            "low": 0.7000000000000001,
+            "high": 0.8,
+            "n": 5,
+            "confidence": 0.7262526300565378,
+            "accuracy": 0.8
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "n": 11,
+            "confidence": 0.8495914459449071,
+            "accuracy": 0.9090909090909091
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "n": 35,
+            "confidence": 0.9696465298984108,
+            "accuracy": 0.9714285714285714
+          }
+        ],
+        "category_log_loss": 0.678720223302043,
+        "category_multiclass_brier": 0.3142470053382628,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      },
+      "transfer_calibration": {
+        "n": 28,
+        "intent_log_loss": 2.563330996190075,
+        "intent_multiclass_brier": 0.8484747570345755,
+        "intent_ece_top_label": 0.2542752705740888,
+        "intent_reliability_bins": [
+          {
+            "low": 0.0,
+            "high": 0.1,
+            "n": 1,
+            "confidence": 0.09905168066942854,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.1,
+            "high": 0.2,
+            "n": 5,
+            "confidence": 0.15714735014584508,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.2,
+            "high": 0.30000000000000004,
+            "n": 9,
+            "confidence": 0.2492620553284603,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.30000000000000004,
+            "high": 0.4,
+            "n": 4,
+            "confidence": 0.34153934574658185,
+            "accuracy": 0.75
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "n": 3,
+            "confidence": 0.48416827912835636,
+            "accuracy": 0.6666666666666666
+          },
+          {
+            "low": 0.5,
+            "high": 0.6000000000000001,
+            "n": 3,
+            "confidence": 0.5243822000634948,
+            "accuracy": 0.6666666666666666
+          },
+          {
+            "low": 0.6000000000000001,
+            "high": 0.7000000000000001,
+            "n": 1,
+            "confidence": 0.6748786378388109,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "n": 2,
+            "confidence": 0.8542454147213794,
+            "accuracy": 0.5
+          }
+        ],
+        "category_log_loss": 1.904945334446069,
+        "category_multiclass_brier": 0.8024684224145403,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      }
+    },
+    "minilm_bitext": {
+      "train_rows": 11749,
+      "bitext_temperature": 0.18798802863811667,
+      "domain_temperature": 0.19700764792115483,
+      "unconstrained_domain_temperature": 0.19700764792115483,
+      "abcd_dev": {
+        "n": 54,
+        "exact": 43,
+        "accuracy": 0.7962962962962963,
+        "macro_f1": 0.8112706007442849,
+        "top3": 50,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 4,
+            "exact": 2
+          },
+          "get_refund": {
+            "n": 4,
+            "exact": 4
+          },
+          "payment_issue": {
+            "n": 11,
+            "exact": 7
+          },
+          "recover_password": {
+            "n": 12,
+            "exact": 12
+          },
+          "track_order": {
+            "n": 11,
+            "exact": 11
+          },
+          "track_refund": {
+            "n": 12,
+            "exact": 7
+          }
+        },
+        "label_counts": {
+          "OOD": 93,
+          "track_refund": 12,
+          "recover_password": 12,
+          "track_order": 11,
+          "payment_issue": 11,
+          "AMBIGUOUS": 4,
+          "get_refund": 4,
+          "edit_account": 4
+        }
+      },
+      "authored_dev": {
+        "n": 36,
+        "exact": 21,
+        "accuracy": 0.5833333333333334,
+        "macro_f1": 0.6528379028379029,
+        "top3": 27,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 6,
+            "exact": 5
+          },
+          "delivery_period": {
+            "n": 6,
+            "exact": 6
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 2
+          },
+          "payment_issue": {
+            "n": 6,
+            "exact": 2
+          },
+          "track_order": {
+            "n": 6,
+            "exact": 5
+          },
+          "track_refund": {
+            "n": 6,
+            "exact": 1
+          }
+        },
+        "label_counts": {
+          "payment_issue": 6,
+          "check_payment_methods": 6,
+          "track_refund": 6,
+          "get_refund": 6,
+          "track_order": 6,
+          "delivery_period": 6,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        }
+      },
+      "bitext_validation_f1": 0.9877305013578491,
+      "abcd_test": {
+        "n": 99,
+        "exact": 81,
+        "accuracy": 0.8181818181818182,
+        "macro_f1": 0.8732039732039732,
+        "top3": 95,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 9,
+            "exact": 5
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 7
+          },
+          "payment_issue": {
+            "n": 21,
+            "exact": 14
+          },
+          "recover_password": {
+            "n": 21,
+            "exact": 20
+          },
+          "track_order": {
+            "n": 19,
+            "exact": 19
+          },
+          "track_refund": {
+            "n": 21,
+            "exact": 16
+          }
+        },
+        "label_counts": {
+          "payment_issue": 21,
+          "OOD": 85,
+          "edit_account": 9,
+          "recover_password": 21,
+          "track_order": 19,
+          "AMBIGUOUS": 3,
+          "track_refund": 21,
+          "get_refund": 8
+        }
+      },
+      "authored_test": {
+        "n": 48,
+        "exact": 25,
+        "accuracy": 0.5208333333333334,
+        "macro_f1": 0.5925569800569801,
+        "top3": 36,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 8,
+            "exact": 5
+          },
+          "delivery_period": {
+            "n": 8,
+            "exact": 7
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 1
+          },
+          "payment_issue": {
+            "n": 8,
+            "exact": 5
+          },
+          "track_order": {
+            "n": 8,
+            "exact": 6
+          },
+          "track_refund": {
+            "n": 8,
+            "exact": 1
+          }
+        },
+        "label_counts": {
+          "payment_issue": 8,
+          "check_payment_methods": 8,
+          "track_refund": 8,
+          "get_refund": 8,
+          "track_order": 8,
+          "delivery_period": 8,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        }
+      },
+      "neurocheckout_transfer": {
+        "n": 28,
+        "exact": 10,
+        "accuracy": 0.35714285714285715,
+        "macro_f1": 0.2735714285714286,
+        "top3": 19,
+        "false_splits": 0,
+        "per_intent": {
+          "cancel_order": {
+            "n": 1,
+            "exact": 1
+          },
+          "change_shipping_address": {
+            "n": 1,
+            "exact": 1
+          },
+          "check_refund_policy": {
+            "n": 2,
+            "exact": 0
+          },
+          "complaint": {
+            "n": 6,
+            "exact": 2
+          },
+          "contact_human_agent": {
+            "n": 1,
+            "exact": 0
+          },
+          "delivery_options": {
+            "n": 1,
+            "exact": 0
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 4
+          },
+          "payment_issue": {
+            "n": 1,
+            "exact": 1
+          },
+          "track_order": {
+            "n": 7,
+            "exact": 1
+          },
+          "track_refund": {
+            "n": 2,
+            "exact": 0
+          }
+        },
+        "label_counts": {
+          "complaint": 6,
+          "AMBIGUOUS": 2,
+          "OOD": 20,
+          "payment_issue": 1,
+          "contact_human_agent": 1,
+          "track_order": 7,
+          "change_shipping_address": 1,
+          "check_refund_policy": 2,
+          "delivery_options": 1,
+          "track_refund": 2,
+          "get_refund": 6,
+          "cancel_order": 1
+        }
+      },
+      "abcd_test_calibration": {
+        "n": 99,
+        "intent_log_loss": 0.50822670795121,
+        "intent_multiclass_brier": 0.240969077184328,
+        "intent_ece_top_label": 0.057249785053231105,
+        "intent_reliability_bins": [
+          {
+            "low": 0.2,
+            "high": 0.30000000000000004,
+            "n": 4,
+            "confidence": 0.27390756907599406,
+            "accuracy": 0.25
+          },
+          {
+            "low": 0.30000000000000004,
+            "high": 0.4,
+            "n": 8,
+            "confidence": 0.33639625328862355,
+            "accuracy": 0.25
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "n": 6,
+            "confidence": 0.443154658835077,
+            "accuracy": 0.6666666666666666
+          },
+          {
+            "low": 0.5,
+            "high": 0.6000000000000001,
+            "n": 8,
+            "confidence": 0.5417313584202426,
+            "accuracy": 0.625
+          },
+          {
+            "low": 0.6000000000000001,
+            "high": 0.7000000000000001,
+            "n": 7,
+            "confidence": 0.6563728396266135,
+            "accuracy": 0.7142857142857143
+          },
+          {
+            "low": 0.7000000000000001,
+            "high": 0.8,
+            "n": 7,
+            "confidence": 0.7729340081234756,
+            "accuracy": 1.0
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "n": 4,
+            "confidence": 0.8490693594174945,
+            "accuracy": 0.75
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "n": 55,
+            "confidence": 0.9905923224474539,
+            "accuracy": 0.9818181818181818
+          }
+        ],
+        "category_log_loss": 0.3180996526967762,
+        "category_multiclass_brier": 0.1679549350835995,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      },
+      "transfer_calibration": {
+        "n": 28,
+        "intent_log_loss": 2.669642864040944,
+        "intent_multiclass_brier": 0.9123508573808946,
+        "intent_ece_top_label": 0.3314511636503357,
+        "intent_reliability_bins": [
+          {
+            "low": 0.2,
+            "high": 0.30000000000000004,
+            "n": 4,
+            "confidence": 0.27910343591793213,
+            "accuracy": 0.25
+          },
+          {
+            "low": 0.30000000000000004,
+            "high": 0.4,
+            "n": 2,
+            "confidence": 0.36057766842619865,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "n": 4,
+            "confidence": 0.4531330836975921,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.5,
+            "high": 0.6000000000000001,
+            "n": 3,
+            "confidence": 0.546962258792947,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.6000000000000001,
+            "high": 0.7000000000000001,
+            "n": 1,
+            "confidence": 0.6394033202287257,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.7000000000000001,
+            "high": 0.8,
+            "n": 5,
+            "confidence": 0.7307244501407797,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "n": 9,
+            "confidence": 0.9737771292076636,
+            "accuracy": 0.6666666666666666
+          }
+        ],
+        "category_log_loss": 1.7240041361031206,
+        "category_multiclass_brier": 0.7387952454756285,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      }
+    },
+    "minilm_authored": {
+      "train_rows": 11821,
+      "bitext_temperature": 0.1929168015885149,
+      "domain_temperature": 0.1929168015885149,
+      "unconstrained_domain_temperature": 0.17782053850697047,
+      "abcd_dev": {
+        "n": 54,
+        "exact": 44,
+        "accuracy": 0.8148148148148148,
+        "macro_f1": 0.8217969165337586,
+        "top3": 54,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 4,
+            "exact": 2
+          },
+          "get_refund": {
+            "n": 4,
+            "exact": 4
+          },
+          "payment_issue": {
+            "n": 11,
+            "exact": 8
+          },
+          "recover_password": {
+            "n": 12,
+            "exact": 12
+          },
+          "track_order": {
+            "n": 11,
+            "exact": 11
+          },
+          "track_refund": {
+            "n": 12,
+            "exact": 7
+          }
+        },
+        "label_counts": {
+          "OOD": 93,
+          "track_refund": 12,
+          "recover_password": 12,
+          "track_order": 11,
+          "payment_issue": 11,
+          "AMBIGUOUS": 4,
+          "get_refund": 4,
+          "edit_account": 4
+        }
+      },
+      "authored_dev": {
+        "n": 36,
+        "exact": 26,
+        "accuracy": 0.7222222222222222,
+        "macro_f1": 0.7664724164724165,
+        "top3": 32,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 6,
+            "exact": 6
+          },
+          "delivery_period": {
+            "n": 6,
+            "exact": 6
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 4
+          },
+          "payment_issue": {
+            "n": 6,
+            "exact": 2
+          },
+          "track_order": {
+            "n": 6,
+            "exact": 5
+          },
+          "track_refund": {
+            "n": 6,
+            "exact": 3
+          }
+        },
+        "label_counts": {
+          "payment_issue": 6,
+          "check_payment_methods": 6,
+          "track_refund": 6,
+          "get_refund": 6,
+          "track_order": 6,
+          "delivery_period": 6,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        }
+      },
+      "bitext_validation_f1": 0.9877305013578491,
+      "abcd_test": {
+        "n": 99,
+        "exact": 88,
+        "accuracy": 0.8888888888888888,
+        "macro_f1": 0.9135667441640409,
+        "top3": 97,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 9,
+            "exact": 6
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 8
+          },
+          "payment_issue": {
+            "n": 21,
+            "exact": 16
+          },
+          "recover_password": {
+            "n": 21,
+            "exact": 20
+          },
+          "track_order": {
+            "n": 19,
+            "exact": 18
+          },
+          "track_refund": {
+            "n": 21,
+            "exact": 20
+          }
+        },
+        "label_counts": {
+          "payment_issue": 21,
+          "OOD": 85,
+          "edit_account": 9,
+          "recover_password": 21,
+          "track_order": 19,
+          "AMBIGUOUS": 3,
+          "track_refund": 21,
+          "get_refund": 8
+        }
+      },
+      "authored_test": {
+        "n": 48,
+        "exact": 37,
+        "accuracy": 0.7708333333333334,
+        "macro_f1": 0.818202793938088,
+        "top3": 44,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 8,
+            "exact": 7
+          },
+          "delivery_period": {
+            "n": 8,
+            "exact": 8
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 5
+          },
+          "payment_issue": {
+            "n": 8,
+            "exact": 5
+          },
+          "track_order": {
+            "n": 8,
+            "exact": 6
+          },
+          "track_refund": {
+            "n": 8,
+            "exact": 6
+          }
+        },
+        "label_counts": {
+          "payment_issue": 8,
+          "check_payment_methods": 8,
+          "track_refund": 8,
+          "get_refund": 8,
+          "track_order": 8,
+          "delivery_period": 8,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        }
+      },
+      "neurocheckout_transfer": {
+        "n": 28,
+        "exact": 12,
+        "accuracy": 0.42857142857142855,
+        "macro_f1": 0.3354901960784314,
+        "top3": 21,
+        "false_splits": 0,
+        "per_intent": {
+          "cancel_order": {
+            "n": 1,
+            "exact": 1
+          },
+          "change_shipping_address": {
+            "n": 1,
+            "exact": 1
+          },
+          "check_refund_policy": {
+            "n": 2,
+            "exact": 0
+          },
+          "complaint": {
+            "n": 6,
+            "exact": 2
+          },
+          "contact_human_agent": {
+            "n": 1,
+            "exact": 0
+          },
+          "delivery_options": {
+            "n": 1,
+            "exact": 0
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 5
+          },
+          "payment_issue": {
+            "n": 1,
+            "exact": 0
+          },
+          "track_order": {
+            "n": 7,
+            "exact": 3
+          },
+          "track_refund": {
+            "n": 2,
+            "exact": 0
+          }
+        },
+        "label_counts": {
+          "complaint": 6,
+          "AMBIGUOUS": 2,
+          "OOD": 20,
+          "payment_issue": 1,
+          "contact_human_agent": 1,
+          "track_order": 7,
+          "change_shipping_address": 1,
+          "check_refund_policy": 2,
+          "delivery_options": 1,
+          "track_refund": 2,
+          "get_refund": 6,
+          "cancel_order": 1
+        }
+      },
+      "abcd_test_calibration": {
+        "n": 99,
+        "intent_log_loss": 0.3588654258161284,
+        "intent_multiclass_brier": 0.17455626255416556,
+        "intent_ece_top_label": 0.0586161105308044,
+        "intent_reliability_bins": [
+          {
+            "low": 0.2,
+            "high": 0.30000000000000004,
+            "n": 2,
+            "confidence": 0.24158949725968173,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.30000000000000004,
+            "high": 0.4,
+            "n": 5,
+            "confidence": 0.3507108744835813,
+            "accuracy": 0.4
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "n": 4,
+            "confidence": 0.44063506809948816,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.5,
+            "high": 0.6000000000000001,
+            "n": 8,
+            "confidence": 0.5389360870231653,
+            "accuracy": 0.875
+          },
+          {
+            "low": 0.6000000000000001,
+            "high": 0.7000000000000001,
+            "n": 6,
+            "confidence": 0.6371143629688311,
+            "accuracy": 0.6666666666666666
+          },
+          {
+            "low": 0.7000000000000001,
+            "high": 0.8,
+            "n": 8,
+            "confidence": 0.7608232219774227,
+            "accuracy": 0.875
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "n": 4,
+            "confidence": 0.8592814255154693,
+            "accuracy": 0.75
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "n": 62,
+            "confidence": 0.9905499430703117,
+            "accuracy": 1.0
+          }
+        ],
+        "category_log_loss": 0.23907472517010722,
+        "category_multiclass_brier": 0.13083580250197976,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      },
+      "transfer_calibration": {
+        "n": 28,
+        "intent_log_loss": 2.4456137390296244,
+        "intent_multiclass_brier": 0.8595175769575595,
+        "intent_ece_top_label": 0.38596686123995816,
+        "intent_reliability_bins": [
+          {
+            "low": 0.2,
+            "high": 0.30000000000000004,
+            "n": 1,
+            "confidence": 0.2636199661912934,
+            "accuracy": 1.0
+          },
+          {
+            "low": 0.30000000000000004,
+            "high": 0.4,
+            "n": 2,
+            "confidence": 0.34534261021098045,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "n": 1,
+            "confidence": 0.4627821022266047,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.5,
+            "high": 0.6000000000000001,
+            "n": 5,
+            "confidence": 0.5515939008777554,
+            "accuracy": 0.2
+          },
+          {
+            "low": 0.6000000000000001,
+            "high": 0.7000000000000001,
+            "n": 3,
+            "confidence": 0.6632099981616587,
+            "accuracy": 0.6666666666666666
+          },
+          {
+            "low": 0.7000000000000001,
+            "high": 0.8,
+            "n": 4,
+            "confidence": 0.7312308367866602,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "n": 1,
+            "confidence": 0.8203014514836298,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "n": 11,
+            "confidence": 0.9804573536883097,
+            "accuracy": 0.6363636363636364
+          }
+        ],
+        "category_log_loss": 1.4560878973093876,
+        "category_multiclass_brier": 0.6528239683059469,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      }
+    },
+    "char_external": {
+      "train_rows": 12731,
+      "bitext_temperature": 0.17734201385847906,
+      "domain_temperature": 0.17734201385847906,
+      "unconstrained_domain_temperature": 0.050000007239170974,
+      "abcd_dev": {
+        "n": 54,
+        "exact": 53,
+        "accuracy": 0.9814814814814815,
+        "macro_f1": 0.9742351046698873,
+        "top3": 54,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 4,
+            "exact": 4
+          },
+          "get_refund": {
+            "n": 4,
+            "exact": 4
+          },
+          "payment_issue": {
+            "n": 11,
+            "exact": 11
+          },
+          "recover_password": {
+            "n": 12,
+            "exact": 12
+          },
+          "track_order": {
+            "n": 11,
+            "exact": 11
+          },
+          "track_refund": {
+            "n": 12,
+            "exact": 11
+          }
+        },
+        "label_counts": {
+          "OOD": 93,
+          "track_refund": 12,
+          "recover_password": 12,
+          "track_order": 11,
+          "payment_issue": 11,
+          "AMBIGUOUS": 4,
+          "get_refund": 4,
+          "edit_account": 4
+        }
+      },
+      "authored_dev": {
+        "n": 36,
+        "exact": 24,
+        "accuracy": 0.6666666666666666,
+        "macro_f1": 0.671062271062271,
+        "top3": 31,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 6,
+            "exact": 5
+          },
+          "delivery_period": {
+            "n": 6,
+            "exact": 6
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 3
+          },
+          "payment_issue": {
+            "n": 6,
+            "exact": 2
+          },
+          "track_order": {
+            "n": 6,
+            "exact": 4
+          },
+          "track_refund": {
+            "n": 6,
+            "exact": 4
+          }
+        },
+        "label_counts": {
+          "payment_issue": 6,
+          "check_payment_methods": 6,
+          "track_refund": 6,
+          "get_refund": 6,
+          "track_order": 6,
+          "delivery_period": 6,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        }
+      },
+      "bitext_validation_f1": 0.9883419700179525,
+      "abcd_test": {
+        "n": 99,
+        "exact": 99,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "top3": 99,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 9,
+            "exact": 9
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 8
+          },
+          "payment_issue": {
+            "n": 21,
+            "exact": 21
+          },
+          "recover_password": {
+            "n": 21,
+            "exact": 21
+          },
+          "track_order": {
+            "n": 19,
+            "exact": 19
+          },
+          "track_refund": {
+            "n": 21,
+            "exact": 21
+          }
+        },
+        "label_counts": {
+          "payment_issue": 21,
+          "OOD": 85,
+          "edit_account": 9,
+          "recover_password": 21,
+          "track_order": 19,
+          "AMBIGUOUS": 3,
+          "track_refund": 21,
+          "get_refund": 8
+        }
+      },
+      "authored_test": {
+        "n": 48,
+        "exact": 33,
+        "accuracy": 0.6875,
+        "macro_f1": 0.7011626445449974,
+        "top3": 41,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 8,
+            "exact": 5
+          },
+          "delivery_period": {
+            "n": 8,
+            "exact": 7
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 5
+          },
+          "payment_issue": {
+            "n": 8,
+            "exact": 4
+          },
+          "track_order": {
+            "n": 8,
+            "exact": 6
+          },
+          "track_refund": {
+            "n": 8,
+            "exact": 6
+          }
+        },
+        "label_counts": {
+          "payment_issue": 8,
+          "check_payment_methods": 8,
+          "track_refund": 8,
+          "get_refund": 8,
+          "track_order": 8,
+          "delivery_period": 8,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        }
+      },
+      "neurocheckout_transfer": {
+        "n": 28,
+        "exact": 12,
+        "accuracy": 0.42857142857142855,
+        "macro_f1": 0.22194444444444444,
+        "top3": 17,
+        "false_splits": 0,
+        "per_intent": {
+          "cancel_order": {
+            "n": 1,
+            "exact": 0
+          },
+          "change_shipping_address": {
+            "n": 1,
+            "exact": 0
+          },
+          "check_refund_policy": {
+            "n": 2,
+            "exact": 0
+          },
+          "complaint": {
+            "n": 6,
+            "exact": 2
+          },
+          "contact_human_agent": {
+            "n": 1,
+            "exact": 0
+          },
+          "delivery_options": {
+            "n": 1,
+            "exact": 0
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 1
+          },
+          "payment_issue": {
+            "n": 1,
+            "exact": 1
+          },
+          "track_order": {
+            "n": 7,
+            "exact": 7
+          },
+          "track_refund": {
+            "n": 2,
+            "exact": 1
+          }
+        },
+        "label_counts": {
+          "complaint": 6,
+          "AMBIGUOUS": 2,
+          "OOD": 20,
+          "payment_issue": 1,
+          "contact_human_agent": 1,
+          "track_order": 7,
+          "change_shipping_address": 1,
+          "check_refund_policy": 2,
+          "delivery_options": 1,
+          "track_refund": 2,
+          "get_refund": 6,
+          "cancel_order": 1
+        }
+      },
+      "abcd_test_calibration": {
+        "n": 99,
+        "intent_log_loss": 0.013224965522558637,
+        "intent_multiclass_brier": 0.004352944351431657,
+        "intent_ece_top_label": 0.010178943788125663,
+        "intent_reliability_bins": [
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "n": 1,
+            "confidence": 0.43101823081272733,
+            "accuracy": 1.0
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "n": 2,
+            "confidence": 0.8461918301821453,
+            "accuracy": 1.0
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "n": 96,
+            "confidence": 0.9986341945187348,
+            "accuracy": 1.0
+          }
+        ],
+        "category_log_loss": 0.009132553343853692,
+        "category_multiclass_brier": 0.0033136386193735926,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      },
+      "transfer_calibration": {
+        "n": 28,
+        "intent_log_loss": 2.404185599676893,
+        "intent_multiclass_brier": 0.7745580692803306,
+        "intent_ece_top_label": 0.27088226931565423,
+        "intent_reliability_bins": [
+          {
+            "low": 0.2,
+            "high": 0.30000000000000004,
+            "n": 5,
+            "confidence": 0.2587387142048656,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.30000000000000004,
+            "high": 0.4,
+            "n": 3,
+            "confidence": 0.37406461269299457,
+            "accuracy": 0.6666666666666666
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "n": 3,
+            "confidence": 0.44913966057717486,
+            "accuracy": 0.3333333333333333
+          },
+          {
+            "low": 0.5,
+            "high": 0.6000000000000001,
+            "n": 4,
+            "confidence": 0.5424462100001547,
+            "accuracy": 0.25
+          },
+          {
+            "low": 0.7000000000000001,
+            "high": 0.8,
+            "n": 4,
+            "confidence": 0.7704190621738098,
+            "accuracy": 0.25
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "n": 1,
+            "confidence": 0.8916518629904766,
+            "accuracy": 1.0
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "n": 8,
+            "confidence": 0.9632469500570084,
+            "accuracy": 0.75
+          }
+        ],
+        "category_log_loss": 1.2792916164584476,
+        "category_multiclass_brier": 0.5218620234040412,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      }
+    },
+    "minilm_abcd": {
+      "train_rows": 12672,
+      "bitext_temperature": 0.1978044647512823,
+      "domain_temperature": 0.1978044647512823,
+      "unconstrained_domain_temperature": 0.05000000541833904,
+      "abcd_dev": {
+        "n": 54,
+        "exact": 53,
+        "accuracy": 0.9814814814814815,
+        "macro_f1": 0.9742351046698873,
+        "top3": 54,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 4,
+            "exact": 4
+          },
+          "get_refund": {
+            "n": 4,
+            "exact": 4
+          },
+          "payment_issue": {
+            "n": 11,
+            "exact": 11
+          },
+          "recover_password": {
+            "n": 12,
+            "exact": 12
+          },
+          "track_order": {
+            "n": 11,
+            "exact": 11
+          },
+          "track_refund": {
+            "n": 12,
+            "exact": 11
+          }
+        },
+        "label_counts": {
+          "OOD": 93,
+          "track_refund": 12,
+          "recover_password": 12,
+          "track_order": 11,
+          "payment_issue": 11,
+          "AMBIGUOUS": 4,
+          "get_refund": 4,
+          "edit_account": 4
+        }
+      },
+      "authored_dev": {
+        "n": 36,
+        "exact": 27,
+        "accuracy": 0.75,
+        "macro_f1": 0.7832611832611832,
+        "top3": 33,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 6,
+            "exact": 6
+          },
+          "delivery_period": {
+            "n": 6,
+            "exact": 6
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 3
+          },
+          "payment_issue": {
+            "n": 6,
+            "exact": 2
+          },
+          "track_order": {
+            "n": 6,
+            "exact": 5
+          },
+          "track_refund": {
+            "n": 6,
+            "exact": 5
+          }
+        },
+        "label_counts": {
+          "payment_issue": 6,
+          "check_payment_methods": 6,
+          "track_refund": 6,
+          "get_refund": 6,
+          "track_order": 6,
+          "delivery_period": 6,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        }
+      },
+      "bitext_validation_f1": 0.9850022062552769,
+      "abcd_test": {
+        "n": 99,
+        "exact": 99,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "top3": 99,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 9,
+            "exact": 9
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 8
+          },
+          "payment_issue": {
+            "n": 21,
+            "exact": 21
+          },
+          "recover_password": {
+            "n": 21,
+            "exact": 21
+          },
+          "track_order": {
+            "n": 19,
+            "exact": 19
+          },
+          "track_refund": {
+            "n": 21,
+            "exact": 21
+          }
+        },
+        "label_counts": {
+          "payment_issue": 21,
+          "OOD": 85,
+          "edit_account": 9,
+          "recover_password": 21,
+          "track_order": 19,
+          "AMBIGUOUS": 3,
+          "track_refund": 21,
+          "get_refund": 8
+        }
+      },
+      "authored_test": {
+        "n": 48,
+        "exact": 37,
+        "accuracy": 0.7708333333333334,
+        "macro_f1": 0.8096243625655389,
+        "top3": 44,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 8,
+            "exact": 7
+          },
+          "delivery_period": {
+            "n": 8,
+            "exact": 8
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 5
+          },
+          "payment_issue": {
+            "n": 8,
+            "exact": 5
+          },
+          "track_order": {
+            "n": 8,
+            "exact": 6
+          },
+          "track_refund": {
+            "n": 8,
+            "exact": 6
+          }
+        },
+        "label_counts": {
+          "payment_issue": 8,
+          "check_payment_methods": 8,
+          "track_refund": 8,
+          "get_refund": 8,
+          "track_order": 8,
+          "delivery_period": 8,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        }
+      },
+      "neurocheckout_transfer": {
+        "n": 28,
+        "exact": 16,
+        "accuracy": 0.5714285714285714,
+        "macro_f1": 0.4205128205128205,
+        "top3": 22,
+        "false_splits": 0,
+        "per_intent": {
+          "cancel_order": {
+            "n": 1,
+            "exact": 1
+          },
+          "change_shipping_address": {
+            "n": 1,
+            "exact": 1
+          },
+          "check_refund_policy": {
+            "n": 2,
+            "exact": 0
+          },
+          "complaint": {
+            "n": 6,
+            "exact": 2
+          },
+          "contact_human_agent": {
+            "n": 1,
+            "exact": 0
+          },
+          "delivery_options": {
+            "n": 1,
+            "exact": 0
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 4
+          },
+          "payment_issue": {
+            "n": 1,
+            "exact": 1
+          },
+          "track_order": {
+            "n": 7,
+            "exact": 6
+          },
+          "track_refund": {
+            "n": 2,
+            "exact": 1
+          }
+        },
+        "label_counts": {
+          "complaint": 6,
+          "AMBIGUOUS": 2,
+          "OOD": 20,
+          "payment_issue": 1,
+          "contact_human_agent": 1,
+          "track_order": 7,
+          "change_shipping_address": 1,
+          "check_refund_policy": 2,
+          "delivery_options": 1,
+          "track_refund": 2,
+          "get_refund": 6,
+          "cancel_order": 1
+        }
+      },
+      "abcd_test_calibration": {
+        "n": 99,
+        "intent_log_loss": 0.00511305677443639,
+        "intent_multiclass_brier": 0.0009519540716525103,
+        "intent_ece_top_label": 0.004775631600456798,
+        "intent_reliability_bins": [
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "n": 3,
+            "confidence": 0.8655251969996334,
+            "accuracy": 1.0
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "n": 96,
+            "confidence": 0.9992774675057904,
+            "accuracy": 1.0
+          }
+        ],
+        "category_log_loss": 0.004150460970380853,
+        "category_multiclass_brier": 0.0008267865182783862,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      },
+      "transfer_calibration": {
+        "n": 28,
+        "intent_log_loss": 1.851248818085415,
+        "intent_multiclass_brier": 0.6284348165993442,
+        "intent_ece_top_label": 0.2507285483559713,
+        "intent_reliability_bins": [
+          {
+            "low": 0.2,
+            "high": 0.30000000000000004,
+            "n": 2,
+            "confidence": 0.2430278429630741,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.30000000000000004,
+            "high": 0.4,
+            "n": 2,
+            "confidence": 0.33501053491310573,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "n": 2,
+            "confidence": 0.4272139732598536,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.5,
+            "high": 0.6000000000000001,
+            "n": 2,
+            "confidence": 0.5345314643924156,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.6000000000000001,
+            "high": 0.7000000000000001,
+            "n": 2,
+            "confidence": 0.6479624444703664,
+            "accuracy": 1.0
+          },
+          {
+            "low": 0.7000000000000001,
+            "high": 0.8,
+            "n": 2,
+            "confidence": 0.7642755556390859,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "n": 4,
+            "confidence": 0.845249519753012,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "n": 12,
+            "confidence": 0.9722707967677695,
+            "accuracy": 0.75
+          }
+        ],
+        "category_log_loss": 1.0597749787377588,
+        "category_multiclass_brier": 0.4616931382499324,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      }
+    },
+    "minilm_external": {
+      "train_rows": 12731,
+      "bitext_temperature": 0.20097785828296172,
+      "domain_temperature": 0.20097785828296172,
+      "unconstrained_domain_temperature": 0.050000004475738984,
+      "abcd_dev": {
+        "n": 54,
+        "exact": 53,
+        "accuracy": 0.9814814814814815,
+        "macro_f1": 0.9742351046698873,
+        "top3": 54,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 4,
+            "exact": 4
+          },
+          "get_refund": {
+            "n": 4,
+            "exact": 4
+          },
+          "payment_issue": {
+            "n": 11,
+            "exact": 11
+          },
+          "recover_password": {
+            "n": 12,
+            "exact": 12
+          },
+          "track_order": {
+            "n": 11,
+            "exact": 11
+          },
+          "track_refund": {
+            "n": 12,
+            "exact": 11
+          }
+        },
+        "label_counts": {
+          "OOD": 93,
+          "track_refund": 12,
+          "recover_password": 12,
+          "track_order": 11,
+          "payment_issue": 11,
+          "AMBIGUOUS": 4,
+          "get_refund": 4,
+          "edit_account": 4
+        }
+      },
+      "authored_dev": {
+        "n": 36,
+        "exact": 27,
+        "accuracy": 0.75,
+        "macro_f1": 0.7851592851592851,
+        "top3": 32,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 6,
+            "exact": 6
+          },
+          "delivery_period": {
+            "n": 6,
+            "exact": 6
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 3
+          },
+          "payment_issue": {
+            "n": 6,
+            "exact": 3
+          },
+          "track_order": {
+            "n": 6,
+            "exact": 5
+          },
+          "track_refund": {
+            "n": 6,
+            "exact": 4
+          }
+        },
+        "label_counts": {
+          "payment_issue": 6,
+          "check_payment_methods": 6,
+          "track_refund": 6,
+          "get_refund": 6,
+          "track_order": 6,
+          "delivery_period": 6,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        }
+      },
+      "bitext_validation_f1": 0.9850022062552769,
+      "abcd_test": {
+        "n": 99,
+        "exact": 99,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "top3": 99,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 9,
+            "exact": 9
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 8
+          },
+          "payment_issue": {
+            "n": 21,
+            "exact": 21
+          },
+          "recover_password": {
+            "n": 21,
+            "exact": 21
+          },
+          "track_order": {
+            "n": 19,
+            "exact": 19
+          },
+          "track_refund": {
+            "n": 21,
+            "exact": 21
+          }
+        },
+        "label_counts": {
+          "payment_issue": 21,
+          "OOD": 85,
+          "edit_account": 9,
+          "recover_password": 21,
+          "track_order": 19,
+          "AMBIGUOUS": 3,
+          "track_refund": 21,
+          "get_refund": 8
+        }
+      },
+      "authored_test": {
+        "n": 48,
+        "exact": 37,
+        "accuracy": 0.7708333333333334,
+        "macro_f1": 0.8096243625655389,
+        "top3": 43,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 8,
+            "exact": 7
+          },
+          "delivery_period": {
+            "n": 8,
+            "exact": 8
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 5
+          },
+          "payment_issue": {
+            "n": 8,
+            "exact": 5
+          },
+          "track_order": {
+            "n": 8,
+            "exact": 6
+          },
+          "track_refund": {
+            "n": 8,
+            "exact": 6
+          }
+        },
+        "label_counts": {
+          "payment_issue": 8,
+          "check_payment_methods": 8,
+          "track_refund": 8,
+          "get_refund": 8,
+          "track_order": 8,
+          "delivery_period": 8,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        }
+      },
+      "neurocheckout_transfer": {
+        "n": 28,
+        "exact": 14,
+        "accuracy": 0.5,
+        "macro_f1": 0.3965367965367966,
+        "top3": 22,
+        "false_splits": 0,
+        "per_intent": {
+          "cancel_order": {
+            "n": 1,
+            "exact": 1
+          },
+          "change_shipping_address": {
+            "n": 1,
+            "exact": 1
+          },
+          "check_refund_policy": {
+            "n": 2,
+            "exact": 0
+          },
+          "complaint": {
+            "n": 6,
+            "exact": 2
+          },
+          "contact_human_agent": {
+            "n": 1,
+            "exact": 0
+          },
+          "delivery_options": {
+            "n": 1,
+            "exact": 0
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 4
+          },
+          "payment_issue": {
+            "n": 1,
+            "exact": 1
+          },
+          "track_order": {
+            "n": 7,
+            "exact": 4
+          },
+          "track_refund": {
+            "n": 2,
+            "exact": 1
+          }
+        },
+        "label_counts": {
+          "complaint": 6,
+          "AMBIGUOUS": 2,
+          "OOD": 20,
+          "payment_issue": 1,
+          "contact_human_agent": 1,
+          "track_order": 7,
+          "change_shipping_address": 1,
+          "check_refund_policy": 2,
+          "delivery_options": 1,
+          "track_refund": 2,
+          "get_refund": 6,
+          "cancel_order": 1
+        }
+      },
+      "abcd_test_calibration": {
+        "n": 99,
+        "intent_log_loss": 0.004280196496968535,
+        "intent_multiclass_brier": 0.0007327324469891682,
+        "intent_ece_top_label": 0.004035963232520384,
+        "intent_reliability_bins": [
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "n": 1,
+            "confidence": 0.8186504978931511,
+            "accuracy": 1.0
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "n": 98,
+            "confidence": 0.9977733585927279,
+            "accuracy": 1.0
+          }
+        ],
+        "category_log_loss": 0.003592637489473184,
+        "category_multiclass_brier": 0.0006821895999639472,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      },
+      "transfer_calibration": {
+        "n": 28,
+        "intent_log_loss": 1.9003556783646256,
+        "intent_multiclass_brier": 0.6735293260289924,
+        "intent_ece_top_label": 0.26209198364141645,
+        "intent_reliability_bins": [
+          {
+            "low": 0.30000000000000004,
+            "high": 0.4,
+            "n": 7,
+            "confidence": 0.3417015391218382,
+            "accuracy": 0.14285714285714285
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "n": 1,
+            "confidence": 0.4285113614629217,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.5,
+            "high": 0.6000000000000001,
+            "n": 1,
+            "confidence": 0.5960571618643354,
+            "accuracy": 1.0
+          },
+          {
+            "low": 0.6000000000000001,
+            "high": 0.7000000000000001,
+            "n": 2,
+            "confidence": 0.6327376154383632,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.7000000000000001,
+            "high": 0.8,
+            "n": 1,
+            "confidence": 0.7764753864187897,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "n": 4,
+            "confidence": 0.8592289385685403,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "n": 12,
+            "confidence": 0.9696120164115442,
+            "accuracy": 0.75
+          }
+        ],
+        "category_log_loss": 1.0981033294609026,
+        "category_multiclass_brier": 0.5137833356123649,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      },
+      "transfer_calibration_unconstrained": {
+        "n": 28,
+        "intent_log_loss": 6.004681609492588,
+        "intent_multiclass_brier": 0.8821577171447453,
+        "intent_ece_top_label": 0.43132535406110567,
+        "intent_reliability_bins": [
+          {
+            "low": 0.5,
+            "high": 0.6000000000000001,
+            "n": 1,
+            "confidence": 0.5529457279690739,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.7000000000000001,
+            "high": 0.8,
+            "n": 2,
+            "confidence": 0.7692388888768493,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "n": 6,
+            "confidence": 0.8387566022214248,
+            "accuracy": 0.16666666666666666
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "n": 19,
+            "confidence": 0.9975340418241915,
+            "accuracy": 0.631578947368421
+          }
+        ],
+        "category_log_loss": 3.1443391696890473,
+        "category_multiclass_brier": 0.6886821583843509,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      },
+      "multi": {
+        "boundary_exact": 10,
+        "single_request_over_split": 0,
+        "automatic": {
+          "n": 12,
+          "exact": 9,
+          "exact_match": 0.75,
+          "intent_micro_precision": 0.8421052631578947,
+          "intent_micro_recall": 0.8
+        },
+        "reference": {
+          "n": 12,
+          "exact": 9,
+          "exact_match": 0.75,
+          "intent_micro_precision": 0.8,
+          "intent_micro_recall": 0.8
+        },
+        "cases": [
+          {
+            "text": "Please cancel my order. Send me an invoice.",
+            "clauses": [
+              "Please cancel my order.",
+              "Send me an invoice."
+            ],
+            "intents": [
+              "cancel_order",
+              "get_invoice"
+            ],
+            "automatic_fragments": [
+              "Please cancel my order.",
+              "Send me an invoice."
+            ],
+            "boundary_exact": true,
+            "automatic_intents": [
+              "cancel_order",
+              "get_invoice"
+            ],
+            "reference_fragment_intents": [
+              "cancel_order",
+              "get_invoice"
+            ]
+          },
+          {
+            "text": "Where is my suitcase? Could you also update my shipping address?",
+            "clauses": [
+              "Where is my suitcase?",
+              "Could you also update my shipping address?"
+            ],
+            "intents": [
+              "track_order",
+              "change_shipping_address"
+            ],
+            "automatic_fragments": [
+              "Where is my suitcase?",
+              "Could you also update my shipping address?"
+            ],
+            "boundary_exact": true,
+            "automatic_intents": [
+              "change_shipping_address",
+              "track_order"
+            ],
+            "reference_fragment_intents": [
+              "change_shipping_address",
+              "track_order"
+            ]
+          },
+          {
+            "text": "Please change my shipping address. I moved last Friday.",
+            "clauses": [
+              "Please change my shipping address."
+            ],
+            "intents": [
+              "change_shipping_address"
+            ],
+            "automatic_fragments": [
+              "Please change my shipping address. I moved last Friday."
+            ],
+            "boundary_exact": false,
+            "automatic_intents": [
+              "change_shipping_address"
+            ],
+            "reference_fragment_intents": [
+              "change_shipping_address"
+            ]
+          },
+          {
+            "text": "I want a refund and a receipt for the original purchase.",
+            "clauses": [
+              "I want a refund",
+              "a receipt for the original purchase."
+            ],
+            "intents": [
+              "get_refund",
+              "get_invoice"
+            ],
+            "automatic_fragments": [
+              "I want a refund and a receipt for the original purchase."
+            ],
+            "boundary_exact": false,
+            "automatic_intents": [
+              "get_refund"
+            ],
+            "reference_fragment_intents": [
+              "change_order",
+              "get_refund"
+            ]
+          },
+          {
+            "text": "Is the card reversal still pending? Please cancel my latest order too.",
+            "clauses": [
+              "Is the card reversal still pending?",
+              "Please cancel my latest order too."
+            ],
+            "intents": [
+              "track_refund",
+              "cancel_order"
+            ],
+            "automatic_fragments": [
+              "Is the card reversal still pending?",
+              "Please cancel my latest order too."
+            ],
+            "boundary_exact": true,
+            "automatic_intents": [
+              "cancel_order",
+              "track_refund"
+            ],
+            "reference_fragment_intents": [
+              "cancel_order",
+              "track_refund"
+            ]
+          },
+          {
+            "text": "The parcel is marked delivered. Nobody in my building received it.",
+            "clauses": [
+              "The parcel is marked delivered. Nobody in my building received it."
+            ],
+            "intents": [
+              "track_order"
+            ],
+            "automatic_fragments": [
+              "The parcel is marked delivered. Nobody in my building received it."
+            ],
+            "boundary_exact": true,
+            "automatic_intents": [
+              "track_order"
+            ],
+            "reference_fragment_intents": [
+              "track_order"
+            ]
+          },
+          {
+            "text": "My card was declined. Tell me which wallets your site accepts.",
+            "clauses": [
+              "My card was declined.",
+              "Tell me which wallets your site accepts."
+            ],
+            "intents": [
+              "payment_issue",
+              "check_payment_methods"
+            ],
+            "automatic_fragments": [
+              "My card was declined.",
+              "Tell me which wallets your site accepts."
+            ],
+            "boundary_exact": true,
+            "automatic_intents": [
+              "check_payment_methods",
+              "payment_issue"
+            ],
+            "reference_fragment_intents": [
+              "check_payment_methods",
+              "payment_issue"
+            ]
+          },
+          {
+            "text": "What is the shipping time for a new order? How do I pay for it?",
+            "clauses": [
+              "What is the shipping time for a new order?",
+              "How do I pay for it?"
+            ],
+            "intents": [
+              "delivery_period",
+              "check_payment_methods"
+            ],
+            "automatic_fragments": [
+              "What is the shipping time for a new order?",
+              "How do I pay for it?"
+            ],
+            "boundary_exact": true,
+            "automatic_intents": [
+              "check_payment_methods",
+              "delivery_period"
+            ],
+            "reference_fragment_intents": [
+              "check_payment_methods",
+              "delivery_period"
+            ]
+          },
+          {
+            "text": "I'd like to know when my parcel and my replacement part will arrive.",
+            "clauses": [
+              "I'd like to know when my parcel and my replacement part will arrive."
+            ],
+            "intents": [
+              "track_order"
+            ],
+            "automatic_fragments": [
+              "I'd like to know when my parcel and my replacement part will arrive."
+            ],
+            "boundary_exact": true,
+            "automatic_intents": [
+              "delivery_period"
+            ],
+            "reference_fragment_intents": [
+              "delivery_period"
+            ]
+          },
+          {
+            "text": "The bank shows two debits for one order. Send me a copy of the receipt.",
+            "clauses": [
+              "The bank shows two debits for one order.",
+              "Send me a copy of the receipt."
+            ],
+            "intents": [
+              "payment_issue",
+              "get_invoice"
+            ],
+            "automatic_fragments": [
+              "The bank shows two debits for one order.",
+              "Send me a copy of the receipt."
+            ],
+            "boundary_exact": true,
+            "automatic_intents": [
+              "check_payment_methods",
+              "track_order"
+            ],
+            "reference_fragment_intents": [
+              "check_payment_methods",
+              "track_order"
+            ]
+          },
+          {
+            "text": "Can you help me track my order and update my account address?",
+            "clauses": [
+              "Can you help me track my order",
+              "update my account address?"
+            ],
+            "intents": [
+              "track_order",
+              "edit_account"
+            ],
+            "automatic_fragments": [
+              "Can you help me track my order",
+              "update my account address?"
+            ],
+            "boundary_exact": true,
+            "automatic_intents": [
+              "edit_account",
+              "track_order"
+            ],
+            "reference_fragment_intents": [
+              "edit_account",
+              "track_order"
+            ]
+          },
+          {
+            "text": "You approved my refund last week. It still hasn't reached my card.",
+            "clauses": [
+              "You approved my refund last week. It still hasn't reached my card."
+            ],
+            "intents": [
+              "track_refund"
+            ],
+            "automatic_fragments": [
+              "You approved my refund last week. It still hasn't reached my card."
+            ],
+            "boundary_exact": true,
+            "automatic_intents": [
+              "track_refund"
+            ],
+            "reference_fragment_intents": [
+              "track_refund"
+            ]
+          }
+        ]
+      },
+      "dev_policy_curve": [
+        {
+          "thresholds": [
+            0.55,
+            0.0,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 128,
+          "coverage": 0.847682119205298,
+          "errors": 75,
+          "error_rate": 0.5859375,
+          "error_upper_95": 0.6675484942248558,
+          "ood": 93,
+          "ood_accepted": 73,
+          "ood_upper_95": 0.8562497799305953,
+          "ambiguous_accepted": 1
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.0,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 125,
+          "coverage": 0.8278145695364238,
+          "errors": 72,
+          "error_rate": 0.576,
+          "error_upper_95": 0.6590966057932249,
+          "ood": 93,
+          "ood_accepted": 70,
+          "ood_upper_95": 0.8291778084644637,
+          "ambiguous_accepted": 1
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.0,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 97,
+          "coverage": 0.6423841059602649,
+          "errors": 45,
+          "error_rate": 0.4639175257731959,
+          "error_upper_95": 0.5626357925336326,
+          "ood": 93,
+          "ood_accepted": 43,
+          "ood_upper_95": 0.5631706957228254,
+          "ambiguous_accepted": 1
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.0,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 58,
+          "coverage": 0.3841059602649007,
+          "errors": 13,
+          "error_rate": 0.22413793103448276,
+          "error_upper_95": 0.3466111763891869,
+          "ood": 93,
+          "ood_accepted": 13,
+          "ood_upper_95": 0.22460032688792247,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.2,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 128,
+          "coverage": 0.847682119205298,
+          "errors": 75,
+          "error_rate": 0.5859375,
+          "error_upper_95": 0.6675484942248558,
+          "ood": 93,
+          "ood_accepted": 73,
+          "ood_upper_95": 0.8562497799305953,
+          "ambiguous_accepted": 1
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.2,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 125,
+          "coverage": 0.8278145695364238,
+          "errors": 72,
+          "error_rate": 0.576,
+          "error_upper_95": 0.6590966057932249,
+          "ood": 93,
+          "ood_accepted": 70,
+          "ood_upper_95": 0.8291778084644637,
+          "ambiguous_accepted": 1
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.2,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 97,
+          "coverage": 0.6423841059602649,
+          "errors": 45,
+          "error_rate": 0.4639175257731959,
+          "error_upper_95": 0.5626357925336326,
+          "ood": 93,
+          "ood_accepted": 43,
+          "ood_upper_95": 0.5631706957228254,
+          "ambiguous_accepted": 1
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.2,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 58,
+          "coverage": 0.3841059602649007,
+          "errors": 13,
+          "error_rate": 0.22413793103448276,
+          "error_upper_95": 0.3466111763891869,
+          "ood": 93,
+          "ood_accepted": 13,
+          "ood_upper_95": 0.22460032688792247,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.45,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 122,
+          "coverage": 0.8079470198675497,
+          "errors": 69,
+          "error_rate": 0.5655737704918032,
+          "error_upper_95": 0.6501993668941208,
+          "ood": 93,
+          "ood_accepted": 68,
+          "ood_upper_95": 0.8107869187491932,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.45,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 119,
+          "coverage": 0.7880794701986755,
+          "errors": 66,
+          "error_rate": 0.5546218487394958,
+          "error_upper_95": 0.6408201434424556,
+          "ood": 93,
+          "ood_accepted": 65,
+          "ood_upper_95": 0.7827369724261275,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.45,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 93,
+          "coverage": 0.6158940397350994,
+          "errors": 41,
+          "error_rate": 0.44086021505376344,
+          "error_upper_95": 0.5421184339613663,
+          "ood": 93,
+          "ood_accepted": 40,
+          "ood_upper_95": 0.5315247438774509,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.45,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 57,
+          "coverage": 0.37748344370860926,
+          "errors": 12,
+          "error_rate": 0.21052631578947367,
+          "error_upper_95": 0.33286121083190506,
+          "ood": 93,
+          "ood_accepted": 12,
+          "ood_upper_95": 0.21211788067117934,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.65,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 104,
+          "coverage": 0.6887417218543046,
+          "errors": 51,
+          "error_rate": 0.49038461538461536,
+          "error_upper_95": 0.5850784003322597,
+          "ood": 93,
+          "ood_accepted": 50,
+          "ood_upper_95": 0.6354537869240926,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.65,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 103,
+          "coverage": 0.6821192052980133,
+          "errors": 50,
+          "error_rate": 0.4854368932038835,
+          "error_upper_95": 0.5807304291376136,
+          "ood": 93,
+          "ood_accepted": 49,
+          "ood_upper_95": 0.6252605902522793,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.65,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 86,
+          "coverage": 0.5695364238410596,
+          "errors": 34,
+          "error_rate": 0.3953488372093023,
+          "error_upper_95": 0.5010227920327192,
+          "ood": 93,
+          "ood_accepted": 33,
+          "ood_upper_95": 0.4560650403195862,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.55,
+            0.65,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 55,
+          "coverage": 0.36423841059602646,
+          "errors": 10,
+          "error_rate": 0.18181818181818182,
+          "error_upper_95": 0.30330459636637636,
+          "ood": 93,
+          "ood_accepted": 10,
+          "ood_upper_95": 0.18672755009773168,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.0,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 112,
+          "coverage": 0.7417218543046358,
+          "errors": 59,
+          "error_rate": 0.5267857142857143,
+          "error_upper_95": 0.6168223413435806,
+          "ood": 93,
+          "ood_accepted": 58,
+          "ood_upper_95": 0.715365432424399,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.0,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 110,
+          "coverage": 0.7284768211920529,
+          "errors": 57,
+          "error_rate": 0.5181818181818182,
+          "error_upper_95": 0.6093572087305744,
+          "ood": 93,
+          "ood_accepted": 56,
+          "ood_upper_95": 0.6956657656187837,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.0,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 90,
+          "coverage": 0.5960264900662252,
+          "errors": 38,
+          "error_rate": 0.4222222222222222,
+          "error_upper_95": 0.5253881437468566,
+          "ood": 93,
+          "ood_accepted": 37,
+          "ood_upper_95": 0.4994688037867726,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.0,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 57,
+          "coverage": 0.37748344370860926,
+          "errors": 12,
+          "error_rate": 0.21052631578947367,
+          "error_upper_95": 0.33286121083190506,
+          "ood": 93,
+          "ood_accepted": 12,
+          "ood_upper_95": 0.21211788067117934,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.2,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 112,
+          "coverage": 0.7417218543046358,
+          "errors": 59,
+          "error_rate": 0.5267857142857143,
+          "error_upper_95": 0.6168223413435806,
+          "ood": 93,
+          "ood_accepted": 58,
+          "ood_upper_95": 0.715365432424399,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.2,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 110,
+          "coverage": 0.7284768211920529,
+          "errors": 57,
+          "error_rate": 0.5181818181818182,
+          "error_upper_95": 0.6093572087305744,
+          "ood": 93,
+          "ood_accepted": 56,
+          "ood_upper_95": 0.6956657656187837,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.2,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 90,
+          "coverage": 0.5960264900662252,
+          "errors": 38,
+          "error_rate": 0.4222222222222222,
+          "error_upper_95": 0.5253881437468566,
+          "ood": 93,
+          "ood_accepted": 37,
+          "ood_upper_95": 0.4994688037867726,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.2,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 57,
+          "coverage": 0.37748344370860926,
+          "errors": 12,
+          "error_rate": 0.21052631578947367,
+          "error_upper_95": 0.33286121083190506,
+          "ood": 93,
+          "ood_accepted": 12,
+          "ood_upper_95": 0.21211788067117934,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.45,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 112,
+          "coverage": 0.7417218543046358,
+          "errors": 59,
+          "error_rate": 0.5267857142857143,
+          "error_upper_95": 0.6168223413435806,
+          "ood": 93,
+          "ood_accepted": 58,
+          "ood_upper_95": 0.715365432424399,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.45,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 110,
+          "coverage": 0.7284768211920529,
+          "errors": 57,
+          "error_rate": 0.5181818181818182,
+          "error_upper_95": 0.6093572087305744,
+          "ood": 93,
+          "ood_accepted": 56,
+          "ood_upper_95": 0.6956657656187837,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.45,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 90,
+          "coverage": 0.5960264900662252,
+          "errors": 38,
+          "error_rate": 0.4222222222222222,
+          "error_upper_95": 0.5253881437468566,
+          "ood": 93,
+          "ood_accepted": 37,
+          "ood_upper_95": 0.4994688037867726,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.45,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 57,
+          "coverage": 0.37748344370860926,
+          "errors": 12,
+          "error_rate": 0.21052631578947367,
+          "error_upper_95": 0.33286121083190506,
+          "ood": 93,
+          "ood_accepted": 12,
+          "ood_upper_95": 0.21211788067117934,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.65,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 104,
+          "coverage": 0.6887417218543046,
+          "errors": 51,
+          "error_rate": 0.49038461538461536,
+          "error_upper_95": 0.5850784003322597,
+          "ood": 93,
+          "ood_accepted": 50,
+          "ood_upper_95": 0.6354537869240926,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.65,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 103,
+          "coverage": 0.6821192052980133,
+          "errors": 50,
+          "error_rate": 0.4854368932038835,
+          "error_upper_95": 0.5807304291376136,
+          "ood": 93,
+          "ood_accepted": 49,
+          "ood_upper_95": 0.6252605902522793,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.65,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 86,
+          "coverage": 0.5695364238410596,
+          "errors": 34,
+          "error_rate": 0.3953488372093023,
+          "error_upper_95": 0.5010227920327192,
+          "ood": 93,
+          "ood_accepted": 33,
+          "ood_upper_95": 0.4560650403195862,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.7,
+            0.65,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 55,
+          "coverage": 0.36423841059602646,
+          "errors": 10,
+          "error_rate": 0.18181818181818182,
+          "error_upper_95": 0.30330459636637636,
+          "ood": 93,
+          "ood_accepted": 10,
+          "ood_upper_95": 0.18672755009773168,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.0,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 93,
+          "coverage": 0.6158940397350994,
+          "errors": 40,
+          "error_rate": 0.43010752688172044,
+          "error_upper_95": 0.5315247438774509,
+          "ood": 93,
+          "ood_accepted": 39,
+          "ood_upper_95": 0.5208855447943478,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.0,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 93,
+          "coverage": 0.6158940397350994,
+          "errors": 40,
+          "error_rate": 0.43010752688172044,
+          "error_upper_95": 0.5315247438774509,
+          "ood": 93,
+          "ood_accepted": 39,
+          "ood_upper_95": 0.5208855447943478,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.0,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 79,
+          "coverage": 0.5231788079470199,
+          "errors": 27,
+          "error_rate": 0.34177215189873417,
+          "error_upper_95": 0.45150900567492985,
+          "ood": 93,
+          "ood_accepted": 26,
+          "ood_upper_95": 0.37812421695828824,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.0,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 55,
+          "coverage": 0.36423841059602646,
+          "errors": 10,
+          "error_rate": 0.18181818181818182,
+          "error_upper_95": 0.30330459636637636,
+          "ood": 93,
+          "ood_accepted": 10,
+          "ood_upper_95": 0.18672755009773168,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.2,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 93,
+          "coverage": 0.6158940397350994,
+          "errors": 40,
+          "error_rate": 0.43010752688172044,
+          "error_upper_95": 0.5315247438774509,
+          "ood": 93,
+          "ood_accepted": 39,
+          "ood_upper_95": 0.5208855447943478,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.2,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 93,
+          "coverage": 0.6158940397350994,
+          "errors": 40,
+          "error_rate": 0.43010752688172044,
+          "error_upper_95": 0.5315247438774509,
+          "ood": 93,
+          "ood_accepted": 39,
+          "ood_upper_95": 0.5208855447943478,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.2,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 79,
+          "coverage": 0.5231788079470199,
+          "errors": 27,
+          "error_rate": 0.34177215189873417,
+          "error_upper_95": 0.45150900567492985,
+          "ood": 93,
+          "ood_accepted": 26,
+          "ood_upper_95": 0.37812421695828824,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.2,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 55,
+          "coverage": 0.36423841059602646,
+          "errors": 10,
+          "error_rate": 0.18181818181818182,
+          "error_upper_95": 0.30330459636637636,
+          "ood": 93,
+          "ood_accepted": 10,
+          "ood_upper_95": 0.18672755009773168,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.45,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 93,
+          "coverage": 0.6158940397350994,
+          "errors": 40,
+          "error_rate": 0.43010752688172044,
+          "error_upper_95": 0.5315247438774509,
+          "ood": 93,
+          "ood_accepted": 39,
+          "ood_upper_95": 0.5208855447943478,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.45,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 93,
+          "coverage": 0.6158940397350994,
+          "errors": 40,
+          "error_rate": 0.43010752688172044,
+          "error_upper_95": 0.5315247438774509,
+          "ood": 93,
+          "ood_accepted": 39,
+          "ood_upper_95": 0.5208855447943478,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.45,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 79,
+          "coverage": 0.5231788079470199,
+          "errors": 27,
+          "error_rate": 0.34177215189873417,
+          "error_upper_95": 0.45150900567492985,
+          "ood": 93,
+          "ood_accepted": 26,
+          "ood_upper_95": 0.37812421695828824,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.45,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 55,
+          "coverage": 0.36423841059602646,
+          "errors": 10,
+          "error_rate": 0.18181818181818182,
+          "error_upper_95": 0.30330459636637636,
+          "ood": 93,
+          "ood_accepted": 10,
+          "ood_upper_95": 0.18672755009773168,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.65,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 93,
+          "coverage": 0.6158940397350994,
+          "errors": 40,
+          "error_rate": 0.43010752688172044,
+          "error_upper_95": 0.5315247438774509,
+          "ood": 93,
+          "ood_accepted": 39,
+          "ood_upper_95": 0.5208855447943478,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.65,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 93,
+          "coverage": 0.6158940397350994,
+          "errors": 40,
+          "error_rate": 0.43010752688172044,
+          "error_upper_95": 0.5315247438774509,
+          "ood": 93,
+          "ood_accepted": 39,
+          "ood_upper_95": 0.5208855447943478,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.65,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 79,
+          "coverage": 0.5231788079470199,
+          "errors": 27,
+          "error_rate": 0.34177215189873417,
+          "error_upper_95": 0.45150900567492985,
+          "ood": 93,
+          "ood_accepted": 26,
+          "ood_upper_95": 0.37812421695828824,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.85,
+            0.65,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 55,
+          "coverage": 0.36423841059602646,
+          "errors": 10,
+          "error_rate": 0.18181818181818182,
+          "error_upper_95": 0.30330459636637636,
+          "ood": 93,
+          "ood_accepted": 10,
+          "ood_upper_95": 0.18672755009773168,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.0,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 82,
+          "coverage": 0.543046357615894,
+          "errors": 29,
+          "error_rate": 0.35365853658536583,
+          "error_upper_95": 0.4615591333763093,
+          "ood": 93,
+          "ood_accepted": 28,
+          "ood_upper_95": 0.40066920464800065,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.0,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 82,
+          "coverage": 0.543046357615894,
+          "errors": 29,
+          "error_rate": 0.35365853658536583,
+          "error_upper_95": 0.4615591333763093,
+          "ood": 93,
+          "ood_accepted": 28,
+          "ood_upper_95": 0.40066920464800065,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.0,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 72,
+          "coverage": 0.4768211920529801,
+          "errors": 20,
+          "error_rate": 0.2777777777777778,
+          "error_upper_95": 0.39046432925235425,
+          "ood": 93,
+          "ood_accepted": 19,
+          "ood_upper_95": 0.2971850029327224,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.0,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 53,
+          "coverage": 0.3509933774834437,
+          "errors": 8,
+          "error_rate": 0.1509433962264151,
+          "error_upper_95": 0.2705424927619533,
+          "ood": 93,
+          "ood_accepted": 8,
+          "ood_upper_95": 0.16065292991085864,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.2,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 82,
+          "coverage": 0.543046357615894,
+          "errors": 29,
+          "error_rate": 0.35365853658536583,
+          "error_upper_95": 0.4615591333763093,
+          "ood": 93,
+          "ood_accepted": 28,
+          "ood_upper_95": 0.40066920464800065,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.2,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 82,
+          "coverage": 0.543046357615894,
+          "errors": 29,
+          "error_rate": 0.35365853658536583,
+          "error_upper_95": 0.4615591333763093,
+          "ood": 93,
+          "ood_accepted": 28,
+          "ood_upper_95": 0.40066920464800065,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.2,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 72,
+          "coverage": 0.4768211920529801,
+          "errors": 20,
+          "error_rate": 0.2777777777777778,
+          "error_upper_95": 0.39046432925235425,
+          "ood": 93,
+          "ood_accepted": 19,
+          "ood_upper_95": 0.2971850029327224,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.2,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 53,
+          "coverage": 0.3509933774834437,
+          "errors": 8,
+          "error_rate": 0.1509433962264151,
+          "error_upper_95": 0.2705424927619533,
+          "ood": 93,
+          "ood_accepted": 8,
+          "ood_upper_95": 0.16065292991085864,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.45,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 82,
+          "coverage": 0.543046357615894,
+          "errors": 29,
+          "error_rate": 0.35365853658536583,
+          "error_upper_95": 0.4615591333763093,
+          "ood": 93,
+          "ood_accepted": 28,
+          "ood_upper_95": 0.40066920464800065,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.45,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 82,
+          "coverage": 0.543046357615894,
+          "errors": 29,
+          "error_rate": 0.35365853658536583,
+          "error_upper_95": 0.4615591333763093,
+          "ood": 93,
+          "ood_accepted": 28,
+          "ood_upper_95": 0.40066920464800065,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.45,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 72,
+          "coverage": 0.4768211920529801,
+          "errors": 20,
+          "error_rate": 0.2777777777777778,
+          "error_upper_95": 0.39046432925235425,
+          "ood": 93,
+          "ood_accepted": 19,
+          "ood_upper_95": 0.2971850029327224,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.45,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 53,
+          "coverage": 0.3509933774834437,
+          "errors": 8,
+          "error_rate": 0.1509433962264151,
+          "error_upper_95": 0.2705424927619533,
+          "ood": 93,
+          "ood_accepted": 8,
+          "ood_upper_95": 0.16065292991085864,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.65,
+            0.0
+          ],
+          "n": 151,
+          "accepted": 82,
+          "coverage": 0.543046357615894,
+          "errors": 29,
+          "error_rate": 0.35365853658536583,
+          "error_upper_95": 0.4615591333763093,
+          "ood": 93,
+          "ood_accepted": 28,
+          "ood_upper_95": 0.40066920464800065,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.65,
+            0.25
+          ],
+          "n": 151,
+          "accepted": 82,
+          "coverage": 0.543046357615894,
+          "errors": 29,
+          "error_rate": 0.35365853658536583,
+          "error_upper_95": 0.4615591333763093,
+          "ood": 93,
+          "ood_accepted": 28,
+          "ood_upper_95": 0.40066920464800065,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.65,
+            0.4
+          ],
+          "n": 151,
+          "accepted": 72,
+          "coverage": 0.4768211920529801,
+          "errors": 20,
+          "error_rate": 0.2777777777777778,
+          "error_upper_95": 0.39046432925235425,
+          "ood": 93,
+          "ood_accepted": 19,
+          "ood_upper_95": 0.2971850029327224,
+          "ambiguous_accepted": 0
+        },
+        {
+          "thresholds": [
+            0.95,
+            0.65,
+            0.55
+          ],
+          "n": 151,
+          "accepted": 53,
+          "coverage": 0.3509933774834437,
+          "errors": 8,
+          "error_rate": 0.1509433962264151,
+          "error_upper_95": 0.2705424927619533,
+          "ood": 93,
+          "ood_accepted": 8,
+          "ood_upper_95": 0.16065292991085864,
+          "ambiguous_accepted": 0
+        }
+      ],
+      "proposed_on_dev": null,
+      "diagnostic_on_dev": {
+        "thresholds": [
+          0.95,
+          0.0,
+          0.55
+        ],
+        "n": 151,
+        "accepted": 53,
+        "coverage": 0.3509933774834437,
+        "errors": 8,
+        "error_rate": 0.1509433962264151,
+        "error_upper_95": 0.2705424927619533,
+        "ood": 93,
+        "ood_accepted": 8,
+        "ood_upper_95": 0.16065292991085864,
+        "ambiguous_accepted": 0
+      },
+      "heldout_policy": {
+        "status": "DIAGNOSTIC_ONLY",
+        "n": 187,
+        "accepted": 86,
+        "coverage": 0.45989304812834225,
+        "errors": 4,
+        "error_rate": 0.046511627906976744,
+        "error_upper_95": 0.11356997813711979,
+        "ood": 85,
+        "ood_accepted": 4,
+        "ood_upper_95": 0.1148372715631877,
+        "ambiguous_accepted": 0
+      },
+      "transfer_policy": {
+        "n": 50,
+        "accepted": 0,
+        "coverage": 0.0,
+        "errors": 0,
+        "error_rate": null,
+        "error_upper_95": null,
+        "ood": 20,
+        "ood_accepted": 0,
+        "ood_upper_95": 0.16112515805281938,
+        "ambiguous_accepted": 0
+      }
+    },
+    "current_bitext_artifact": {
+      "abcd_test": {
+        "n": 99,
+        "exact": 62,
+        "accuracy": 0.6262626262626263,
+        "macro_f1": 0.6294017094017094,
+        "top3": 74,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 9,
+            "exact": 0
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 6
+          },
+          "payment_issue": {
+            "n": 21,
+            "exact": 4
+          },
+          "recover_password": {
+            "n": 21,
+            "exact": 19
+          },
+          "track_order": {
+            "n": 19,
+            "exact": 18
+          },
+          "track_refund": {
+            "n": 21,
+            "exact": 15
+          }
+        },
+        "label_counts": {
+          "payment_issue": 21,
+          "OOD": 85,
+          "edit_account": 9,
+          "recover_password": 21,
+          "track_order": 19,
+          "AMBIGUOUS": 3,
+          "track_refund": 21,
+          "get_refund": 8
+        }
+      },
+      "authored_test": {
+        "n": 48,
+        "exact": 11,
+        "accuracy": 0.22916666666666666,
+        "macro_f1": 0.27866599631305516,
+        "top3": 19,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 8,
+            "exact": 1
+          },
+          "delivery_period": {
+            "n": 8,
+            "exact": 1
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 1
+          },
+          "payment_issue": {
+            "n": 8,
+            "exact": 3
+          },
+          "track_order": {
+            "n": 8,
+            "exact": 5
+          },
+          "track_refund": {
+            "n": 8,
+            "exact": 0
+          }
+        },
+        "label_counts": {
+          "payment_issue": 8,
+          "check_payment_methods": 8,
+          "track_refund": 8,
+          "get_refund": 8,
+          "track_order": 8,
+          "delivery_period": 8,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        }
+      },
+      "neurocheckout_transfer": {
+        "n": 28,
+        "exact": 8,
+        "accuracy": 0.2857142857142857,
+        "macro_f1": 0.1590909090909091,
+        "top3": 12,
+        "false_splits": 0,
+        "per_intent": {
+          "cancel_order": {
+            "n": 1,
+            "exact": 0
+          },
+          "change_shipping_address": {
+            "n": 1,
+            "exact": 0
+          },
+          "check_refund_policy": {
+            "n": 2,
+            "exact": 0
+          },
+          "complaint": {
+            "n": 6,
+            "exact": 2
+          },
+          "contact_human_agent": {
+            "n": 1,
+            "exact": 0
+          },
+          "delivery_options": {
+            "n": 1,
+            "exact": 0
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 3
+          },
+          "payment_issue": {
+            "n": 1,
+            "exact": 0
+          },
+          "track_order": {
+            "n": 7,
+            "exact": 3
+          },
+          "track_refund": {
+            "n": 2,
+            "exact": 0
+          }
+        },
+        "label_counts": {
+          "complaint": 6,
+          "AMBIGUOUS": 2,
+          "OOD": 20,
+          "payment_issue": 1,
+          "contact_human_agent": 1,
+          "track_order": 7,
+          "change_shipping_address": 1,
+          "check_refund_policy": 2,
+          "delivery_options": 1,
+          "track_refund": 2,
+          "get_refund": 6,
+          "cancel_order": 1
+        }
+      },
+      "abcd_test_calibration": {
+        "n": 99,
+        "intent_log_loss": 1.5035139641984294,
+        "intent_multiclass_brier": 0.4690306015551219,
+        "intent_ece_top_label": 0.1514490544313749,
+        "intent_reliability_bins": [
+          {
+            "low": 0.2,
+            "high": 0.30000000000000004,
+            "n": 4,
+            "confidence": 0.26779475791656226,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.30000000000000004,
+            "high": 0.4,
+            "n": 12,
+            "confidence": 0.34797491909267864,
+            "accuracy": 0.08333333333333333
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "n": 5,
+            "confidence": 0.44844238477708454,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.5,
+            "high": 0.6000000000000001,
+            "n": 6,
+            "confidence": 0.5475786512881446,
+            "accuracy": 0.16666666666666666
+          },
+          {
+            "low": 0.6000000000000001,
+            "high": 0.7000000000000001,
+            "n": 6,
+            "confidence": 0.6478133931123669,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.7000000000000001,
+            "high": 0.8,
+            "n": 6,
+            "confidence": 0.7466127932476865,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "n": 8,
+            "confidence": 0.853038437039692,
+            "accuracy": 0.625
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "n": 52,
+            "confidence": 0.9813082669583765,
+            "accuracy": 0.9423076923076923
+          }
+        ],
+        "category_log_loss": 0.6328276157501541,
+        "category_multiclass_brier": 0.31292151358266046,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      },
+      "transfer_calibration": {
+        "n": 28,
+        "intent_log_loss": 2.818020844501965,
+        "intent_multiclass_brier": 0.9038624474506237,
+        "intent_ece_top_label": 0.3500849307754181,
+        "intent_reliability_bins": [
+          {
+            "low": 0.1,
+            "high": 0.2,
+            "n": 3,
+            "confidence": 0.1509029651878662,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.2,
+            "high": 0.30000000000000004,
+            "n": 2,
+            "confidence": 0.27500970193637175,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.30000000000000004,
+            "high": 0.4,
+            "n": 5,
+            "confidence": 0.34078315151088645,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "n": 6,
+            "confidence": 0.44658264747918913,
+            "accuracy": 0.0
+          },
+          {
+            "low": 0.5,
+            "high": 0.6000000000000001,
+            "n": 3,
+            "confidence": 0.5699258828530382,
+            "accuracy": 1.0
+          },
+          {
+            "low": 0.6000000000000001,
+            "high": 0.7000000000000001,
+            "n": 1,
+            "confidence": 0.6130523238118538,
+            "accuracy": 1.0
+          },
+          {
+            "low": 0.7000000000000001,
+            "high": 0.8,
+            "n": 3,
+            "confidence": 0.7554245044674114,
+            "accuracy": 0.6666666666666666
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "n": 2,
+            "confidence": 0.8046863436168957,
+            "accuracy": 0.5
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "n": 3,
+            "confidence": 0.954473963860247,
+            "accuracy": 0.3333333333333333
+          }
+        ],
+        "category_log_loss": 2.052869872668361,
+        "category_multiclass_brier": 0.841984837218987,
+        "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
+      }
+    }
+  }
+}

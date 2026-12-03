@@ -179,6 +179,15 @@ def fit_temperature(scores, labels, classes) -> float:
     return float(math.exp(result.x))
 
 
+def calibrate_on_domain(bundle, frame):
+    """Soften scores when a disjoint target-domain split calls for it."""
+    scores = bundle.base_model.decision_function(frame.text.tolist())
+    fitted = fit_temperature(scores, frame.intent, bundle.classes_)
+    applied = max(bundle.model.temperature, fitted)
+    bundle.model = TemperatureProbabilityModel(bundle.base_model, applied)
+    return fitted, applied
+
+
 def fit_calibrated_bundle(name, train, calibration, *, method="sigmoid"):
     if set(train.group) & set(calibration.group):
         raise AssertionError("Calibration groups overlap fitting groups")
@@ -202,7 +211,7 @@ def fit_calibrated_bundle(name, train, calibration, *, method="sigmoid"):
                               preprocessor=preprocess,lowercase=False,
                               min_df=1,max_features=90000,sublinear_tf=True)
     novelty_matrix = normalize(novelty.fit_transform(train.text.tolist()),copy=False).tocsr()
-    # References contain ONLY real train rows, not synthetic extensions.
+    # References use the exact labelled training partition for this artifact.
     features = base.named_steps["features"]
     if hasattr(features, "cache_results"):
         # The fitted MiniLM pipeline serves raw text without retaining per-ticket embeddings.

@@ -21,7 +21,7 @@ from .data import (
     make_splits,
 )
 from .evaluation import calibration_diagnostics, hierarchical_metrics
-from .models import CONFIG_NAMES, fit_calibrated_bundle
+from .models import CONFIG_NAMES, calibrate_on_domain, fit_calibrated_bundle
 from .paths import models_dir, project_root
 from .taxonomy import DATASET_HASH, DATASET_ID, DATASET_VERSION, INTENTS, TAXONOMY_VERSION
 from .text import preprocess
@@ -108,7 +108,8 @@ def add_domain_training(training, splits, path):
     return pd.concat([training, extra], ignore_index=True)
 
 
-def train(raw_path, out_dir, model_name=DEFAULT_MODEL, processed_dir=None, log=print, *, calibration_method=None, domain_train=None):
+def train(raw_path, out_dir, model_name=DEFAULT_MODEL, processed_dir=None, log=print, *, calibration_method=None, domain_train=None,
+          domain_calibration=None):
     started = time.time()
     raw_path, out_dir = Path(raw_path), Path(out_dir)
     processed_dir = Path(processed_dir) if processed_dir else out_dir.parent / "data" / "processed" / "intent_v1"
@@ -126,11 +127,24 @@ def train(raw_path, out_dir, model_name=DEFAULT_MODEL, processed_dir=None, log=p
         if sha256_file(domain_train) != domain_hash:
             raise ValueError("Domain training file changed while it was read")
         supplemental = {"domain_train_sha256": domain_hash, "domain_training_rows": len(training) - bitext_rows}
-    method = calibration_method or ("temperature" if model_name == DEFAULT_MODEL or supplemental else "sigmoid")
+    method = calibration_method or ("temperature" if model_name == DEFAULT_MODEL or supplemental or domain_calibration else "sigmoid")
     bundle = fit_calibrated_bundle(model_name, training, calibration, method=method)
     bundle.model_id = f"intent-{model_name}-{method}-{manifest['splits']['train']['sha256'][:12]}"
     if supplemental:
         bundle.model_id += f"-domain-{supplemental['domain_train_sha256'][:12]}"
+    if domain_calibration is not None:
+        if method != "temperature":
+            raise ValueError("Domain calibration requires temperature scaling")
+        digest = sha256_file(domain_calibration)
+        domain_rows = add_domain_training(training.iloc[:0], {**splits, "training": training}, domain_calibration)
+        if sha256_file(domain_calibration) != digest:
+            raise ValueError("Domain calibration file changed while it was read")
+        fitted, applied = calibrate_on_domain(bundle, domain_rows)
+        supplemental.update(
+            domain_calibration_sha256=digest, domain_calibration_rows=len(domain_rows),
+            domain_temperature_fit=fitted, domain_temperature_applied=applied,
+        )
+        bundle.model_id += f"-cal-{digest[:12]}"
     bundle.metadata = {
         "dataset_id": DATASET_ID,
         "dataset_version": DATASET_VERSION,
@@ -207,6 +221,7 @@ def main(argv=None):
     parser.add_argument("--model", default=DEFAULT_MODEL, choices=CONFIG_NAMES)
     parser.add_argument("--calibration", choices=["sigmoid", "temperature"])
     parser.add_argument("--domain-train", type=Path, help="optional TSV of labelled domain training examples")
+    parser.add_argument("--domain-calibration", type=Path, help="TSV of disjoint labelled domain calibration examples")
     parser.add_argument("--evaluate-test", action="store_true", help="score a previously exported model on its test split")
     args = parser.parse_args(argv)
     processed = Path(args.processed) if args.processed else Path(args.out).resolve().parent / "data/processed/intent_v1"
@@ -216,7 +231,8 @@ def main(argv=None):
     if not Path(args.raw).is_file():
         parser.error(f"Raw dataset not found: {args.raw}")
     train(args.raw, args.out, model_name=args.model, processed_dir=processed,
-          calibration_method=args.calibration, domain_train=args.domain_train)
+          calibration_method=args.calibration, domain_train=args.domain_train,
+          domain_calibration=args.domain_calibration)
 
 
 if __name__ == "__main__":

@@ -60,6 +60,23 @@ jobs:
       - name: Reproduce the authored domain comparison
         run: python -m scripts.evaluate_domain_intents --output "$RUNNER_TEMP/domain-intents"
 
+  external-support:
+    name: External support adaptation and serving evaluation
+    runs-on: ubuntu-latest
+    needs: fast
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install model dependencies
+        run: pip install -e ".[semantic]"
+      - name: Build fixed Bitext splits
+        run: python scripts/prepare_data.py --rebuild --allow-new-manifest
+      - name: Reproduce the external comparison through the serving path
+        run: python -m scripts.evaluate_external_support --output "$RUNNER_TEMP/external-support"
+
   full-ml:
     name: Full ML diagnostics (optional)
     runs-on: ubuntu-latest

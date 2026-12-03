@@ -9,6 +9,7 @@ from support_router.feedback import (
     feedback_metrics,
     load_feedback,
     make_feedback_event,
+    make_triage_feedback_event,
     retraining_candidates,
 )
 
@@ -56,3 +57,31 @@ def test_feedback_rejects_unknown_or_contradictory_labels():
     with pytest.raises(ValueError, match="belongs to ORDER"):
         make_feedback_event(bad, confirmed=True, reviewer_id="r")
 
+
+
+@pytest.mark.parametrize(("outcome", "labels"), [
+    ("OUT_OF_SCOPE", []), ("NEEDS_CLARIFICATION", []),
+    ("MULTIPLE", ["track_order", "get_refund"]), ("ROUTED", ["get_refund"]),
+])
+def test_triage_records_and_loads_every_operator_decision(tmp_path, outcome, labels):
+    path = tmp_path / "feedback.jsonl"
+    event = make_triage_feedback_event(
+        result(), outcome, labels, reviewer_id="operator",
+        deidentified_text="Can I get my money back?", review_seconds=4.5,
+    )
+    append_feedback(path, event)
+    assert load_feedback(path) == [event]
+    assert feedback_metrics([event])["triage"]["median_review_seconds"] == 4.5
+    assert retraining_candidates([event]).intent.tolist() == (labels if outcome == "ROUTED" else [])
+
+
+def test_triage_records_suggestions_and_queue_changes():
+    proposal = result()
+    proposal["classification"]["intent"]["top_k"] = [
+        {"label": "track_order"}, {"label": "get_refund"}, {"label": "track_refund"}
+    ]
+    event = make_triage_feedback_event(proposal, "ROUTED", ["get_refund"], reviewer_id="operator")
+    summary = feedback_metrics([event])["triage"]
+    assert summary["correct_in_top3"] == summary["suggested_queue_changed"] == 1
+    with pytest.raises(ValueError, match="number of selected intents"):
+        make_triage_feedback_event(proposal, "NEEDS_CLARIFICATION", ["get_refund"], reviewer_id="operator")

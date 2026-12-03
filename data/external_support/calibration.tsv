@@ -1,0 +1,52 @@
+case_id	intent	text	source	group_id	original_label
+abcd-2159	payment_issue	hi. my name is . i am trying to purchase calvin klein jeans, but my credit card keeps declining. please help.	abcd	abcd-2159	credit_card
+abcd-7199	track_refund	hey i'm checking in on the status of a refund you were giving	abcd	abcd-7199	refund_status
+abcd-8641	track_refund	i need you to check on my refund.	abcd	abcd-8641	refund_status
+abcd-3252	edit_account	i want to change name on my account.	abcd	abcd-3252	manage_change_name
+abcd-4762	recover_password	i just need to reset my password	abcd	abcd-4762	recover_password
+abcd-10022	track_order	hi, can you please check on my shipping status? my package never arrived.	abcd	abcd-10022	missing
+abcd-4232	recover_password	so dumb problem maybe but i can't remember which password i used for you and now i can't get in	abcd	abcd-4232	recover_password
+abcd-2359	payment_issue	yes i'm trying to found out m=why my card keeps getting rejected when i'm trying to make a purchase	abcd	abcd-2359	credit_card
+abcd-4198	track_order	hi, i wanted to check on my shipping status. i ordered it 9 days ago, and haven't gotten it yet	abcd	abcd-4198	missing
+abcd-4090	payment_issue	hello i am wanting to purchase something but my credit card keeps getting rejected	abcd	abcd-4090	credit_card
+abcd-3472	payment_issue	hello, i am trying to purchase something off the website and my credit card keeps getting rejected.	abcd	abcd-3472	credit_card
+abcd-8844	recover_password	i needed to check my account for information on my order, but i forgot my password.	abcd	abcd-8844	recover_password
+abcd-2048	payment_issue	i need to have a charge taken off my account because i got charged for something i never bought.	abcd	abcd-2048	mistimed_billing_never_bought
+abcd-7243	payment_issue	hi i was charged for an order, but i didn't buy anything.	abcd	abcd-7243	mistimed_billing_never_bought
+abcd-7589	track_order	hi there. i need to check on a package i ordered but never received. it's been 5 days.	abcd	abcd-7589	missing
+abcd-9820	track_order	i think my order may be missing. i ordered it 9 days ago and still have not received it	abcd	abcd-9820	missing
+abcd-5931	track_refund	i would like to check the status of my refund.	abcd	abcd-5931	refund_status
+abcd-8734	payment_issue	hi! my credit card keeps getting rejected	abcd	abcd-8734	credit_card
+abcd-9294	track_refund	i’m checking on the status of a refund because i also would like to refund the boots that i ordered as well	abcd	abcd-9294	refund_update
+abcd-3129	recover_password	hi, my name's . i seem to have forgotten my password	abcd	abcd-3129	recover_password
+abcd-2153	track_refund	i have a return that was marked as completed about a week ago and the charge still has not been reveresed on my statement yet.	abcd	abcd-2153	mistimed_billing_already_returned
+abcd-5646	track_refund	hi! 4 days ago, i requested a refund and i just want to check the status of my refund.	abcd	abcd-5646	refund_status
+abcd-7321	recover_password	hi, i need to access my account but i forgot my password	abcd	abcd-7321	recover_password
+abcd-2996	track_order	hi, can i check on my shipping status of an order i placed?	abcd	abcd-2996	missing
+abcd-8063	get_refund	i would like to get a refund before the item ships because i have changed my mind on the item i bought.	abcd	abcd-8063	refund_initiate
+abcd-3514	payment_issue	i have been trying to place an order, but my credit card keep getting rejected.	abcd	abcd-3514	credit_card
+abcd-9215	recover_password	hi, i can't access my account because i lost my password.	abcd	abcd-9215	recover_password
+abcd-9766	track_order	hi. i wanted to check on the status of my shipment because i haven't received my package.	abcd	abcd-9766	missing
+abcd-9061	track_order	i want to check on the status of an order i made that didn't receive.	abcd	abcd-9061	missing
+abcd-3823	track_refund	i was wondering where my refund is at in processing?	abcd	abcd-3823	refund_update
+abcd-4275	get_refund	can i get a refund on an item?	abcd	abcd-4275	refund_initiate
+abcd-9632	recover_password	this is a little embarrassing and i'm going to blame it on being stuck in the house for four weeks. i can't see my shopping history online because i forgot my password.	abcd	abcd-9632	recover_password
+abcd-9772	track_order	yes, i still haven't received my package	abcd	abcd-9772	missing
+abcd-4990	recover_password	i want to view my shopping history, but i can't access my account because i forgot my password.	abcd	abcd-4990	recover_password
+abcd-4487	recover_password	i wanted to check my order history but i am unable to login as i forgot my password.	abcd	abcd-4487	recover_password
+abcd-6654	track_refund	i would like to the state of my refund	abcd	abcd-6654	refund_update
+abcd-1472	edit_account	i want to change the name on my account becuase it is spelled incorrectly	abcd	abcd-1472	manage_change_name
+abcd-9929	payment_issue	hi. i'm trying to finalize my purchase but for some reason my credit card keeps getting declined. can you help me?	abcd	abcd-9929	credit_card
+abcd-2971	get_refund	i would like a refund i just brought the item but have changed my mind	abcd	abcd-2971	refund_initiate
+abcd-3188	edit_account	hi, how do i change my phone number on my account? it is off by one digit. thanks.	abcd	abcd-3188	manage_change_phone
+abcd-1269	track_order	i want to know status of my order, shipping wise?	abcd	abcd-1269	missing
+abcd-6995	payment_issue	i would like to buy something but it won't accept my credit card. it keeps saying invalid.	abcd	abcd-6995	credit_card
+abcd-7279	track_refund	hi. i am checking status of refund please	abcd	abcd-7279	refund_update
+abcd-567	track_refund	i need to check on a refund from an item i no longer needed.	abcd	abcd-567	refund_update
+abcd-10370	recover_password	hello! i am such an airhead. i was trying to look at my account information but i can't login becuase i seem to have forgotten my password. can you help me?	abcd	abcd-10370	recover_password
+abcd-9151	track_refund	hello, i would like to know the status of my refund	abcd	abcd-9151	refund_status
+abcd-6090	track_refund	hello, i'm here to check the status of my refund for the shirt i returned.	abcd	abcd-6090	refund_status
+abcd-9662	recover_password	hi. my name is . i need to access my account, but i forgot my password.	abcd	abcd-9662	recover_password
+abcd-9537	payment_issue	i've got my eye on this really nice jacket, but my credit card keeps getting rejected when i try to buy it. i need to find out why so i can buy the coat.	abcd	abcd-9537	credit_card
+abcd-8463	track_order	hey, i haven't gotten my package yet. just want to check on the shipping status.	abcd	abcd-8463	missing
+abcd-6162	recover_password	i am trying to access you my history but i forgot my password.	abcd	abcd-6162	recover_password

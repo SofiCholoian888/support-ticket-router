@@ -12,3 +12,6 @@ models/encoder/model.onnx binary
 # External evaluation and predictions have published byte-level checksums.
 data/eval/ecommerce_external_locked.csv -text
 reports/ecommerce_external_predictions.csv -text
+
+# Preserve the external split checksums used by the benchmark and notebook.
+data/external_support/*.tsv -text

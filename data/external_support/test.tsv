@@ -1,0 +1,188 @@
+case_id	intent	text	source	group_id	original_label
+abcd-8068	payment_issue	hi. i am trying to make a purchase but my credit card keeps declining.	abcd	abcd-8068	credit_card
+abcd-3585	OOD	hi. my name is . my order id is <order_id>. the promo code i tried to use on these michael kors jeans keeps saying it's invalid.	abcd	abcd-3585	promo_code_invalid
+abcd-1941	edit_account	i noticed my phone number was wrong and i need to fix it.	abcd	abcd-1941	manage_change_phone
+abcd-5177	OOD	the search bar isn't working	abcd	abcd-5177	search_results
+abcd-399	OOD	hello! hope you can help me out. every time i search for a particular pair of <name>, i can't seem to get any results! can you help me find these?	abcd	abcd-399	search_results
+abcd-6601	recover_password	hi i forgot my password to my account. my name is .	abcd	abcd-6601	recover_password
+abcd-8137	OOD	i got a promo code two days ago, it doesnt seem to be working though	abcd	abcd-8137	promo_code_invalid
+abcd-5869	OOD	i am getting really frustrated because it seems like many of your items are always out of stock.	abcd	abcd-5869	out_of_stock_general
+abcd-169	track_order	hi. i never received my package. can i please get it resent?	abcd	abcd-169	missing
+abcd-8450	OOD	hi i want to view your shopping history online. however, you cannot access your account because you forgot your username.	abcd	abcd-8450	recover_username
+abcd-3601	OOD	i just wanted to put in a complaint because the item i am trying to order is out of stock	abcd	abcd-3601	out_of_stock_one_item
+abcd-6799	OOD	hello, i'm trying to buy a calvin klein jacket but it's out of stock. do you know when it will be back in stock or how i can get it?	abcd	abcd-6799	out_of_stock_one_item
+abcd-8464	OOD	would like to check order status online but cant access my account since i forgot my username	abcd	abcd-8464	recover_username
+abcd-10543	OOD	hey. why are some many items always out of stock?	abcd	abcd-10543	out_of_stock_general
+abcd-10315	track_order	hi, i have never received my package and i've been waiting 9 days. could you check on that for me please?	abcd	abcd-10315	missing
+abcd-7040	OOD	hi. my name is . i would like to purchase this calvin klein jacket for $<amount>, but it is out of stock and i am not happy.	abcd	abcd-7040	out_of_stock_one_item
+abcd-340	OOD	hello, i am and i need help with an item out of stock	abcd	abcd-340	out_of_stock_one_item
+abcd-3548	recover_password	hi, i wanted to check on my order but i forgot my password. can you help me?	abcd	abcd-3548	recover_password
+abcd-1586	OOD	i want to check on an order that i made but i lost my phone that i use for 2 factor authentication so i can't get to anything	abcd	abcd-1586	reset_2fa
+abcd-5933	OOD	i was trying to view a recent order of mine, but i seem to have forgotten my username	abcd	abcd-5933	recover_username
+abcd-433	AMBIGUOUS	hi. i have question about my order.	abcd	abcd-433	search_results
+abcd-10571	OOD	hi, i want to complain because the jacket i want is out of stock	abcd	abcd-10571	out_of_stock_one_item
+abcd-5626	OOD	hi, i have forgotten my username, can you help?	abcd	abcd-5626	recover_username
+abcd-3259	OOD	i need to change my phone number for the two-factor authentification	abcd	abcd-3259	reset_2fa
+abcd-9530	track_order	my order was not received and i want to see if it has shipped.	abcd	abcd-9530	missing
+abcd-9381	OOD	hi. i have this promo code but i just can't get it to work.	abcd	abcd-9381	promo_code_invalid
+abcd-8102	track_refund	hello, i have completed a return and would like to check on the status of my refund please	abcd	abcd-8102	refund_status
+abcd-1350	OOD	i want some boots but it says you're out of stock	abcd	abcd-1350	out_of_stock_one_item
+abcd-7387	recover_password	hi i can't log into my account because i forgot my password. can you help?	abcd	abcd-7387	recover_password
+abcd-1351	OOD	hi, i am a little frustrated. i was looking to buy this jacket for my son for his birthday. it was available yesterday, but now it is out of stock.	abcd	abcd-1351	out_of_stock_one_item
+abcd-4584	OOD	i cant access account cause i lost phone that had two factor authentication	abcd	abcd-4584	reset_2fa
+abcd-6942	track_refund	i wanna know the state of my refund	abcd	abcd-6942	refund_update
+abcd-7096	OOD	every time i search for an item there are 0 results are being returned, it's frustrating	abcd	abcd-7096	search_results
+abcd-1246	edit_account	hello, i'd like to change the phone number on my account	abcd	abcd-1246	manage_change_phone
+abcd-1008	OOD	items are always out of stock. whats the problem?	abcd	abcd-1008	out_of_stock_general
+abcd-9737	get_refund	hey, i bought a shirt but my wife said she hates it so i don't want to get it anymore. can i get a refund?	abcd	abcd-9737	refund_initiate
+abcd-5433	OOD	hello, i would like to complain that some michael kors boots i want are out of stock	abcd	abcd-5433	out_of_stock_one_item
+abcd-1711	payment_issue	my credit card keeps getting rejected.	abcd	abcd-1711	credit_card
+abcd-4551	payment_issue	hello, i was charged for an order even though i didn't buy anything. would you be able to help?	abcd	abcd-4551	mistimed_billing_never_bought
+abcd-1403	track_order	i need to check on the status of my order? it's been 9 days	abcd	abcd-1403	missing
+abcd-1859	AMBIGUOUS	hi i have a question about my order	abcd	abcd-1859	refund_update
+abcd-4188	payment_issue	i'm trying to buy some boots, but my credit card keeps getting rejected. i don't know why it would be invalid.	abcd	abcd-4188	credit_card
+abcd-4061	payment_issue	i was charged for an order and i did not buy anything	abcd	abcd-4061	mistimed_billing_never_bought
+abcd-5386	recover_password	hi. my name is . i forgot my password and am unable to access my account. can you help me with this?	abcd	abcd-5386	recover_password
+abcd-1201	payment_issue	hello, i tried to purchase a jacket but my credit card was rejected.	abcd	abcd-1201	credit_card
+abcd-8614	track_order	can you please check the status on my order.	abcd	abcd-8614	missing
+abcd-1170	OOD	hello, i bought a pair of michael kors jeans and when i went to use the promo code i have. i was told it was invalid.	abcd	abcd-1170	promo_code_invalid
+abcd-10012	track_refund	hello. i need to check on a recent refund for a return i did.	abcd	abcd-10012	refund_status
+abcd-427	edit_account	hi, my name on my account is misspelled, can we fix that please?	abcd	abcd-427	manage_change_name
+abcd-1540	OOD	hello, i'm disappointed that an item i wanted to order is out of stock	abcd	abcd-1540	out_of_stock_one_item
+abcd-9452	track_refund	hello, i would like to check the status of my refund	abcd	abcd-9452	refund_status
+abcd-5845	OOD	hello. i really wanted a pair of boots and they are out of stock. can you tell me when it will be in stock and when i can get it delivered?	abcd	abcd-5845	out_of_stock_one_item
+abcd-5566	OOD	hi i can't get into my account because i have the 2fa set up and i lost my phone.	abcd	abcd-5566	reset_2fa
+abcd-7859	track_refund	i am checking on the status of my refund?	abcd	abcd-7859	refund_update
+abcd-6507	payment_issue	hello, i'm trying to buy something, but my card keeps getting declined, any ideas?	abcd	abcd-6507	credit_card
+abcd-7129	track_refund	yes i would like to check the status of my refund	abcd	abcd-7129	refund_status
+abcd-4719	OOD	i'm interested in buying a pair of jeans but i see it's out of stock	abcd	abcd-4719	out_of_stock_one_item
+abcd-3743	payment_issue	i have been charged for an order that i never made	abcd	abcd-3743	mistimed_billing_never_bought
+abcd-7817	track_refund	can you help look up the status of my refund?	abcd	abcd-7817	refund_status
+abcd-4488	payment_issue	hi i'd like to buy something but i can't because my credit card keeps getting rejected	abcd	abcd-4488	credit_card
+abcd-7049	payment_issue	i was charged for an order that i never made.	abcd	abcd-7049	mistimed_billing_never_bought
+abcd-9805	OOD	the search bar isn't working properly.	abcd	abcd-9805	search_results
+abcd-5972	OOD	hello, i dont know what is going on but every time i search for an item i get 0 results	abcd	abcd-5972	search_results
+abcd-5585	payment_issue	i was charged for an order that i never placed, and i wanted to check on the situation.	abcd	abcd-5585	mistimed_billing_never_bought
+abcd-10408	track_order	hi! i need to check on my shipping status	abcd	abcd-10408	missing
+abcd-10123	OOD	hello, i want to view my shopping history, but i can't remember my username.	abcd	abcd-10123	recover_username
+abcd-7555	OOD	hi. my name is . i need to check my order status, but i lost the phone i use for two-factor authentication. can you assist with this?	abcd	abcd-7555	reset_2fa
+abcd-3425	recover_password	hi, can you help me recover my account password?	abcd	abcd-3425	recover_password
+abcd-2421	OOD	i have forgotten my username. can you find it for me?	abcd	abcd-2421	recover_username
+abcd-7301	recover_password	hi, i forgot my password. i am trying to get in to modify and check my order.	abcd	abcd-7301	recover_password
+abcd-9115	OOD	oh man, well i placed an order but now i can't check on it because i lost my phone that as two factor authentication on it.	abcd	abcd-9115	reset_2fa
+abcd-9144	recover_password	hi! i need to access my account but i forgot my password.	abcd	abcd-9144	recover_password
+abcd-6104	track_refund	hi! i was calling coz i have already completed the return process but the charge on my billing statement has not been reversed	abcd	abcd-6104	mistimed_billing_already_returned
+abcd-3619	OOD	hi. every time i try to search for something, no results are showing up.	abcd	abcd-3619	search_results
+abcd-2916	edit_account	my name is spelled incorrectly on my account and i would like to get that changed.	abcd	abcd-2916	manage_change_name
+abcd-5525	recover_password	i need to sign into my account and have forgotten my password :(	abcd	abcd-5525	recover_password
+abcd-1129	recover_password	hi, i wanted to check out my order status online myself, but i've forgotten my password. could you help me out?	abcd	abcd-1129	recover_password
+abcd-6233	OOD	hi there, the promo code i'm trying to use is wrong, it isn't working. can you help me?	abcd	abcd-6233	promo_code_invalid
+abcd-5575	track_order	i would like to check the shipping status because i never received my package it has been 9 days	abcd	abcd-5575	missing
+abcd-6435	get_refund	hello, i would like to get a refund because an item i purchased is not what i want	abcd	abcd-6435	refund_initiate
+abcd-9453	OOD	hi. it seems like everything is always out of stock. this is very frustrating!!	abcd	abcd-9453	out_of_stock_general
+abcd-8129	track_order	hello, i never received my package and would like to know the status of it.	abcd	abcd-8129	missing
+abcd-9220	track_refund	hi, can you please check on my refund status for a return i made please	abcd	abcd-9220	refund_status
+abcd-3521	OOD	yes, once again, you're out of stock on items that i want to puchase.	abcd	abcd-3521	out_of_stock_general
+abcd-4822	track_order	hi i'd like to check on shipping status because my package was never received.	abcd	abcd-4822	missing
+abcd-8442	OOD	hi. i was lookign to buy a nice pair of ck boots for my wife but for some reason the search bar keeps giving me completely unrelated results...	abcd	abcd-8442	search_results
+abcd-585	track_order	hello! my name is . i'm reaching out today to inquire about the status of my package. the tracking said it was delivered but i have not received it.	abcd	abcd-585	missing
+abcd-1792	recover_password	hi. i want to see my shopping history, but i forgot my password. can you help me?	abcd	abcd-1792	recover_password
+abcd-6619	OOD	i'm trying to order something that is out of stock, is there any way you can help me order it still?	abcd	abcd-6619	out_of_stock_one_item
+abcd-8855	track_refund	hi! i was calling to check the status of my refund please. i have been expecting this refund and wanted to double check	abcd	abcd-8855	refund_status
+abcd-3272	track_order	i need to check the status of my order. i haven't received it yet.	abcd	abcd-3272	missing
+abcd-5372	OOD	hello, i've been trying to buy this pair of tommy hilfiger jeans for two months now and it always seems to be out of stock.	abcd	abcd-5372	out_of_stock_one_item
+abcd-2000	OOD	hi, i can not access my account because i have forgotten my username	abcd	abcd-2000	recover_username
+abcd-10192	OOD	i'm trying to buy some items from your site but they're always out of stock	abcd	abcd-10192	out_of_stock_general
+abcd-3013	get_refund	hi, i need to get a refund for this shirt. i don't want it anymore	abcd	abcd-3013	refund_initiate
+abcd-2690	OOD	hey, so i'm trying to get this shirt but it's always out of stock.	abcd	abcd-2690	out_of_stock_one_item
+abcd-1168	track_order	i wanna check my shipping status cause i did not get my item	abcd	abcd-1168	missing
+abcd-7747	track_refund	i completed my return a little over 10 days ago at this point and i am still not seeing it as being reversed on my statement	abcd	abcd-7747	mistimed_billing_already_returned
+abcd-431	track_refund	hi, i returned an item and the charge on my statement hasn't been reversed even though the return shows as completed	abcd	abcd-431	mistimed_billing_already_returned
+abcd-9691	payment_issue	i was charged for an order that i never bought.	abcd	abcd-9691	mistimed_billing_never_bought
+abcd-215	payment_issue	hi, i'm trying to buy a shirt but my credit card is getting rejected	abcd	abcd-215	credit_card
+abcd-7412	OOD	please reset the two factor authentication.	abcd	abcd-7412	reset_2fa
+abcd-6339	OOD	hi i'm only getting a spinning wheel in the search bar. the search isn't working for me.	abcd	abcd-6339	search_results
+abcd-6620	OOD	yes i'm trying use one of your promo codes and its keeping saying invalid	abcd	abcd-6620	promo_code_invalid
+abcd-10259	get_refund	i would like a refund because i have changed my mind on the item i purchased	abcd	abcd-10259	refund_initiate
+abcd-2660	edit_account	i wanna change the phone number on my account now.	abcd	abcd-2660	manage_change_phone
+abcd-2723	OOD	hello, i am trying to use a promo code and it is coming up as invlaid	abcd	abcd-2723	promo_code_invalid
+abcd-10219	OOD	i wanted to check my order information on my account, but i can't remember my username.	abcd	abcd-10219	recover_username
+abcd-3225	OOD	i forgot my username like a moron. can you help me?	abcd	abcd-3225	recover_username
+abcd-4911	payment_issue	hi! i am trying to buy a pair of jeans but somehow my card keeps getting rejected.	abcd	abcd-4911	credit_card
+abcd-3332	track_refund	hello, i want to know the status of my refund.	abcd	abcd-3332	refund_status
+abcd-2100	recover_password	hi! i want to check to see if my order has been shipped yet. however i forgot my password to my account. can you help me?	abcd	abcd-2100	recover_password
+abcd-7967	recover_password	i was trying to see my shopping history online but i seem to have forgotten my password	abcd	abcd-7967	recover_password
+abcd-2044	edit_account	hello, can you help me change the phone number on my account? i accidentally put in the wrong one.	abcd	abcd-2044	manage_change_phone
+abcd-4961	get_refund	hello, i would like to get a refund for a shirt i purchased	abcd	abcd-4961	refund_initiate
+abcd-3790	OOD	search is taking a long time all i see is a spinning wheel. what is going on? search bar does not work	abcd	abcd-3790	search_results
+abcd-6011	OOD	whenever i search for anything i am not getting any results.	abcd	abcd-6011	search_results
+abcd-8523	recover_password	hi i forgot my password	abcd	abcd-8523	recover_password
+abcd-10290	OOD	hello, i am trying to use a promo code and it keeps telling me it is invalid	abcd	abcd-10290	promo_code_out_of_date
+abcd-7536	track_order	hello. can i check on my shipping status for an order? i never received my package and i've been waiting 9 days.	abcd	abcd-7536	missing
+abcd-6643	OOD	i really want the calvin klein shirt but it is out of stock.	abcd	abcd-6643	out_of_stock_one_item
+abcd-379	OOD	i recently ordered this tommy hilfiger shirt and was told it was out of stock. i’ve ordered other items and they are always out of stock. really getting angry about this.	abcd	abcd-379	out_of_stock_general
+abcd-5531	track_refund	i want to know when to expect my refund for the <name>	abcd	abcd-5531	refund_update
+abcd-5166	OOD	hi, i know this sounds silly but i forgot my username and i can't get into my account.	abcd	abcd-5166	recover_username
+abcd-6626	recover_password	i am trying to log into my account and can't remember my password	abcd	abcd-6626	recover_password
+abcd-5436	get_refund	hi. my name is . my order id is <order_id>. i want a refund for these <name> if possible.	abcd	abcd-5436	refund_initiate
+abcd-9943	OOD	hi! the promo code i'm trying to use isnt working	abcd	abcd-9943	promo_code_out_of_date
+abcd-7204	recover_password	hi! i was trying to access my account but i seem to have forgotten my password	abcd	abcd-7204	recover_password
+abcd-4539	OOD	hi there, i keep trying to buy this one shirt but you are always out of stock. this is unacceptable, i am a gold member!!	abcd	abcd-4539	out_of_stock_general
+abcd-9676	OOD	hello. i forgot my username and can't log in.	abcd	abcd-9676	recover_username
+abcd-8241	OOD	hi, i can't access my account because i lost my phone. can you help me turn off the two factor authentication?	abcd	abcd-8241	reset_2fa
+abcd-2715	OOD	whenever i try to search for something, i just see the spinning wheel and i never get the results. it is very frustrating.	abcd	abcd-2715	search_results
+abcd-4120	OOD	hi i'm really upset about this shirt always being out of stock.	abcd	abcd-4120	out_of_stock_general
+abcd-1822	recover_password	hi, i need to check an order but i forgot my password.	abcd	abcd-1822	recover_password
+abcd-2732	OOD	hello, i have forgotten my username :)	abcd	abcd-2732	recover_username
+abcd-7282	recover_password	hi there! i'm trying to view my shopping history but can't seem to access my account. i think i have forgotten my password	abcd	abcd-7282	recover_password
+abcd-7675	OOD	can you please tell me my username. i completely forgot it. thanks.	abcd	abcd-7675	recover_username
+abcd-2300	edit_account	hello, the phone number is incorrect on my account. i made a typo when inputing it. can you help me get it updated?	abcd	abcd-2300	manage_change_phone
+abcd-9454	track_refund	hi. i would like to get the status of my refund and the payment method being used.	abcd	abcd-9454	refund_status
+abcd-6965	OOD	hello i recieved a promo code 8 days ago and i am trying to use it on this order but it is saying the code is invalid, can you please help me with this?	abcd	abcd-6965	promo_code_out_of_date
+abcd-1198	recover_password	hello! i am trying to view my shopping history, but i can't get in to my account. i think i forgot my password	abcd	abcd-1198	recover_password
+abcd-10082	OOD	when i search for something, the results don't match my search	abcd	abcd-10082	search_results
+abcd-6370	OOD	hi so many of your items are always out of stock. it's very frustrating.	abcd	abcd-6370	out_of_stock_general
+abcd-7986	OOD	hello. i forgot my username lol.	abcd	abcd-7986	recover_username
+abcd-2677	OOD	hi! i had a promo code that is not working. it says invalid	abcd	abcd-2677	promo_code_invalid
+abcd-3010	track_order	i have been waiting for my order for 9 days, i need to check the shipping status. my account id is <account_id>, and the orer id is <order_id>	abcd	abcd-3010	missing
+abcd-2317	OOD	hi i lost my phone number for my two factor authentication	abcd	abcd-2317	reset_2fa
+abcd-1087	payment_issue	i'd like to place an order but my credit card keeps being rejected.	abcd	abcd-1087	credit_card
+abcd-6486	OOD	i forgot my username and would like to have access to my account to check for more information on an order	abcd	abcd-6486	recover_username
+abcd-6513	track_order	hey, here. i placed an order waaaaaaaaay back in october and never received it. wtf?	abcd	abcd-6513	missing
+abcd-3234	track_refund	hello. i completed a return with you guys and have not seen my charge reverse yet	abcd	abcd-3234	mistimed_billing_already_returned
+abcd-6992	payment_issue	hi there, i'm trying to make a purchase but for some reason my credit card keeps getting rejected. i'm trying to figure out why it is deemed invalid.	abcd	abcd-6992	credit_card
+abcd-7425	OOD	why is the jeans out of stock?	abcd	abcd-7425	out_of_stock_one_item
+abcd-4972	OOD	i've been trying to search for jeans, but every time i do, it tells me there are no results.	abcd	abcd-4972	search_results
+abcd-210	edit_account	i want to change the name on my account. it's spelled wrong.	abcd	abcd-210	manage_change_name
+abcd-8574	recover_password	hola, i'm trying to check my order status but i forgot my password	abcd	abcd-8574	recover_password
+abcd-8460	OOD	hello. i am trying to order a michael kors jacket, but it says it's out of stock	abcd	abcd-8460	out_of_stock_one_item
+abcd-8354	track_refund	hi there just checking on the status of my refund.	abcd	abcd-8354	refund_status
+abcd-8271	track_refund	i want to double check my refund status	abcd	abcd-8271	refund_status
+abcd-7091	payment_issue	hello, i'm reaching out because i was charged for an item that i didn't even buy.	abcd	abcd-7091	mistimed_billing_never_bought
+abcd-2284	payment_issue	i am trying to purchase a jacket but my credit card keeps getting rejected.	abcd	abcd-2284	credit_card
+abcd-6559	OOD	good morning. i used a promo code i received but it s not working properly	abcd	abcd-6559	promo_code_out_of_date
+abcd-2139	OOD	hi i wanted to check on my order status but i lost my file with my username and i can't log in	abcd	abcd-2139	recover_username
+abcd-4947	OOD	i can't access my account since i lost my phone that i used for the two factor authentication. i would like to log into my account	abcd	abcd-4947	reset_2fa
+abcd-6382	track_order	yes i would like to check the status of my my shipping. because i still haven't received it	abcd	abcd-6382	missing
+abcd-10424	payment_issue	hello i'm having trouble getting your site to accept my card right now	abcd	abcd-10424	credit_card
+abcd-3299	AMBIGUOUS	i have a question about my account	abcd	abcd-3299	credit_card
+abcd-6395	OOD	hey, i need some help with my promo code. it keeps saying invalid.	abcd	abcd-6395	promo_code_out_of_date
+abcd-5787	track_refund	i need need to check the state of my refund. can you help?	abcd	abcd-5787	refund_update
+abcd-10194	payment_issue	help! my credit card keeps getting rejected when i try to buy stuff.	abcd	abcd-10194	credit_card
+abcd-7331	get_refund	hi i just bought the michael kors jeans and i would like a refund becuase i changed my mind	abcd	abcd-7331	refund_initiate
+abcd-10468	recover_password	hi! i forgot my password to my account	abcd	abcd-10468	recover_password
+abcd-4665	OOD	i've been trying to order this tommy hilfiger jacket for months and it is always out of stock.	abcd	abcd-4665	out_of_stock_general
+abcd-4672	OOD	i forgot my username, and can't access my account.	abcd	abcd-4672	recover_username
+abcd-513	OOD	hi, i am trying out this promotional code online and it is not working.	abcd	abcd-513	promo_code_out_of_date
+abcd-8630	recover_password	hi! i was trying to access my account online to check the status of my order but i seem to have forgotten my password	abcd	abcd-8630	recover_password
+abcd-6259	track_refund	hi, can you let me know the state of my refund, because i would like to return somemthing else.	abcd	abcd-6259	refund_update
+abcd-8643	track_order	i haven't recieved package	abcd	abcd-8643	missing
+abcd-10228	get_refund	i want a refund because i changed my mind after buying the item.	abcd	abcd-10228	refund_initiate
+abcd-7548	track_order	hello, i would like to check on the shipping status for my order as i have yet to receive it	abcd	abcd-7548	missing
+abcd-5410	track_refund	hi! i am expecting a refund and wanted to double check the status of the refund please	abcd	abcd-5410	refund_status
+abcd-7844	track_order	hello, i made an order recently and the package hasn't arrived yet. i would like to know the status of it.	abcd	abcd-7844	missing
+abcd-9196	OOD	i lost my two-factor authentication phoe but i want to see my shit	abcd	abcd-9196	reset_2fa
+abcd-1352	OOD	hi! i am so frustrated with your site because items always seem to be out of stock. when i find something that i really like, it always seems to be out of stock....	abcd	abcd-1352	out_of_stock_general
+abcd-8833	OOD	search isn't working right for me	abcd	abcd-8833	search_results
+abcd-405	edit_account	hi! i need to change the phone number on my account	abcd	abcd-405	manage_change_phone
+abcd-8984	payment_issue	hello. i wanted to purchase something, but my credit card keeps getting rejected.	abcd	abcd-8984	credit_card

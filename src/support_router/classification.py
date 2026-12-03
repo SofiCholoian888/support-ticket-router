@@ -17,6 +17,50 @@ from .taxonomy import (
 from .text import preprocess
 
 
+def routing_decision(policy, signals, confidence, margin, similarity):
+    """Apply the single-intent routing policy shared by serving and evaluation."""
+    input_reasons = list(signals["input_reasons"])
+    flags = list(signals["risk_flags"])
+    reason_codes = input_reasons + [f"{flag}_REVIEW" for flag in flags]
+
+    status = "MANUAL_REVIEW"
+    review_required = True
+    if "POSSIBLY_UNSUPPORTED_LANGUAGE" in input_reasons or "INSUFFICIENT_SUPPORTED_TEXT" in input_reasons:
+        status = "OOD"
+        reason_codes.append("INPUT_OUTSIDE_SUPPORTED_ENGLISH_TEXT")
+    elif (policy.get("validation_status") == "VALIDATED"
+          and policy.get("minimum_confidence") is not None
+          and policy.get("minimum_similarity") is not None):
+        confidence_floor = float(policy["minimum_confidence"])
+        similarity_floor = float(policy["minimum_similarity"])
+        if not 0.0 <= confidence_floor <= 1.0 or not 0.0 <= similarity_floor <= 1.0:
+            raise ValueError("Classification thresholds must be between zero and one")
+        margin_floor = float(policy.get("minimum_margin", 0.0))
+        if not 0.0 <= margin_floor <= 1.0:
+            raise ValueError("minimum_margin must be between zero and one")
+        if similarity is None:
+            status = "OOD"
+            reason_codes.append("TRAINING_SIMILARITY_UNAVAILABLE")
+        elif similarity < similarity_floor:
+            status = "OOD"
+            reason_codes.append("LOW_TRAINING_SIMILARITY")
+        elif confidence < confidence_floor:
+            status = "MANUAL_REVIEW"
+            reason_codes.append("LOW_INTENT_CONFIDENCE")
+        elif margin < margin_floor:
+            status = "AMBIGUOUS"
+            reason_codes.append("SMALL_TOP_INTENT_MARGIN")
+        elif flags or input_reasons:
+            status = "MANUAL_REVIEW"
+        else:
+            status = "CLASSIFIED"
+            review_required = False
+    else:
+        reason_codes.append("CLASSIFICATION_THRESHOLDS_NOT_VALIDATED")
+
+    return status, review_required, reason_codes
+
+
 def classify_text(text: str, model, *, top_k: int = 5) -> dict:
     """Predict one intent and derive its parent; unvalidated thresholds require review."""
     if not isinstance(text, str) or len(text) > MAX_TEXT_CHARS or not preprocess(text):
@@ -63,47 +107,10 @@ def classify_text(text: str, model, *, top_k: int = 5) -> dict:
             raise ValueError("MODEL_INVALID_SIMILARITY")
         similarity = min(score, 1.0)
 
-    policy = getattr(model, "policy", {}) or {}
-    input_reasons = list(signals["input_reasons"])
-    flags = list(signals["risk_flags"])
-    reason_codes = list(input_reasons)
-    reason_codes.extend(f"{flag}_REVIEW" for flag in flags)
-
-    status = "MANUAL_REVIEW"
-    review_required = True
-    if "POSSIBLY_UNSUPPORTED_LANGUAGE" in input_reasons or "INSUFFICIENT_SUPPORTED_TEXT" in input_reasons:
-        status = "OOD"
-        reason_codes.append("INPUT_OUTSIDE_SUPPORTED_ENGLISH_TEXT")
-    elif (policy.get("validation_status") == "VALIDATED"
-          and policy.get("minimum_confidence") is not None
-          and policy.get("minimum_similarity") is not None):
-        confidence_floor = float(policy["minimum_confidence"])
-        similarity_floor = float(policy["minimum_similarity"])
-        if not 0.0 <= confidence_floor <= 1.0 or not 0.0 <= similarity_floor <= 1.0:
-            raise ValueError("Classification thresholds must be between zero and one")
-        margin = confidence - float(probabilities[int(order[1])]) if len(order) > 1 else confidence
-        margin_floor = float(policy.get("minimum_margin", 0.0))
-        if not 0.0 <= margin_floor <= 1.0:
-            raise ValueError("minimum_margin must be between zero and one")
-        if similarity is None:
-            status = "OOD"
-            reason_codes.append("TRAINING_SIMILARITY_UNAVAILABLE")
-        elif similarity < similarity_floor:
-            status = "OOD"
-            reason_codes.append("LOW_TRAINING_SIMILARITY")
-        elif confidence < confidence_floor:
-            status = "MANUAL_REVIEW"
-            reason_codes.append("LOW_INTENT_CONFIDENCE")
-        elif margin < margin_floor:
-            status = "AMBIGUOUS"
-            reason_codes.append("SMALL_TOP_INTENT_MARGIN")
-        elif flags or input_reasons:
-            status = "MANUAL_REVIEW"
-        else:
-            status = "CLASSIFIED"
-            review_required = False
-    else:
-        reason_codes.append("CLASSIFICATION_THRESHOLDS_NOT_VALIDATED")
+    margin = confidence - float(probabilities[int(order[1])]) if len(order) > 1 else confidence
+    status, review_required, reason_codes = routing_decision(
+        getattr(model, "policy", {}) or {}, signals, confidence, margin, similarity,
+    )
 
     top = [
         {"label": classes[int(i)], "confidence": float(probabilities[int(i)])}
@@ -122,7 +129,7 @@ def classify_text(text: str, model, *, top_k: int = 5) -> dict:
         },
         "status": status,
         "review_required": review_required,
-        "risk_flags": flags,
+        "risk_flags": signals["risk_flags"],
         "reason_codes": list(dict.fromkeys(reason_codes)),
         "model": {"model_id": getattr(model, "model_id", "unidentified"),
                   "taxonomy_version": TAXONOMY_VERSION},
@@ -142,19 +149,65 @@ _REQUEST_START = (
     rf"(?:(?:please|can you|could you|would you)\s+)?(?:{_REQUEST_VERBS})\b"
     r"|(?:can|could|would) you\b"
 )
+_QUESTION_START = r"(?:how|what|when|where|which|why|is|are|do|does|did|can|could|would|will)\b"
+_WANT_START = r"I (?:also )?(?:need|want|would like)\b"
 _REQUEST_BOUNDARY = re.compile(
-    rf";\s*|(?<=[.!?])\s+(?=(?:also|additionally)\b|{_REQUEST_START})"
-    rf"|\s*\band\s+also\b\s*|\s*\band\s+(?={_REQUEST_START}|I (?:also )?(?:need|want)\b)"
-    r"|(?<=[,.;!?])\s+(?:also|additionally)\b\s*"
-    r"|\s*\bplus\b\s*(?=(?:please|I (?:need|want)|can you)\b)",
+    rf"[;\n]+\s*|(?<=[.!?])\s+(?=(?:also|additionally)\b|{_REQUEST_START}|{_QUESTION_START}|{_WANT_START})"
+    rf"|\s*\band\s+also\b\s*|\s*\band\s+(?={_REQUEST_START}|{_WANT_START})"
+    rf"|(?<=[,.;!?])\s+(?:also|additionally)\b\s*"
+    rf"|\s*\bplus\b\s*(?=(?:{_REQUEST_START}|{_QUESTION_START}|{_WANT_START}))",
     re.IGNORECASE,
 )
+_LEADING_ASIDE = re.compile(r"^(?:(?:also|additionally)\b[ ,]*)+", re.IGNORECASE)
+_REQUEST_CUE = re.compile(rf"^(?:{_REQUEST_START}|{_WANT_START}|please\b)", re.IGNORECASE)
+_QUESTION_CUE = re.compile(rf"^{_QUESTION_START}", re.IGNORECASE)
+_FOLLOW_UP = re.compile(
+    r"^(?:(?:can|could|would) you\s+)?(?:please\s+)?(?:"
+    r"check(?: (?:on )?(?:it|that|this|where it went)\b|\?)|"
+    r"(?:help|assist)(?: me)?(?: with (?:that|this)\b|\?)|"
+    r"(?:let me know|tell me|advise) (?:what (?:the next step is|to do)|how (?:to proceed|this should be resolved))\b"
+    r")|^what (?:is the next step|should i do(?: next)?)\b"
+    r"|^i (?:need|want|would like) (?:it|this|that|them)\b",
+    re.IGNORECASE,
+)
+_PAYMENT_PROBLEM = re.compile(
+    r"\b(?:card|payment|transaction)\b.{0,30}\b(?:declined|failed|rejected)\b"
+    r"|\b(?:charged twice|two debits|double charge)\b"
+)
+_OTHER_PAYMENT_REQUEST = re.compile(r"\b(?:receipts?|invoices?|wallets?|payment methods)\b")
 
 
 def split_request_clauses(text: str) -> list[str]:
     """Suggest standalone requests while keeping sentence punctuation."""
-    parts = [part.strip(" ,\t\r\n") for part in _REQUEST_BOUNDARY.split(text)]
-    return [part for part in parts if preprocess(part).strip(" .!?;")]
+    clauses = []
+    start = 0
+    for boundary in _REQUEST_BOUNDARY.finditer(text):
+        previous = text[start:boundary.start()].strip(" ,\t\r\n")
+        following = _LEADING_ASIDE.sub("", text[boundary.end():].lstrip()).lower()
+        if not previous or not following or _FOLLOW_UP.match(following):
+            continue
+        prior = _LEADING_ASIDE.sub("", previous)
+        independent = _REQUEST_CUE.match(prior) or (_QUESTION_CUE.match(prior) and prior.endswith("?"))
+        payment_then_document_or_method = (
+            _PAYMENT_PROBLEM.search(preprocess(previous)) and _OTHER_PAYMENT_REQUEST.search(following)
+        )
+        if (independent or payment_then_document_or_method) and (
+            _REQUEST_CUE.match(following) or (_QUESTION_CUE.match(following) and "?" in following)
+        ):
+            clauses.append(previous)
+            start = boundary.end()
+    tail = text[start:].strip(" ,\t\r\n")
+    if preprocess(tail).strip(" .!?;"):
+        clauses.append(tail)
+    return clauses
+
+
+def _unresolved_clauses(text, model, top_k):
+    result = classify_text(text, model, top_k=top_k)
+    if result["status"] == "CLASSIFIED":
+        result.update(status="MANUAL_REVIEW", review_required=True)
+    result["reason_codes"].append("POSSIBLE_MULTIPLE_REQUESTS")
+    return result
 
 
 def classify_text_multi(text: str, model, *, top_k: int = 5, max_intents: int = 5) -> dict:
@@ -166,12 +219,14 @@ def classify_text_multi(text: str, model, *, top_k: int = 5, max_intents: int = 
     if not isinstance(text, str) or len(text) > MAX_TEXT_CHARS:
         return classify_text(text, model, top_k=top_k)
     parts = split_request_clauses(text)
-    if len(parts) < 2 or len(parts) > max_intents:
+    if len(parts) < 2:
         return classify_text(text, model, top_k=top_k)
+    if len(parts) > max_intents:
+        return _unresolved_clauses(text, model, top_k)
 
     results = [classify_text(part, model, top_k=top_k) for part in parts]
     if any(not result.get("classification") or result["status"] == "OOD" for result in results):
-        return classify_text(text, model, top_k=top_k)
+        return _unresolved_clauses(text, model, top_k)
     by_intent = {}
     for result in results:
         classified = result["classification"]
@@ -185,7 +240,7 @@ def classify_text_multi(text: str, model, *, top_k: int = 5, max_intents: int = 
                 "top_k": intent["top_k"],
             }
     if len(by_intent) < 2:
-        return classify_text(text, model, top_k=top_k)
+        return _unresolved_clauses(text, model, top_k)
     full_signals = detect_signals(text)
     return {
         "schema_version": SCHEMA_VERSION,

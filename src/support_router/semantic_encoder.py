@@ -89,7 +89,7 @@ def encode(texts, directory=None, batch_size=64):
     texts = list(texts)
     if not texts:
         return np.empty((0,384),dtype=np.float32)
-    cache = _VECTORS[key]
+    cache = _VECTORS.setdefault(key, {})
     missing = list(dict.fromkeys(t for t in texts if _key(t) not in cache))
     # Dynamic quantization changes scales with batch composition. Encode each
     # sentence alone so notebook batches and interactive requests are identical.

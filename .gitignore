@@ -14,6 +14,7 @@ data/processed/intent_v1/
 # Intent-модель и паспорт создаются командой обучения.
 models/intent_classifier.joblib
 models/intent_classifier_meta.json
+models/pilot/
 # Релизный энкодер работает локально. Кеш обучающих эмбеддингов не публикуется.
 models/encoder/*
 !models/encoder/encoder_manifest.json

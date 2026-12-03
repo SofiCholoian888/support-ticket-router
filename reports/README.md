@@ -27,3 +27,7 @@
 ## Внешний ecommerce challenge
 
 [Результаты эксперимента](../docs/ecommerce_external_benchmark_results.md) связаны с JSON-отчётом `ecommerce_external_eval.json` и таблицей `ecommerce_external_predictions.csv`. В нём участвовали char LinearSVC с Platt, MiniLM и исследовательский каскад. [Локальные измерения](router_resource_benchmark.json) относятся к прежнему символьному bundle.
+
+## Адаптация на внешних обращениях
+
+Сравнение сохранённых артефактов через обработчик приложения находится в external_support_results.json и external_support_predictions.csv. Формирование выборок, происхождение и лицензии данных, результаты и команда запуска пилота описаны в [отчёте по адаптации](../docs/external_support.md).

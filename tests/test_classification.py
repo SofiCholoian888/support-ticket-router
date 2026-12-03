@@ -130,3 +130,27 @@ def test_independent_sentence_requests_retain_punctuation():
 ])
 def test_explanation_and_coordinated_objects_stay_with_request(message):
     assert split_request_clauses(message) == [message]
+
+
+@pytest.mark.parametrize("message", [
+    "My card was replaced after you sent the refund. Can you check where it went?",
+    "I was charged for an add-on I never used. Send that amount back.",
+    "The extra delivery fee should not have been taken. Please return that amount.",
+    "I need a refund. Please let me know what the next step is.",
+])
+def test_context_and_dependent_followups_stay_with_request(message):
+    assert split_request_clauses(message) == [message]
+
+
+def test_two_self_contained_questions_split():
+    assert split_request_clauses("What is your normal delivery time? How can I pay for an order?") == [
+        "What is your normal delivery time?", "How can I pay for an order?",
+    ]
+
+
+def test_unresolved_multiple_clauses_stay_in_review_with_validated_policy():
+    model = StubModel()
+    model.policy = {"validation_status": "VALIDATED", "minimum_confidence": 0.0, "minimum_similarity": 0.0}
+    result = classify_text_multi("Check my refund. Check my refund?", model)
+    assert result["review_required"]
+    assert "POSSIBLE_MULTIPLE_REQUESTS" in result["reason_codes"]
