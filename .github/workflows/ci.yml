@@ -78,3 +78,31 @@ jobs:
           python scripts/release_manifest.py --verify
       - name: Run full test suite
         run: python -m pytest -q
+
+  ecommerce-transformer:
+    name: Fine-tune DistilBERT on Bitext and score ecommerce challenge
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install pinned transformer dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install torch==2.15.0 transformers==5.25.1
+      - name: Fine-tune on Bitext and score the locked ecommerce set
+        run: python scripts/evaluate_ecommerce_transformer.py
+      - name: Retain benchmark report and predictions
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecommerce-transformer-benchmark
+          path: |
+            reports/ecommerce_transformer_eval.json
+            reports/ecommerce_transformer_predictions.csv
+          if-no-files-found: error
+          retention-days: 90

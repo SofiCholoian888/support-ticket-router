@@ -1,0 +1,123 @@
+{
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.4.6",
+    "threadpool_limit": 1
+  },
+  "scope": "single-process in-memory classifier; excludes HTTP/network latency and concurrent server load",
+  "fit": {
+    "seconds": 6.96974820000014,
+    "rss_before_bytes": {
+      "rss_current_bytes": 146145280,
+      "rss_peak_bytes": 147468288,
+      "private_bytes": 322265088
+    },
+    "rss_after_bytes": {
+      "rss_current_bytes": 181751808,
+      "rss_peak_bytes": 194543616,
+      "private_bytes": 389775360
+    },
+    "rss_delta_bytes": 35606528
+  },
+  "model": {
+    "name": "linsvc_char_C1",
+    "joblib_uncompressed_bytes": 27918102
+  },
+  "bitext_split_sha256": {
+    "train": "afca20259836113a0fe5d8dd23f88431db9d880e575e622dc836ba6af1b547c8",
+    "calibration": "cdc9f9f76696b3b7789383e5dacf457c601bc0c419dd774dd1b3d0a430397d8a",
+    "val": "bbcc0a332778f671f61533bbb172b9fc5a341a48a013fc107e59addd14103a86"
+  },
+  "fresh_process_load_probe": {
+    "after_first_prediction": {
+      "private_bytes": 349839360,
+      "rss_current_bytes": 173367296,
+      "rss_peak_bytes": 175828992
+    },
+    "after_load": {
+      "private_bytes": 349839360,
+      "rss_current_bytes": 173199360,
+      "rss_peak_bytes": 175828992
+    },
+    "before_load": {
+      "private_bytes": 314433536,
+      "rss_current_bytes": 138354688,
+      "rss_peak_bytes": 138358784
+    },
+    "load_seconds": 0.18033760000071197,
+    "model_name": "linsvc_char_C1"
+  },
+  "classify_text_multi_single_request": {
+    "p50_ms": 30.004100000041944,
+    "p95_ms": 60.91825500029699,
+    "p99_ms": 89.46842100056527,
+    "throughput_requests_per_second": 29.023330619090967,
+    "p99_range_ms": [
+      45.845959000280345,
+      89.91784800040477
+    ],
+    "runs": [
+      {
+        "p50_ms": 30.004100000041944,
+        "p95_ms": 67.73666000030964,
+        "p99_ms": 89.46842100056527,
+        "loop_seconds": 17.227519699999903,
+        "throughput_requests_per_second": 29.023330619090967
+      },
+      {
+        "p50_ms": 34.27545000022292,
+        "p95_ms": 60.91825500029699,
+        "p99_ms": 89.91784800040477,
+        "loop_seconds": 18.648563400000057,
+        "throughput_requests_per_second": 26.8117167674159
+      },
+      {
+        "p50_ms": 27.32594999997673,
+        "p95_ms": 35.07688500067161,
+        "p99_ms": 45.845959000280345,
+        "loop_seconds": 14.25865369999974,
+        "throughput_requests_per_second": 35.066424258554584
+      }
+    ],
+    "requests_per_run": 500
+  },
+  "sustained_sequential_classify_text_multi": {
+    "requests_per_run": 1000,
+    "median_requests_per_second": 36.455176637817154,
+    "range_requests_per_second": [
+      34.10359973794517,
+      38.31100641309112
+    ],
+    "runs": [
+      {
+        "seconds": 29.32241780000004,
+        "requests_per_second": 34.10359973794517
+      },
+      {
+        "seconds": 27.430946499999664,
+        "requests_per_second": 36.455176637817154
+      },
+      {
+        "seconds": 26.10215949999929,
+        "requests_per_second": 38.31100641309112
+      }
+    ]
+  },
+  "batched_model_predict_and_similarity": {
+    "batch_size": 64,
+    "batches_per_run": 20,
+    "examples_per_run": 1280,
+    "median_examples_per_second": 617.6865669190803,
+    "range_examples_per_second": [
+      608.4140911936958,
+      620.9199977568046
+    ],
+    "runs_examples_per_second": [
+      617.6865669190803,
+      620.9199977568046,
+      608.4140911936958
+    ]
+  }
+}

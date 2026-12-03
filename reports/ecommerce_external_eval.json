@@ -1,0 +1,534 @@
+{
+  "protocol": "docs/ecommerce_external_benchmark_protocol.md",
+  "locked_csv_sha256": "ef8565a3a3f3f4f6f595c961d4e480e9781f132784320a64e819b61591a3f45c",
+  "source_dataset_sha256": "b9a329c55c0224b4796bbbea931d2931da23e797a0c2c0cdd3cf9b3e0d1b8e0e",
+  "bitext_split_hashes": {
+    "train": "afca20259836113a0fe5d8dd23f88431db9d880e575e622dc836ba6af1b547c8",
+    "calibration": "cdc9f9f76696b3b7789383e5dacf457c601bc0c419dd774dd1b3d0a430397d8a",
+    "val": "bbcc0a332778f671f61533bbb172b9fc5a341a48a013fc107e59addd14103a86",
+    "test": "542f5ce1c84f4de7eff94a273723297a809409ddcaf194750517a0978c7af45d"
+  },
+  "evaluation_policy": "one-shot; no threshold tuning or model selection on ecommerce labels",
+  "threshold_candidate": {
+    "confidence": 0.88,
+    "similarity": 0.475,
+    "margin": 0.8
+  },
+  "cascade_candidate": {
+    "route_when_char_confidence_below": 0.9,
+    "or_char_margin_below": 0.5,
+    "fallback": "semantic_svc_C1"
+  },
+  "fit_and_inference_seconds": {
+    "linsvc_char_C1": 7.785297399999763,
+    "linsvc_char_C1_external_inference_seconds": 1.534625500000402,
+    "semantic_svc_C1": 94.69390370000019,
+    "semantic_svc_C1_external_inference_seconds": 7.356013300000086
+  },
+  "models": {
+    "linsvc_char_C1": {
+      "candidate": "linsvc_char_C1",
+      "rows": 1190,
+      "gold_counts": {
+        "in_scope": 465,
+        "OOD": 723,
+        "AMBIGUOUS": 2
+      },
+      "in_scope": {
+        "accuracy": 0.45161290322580644,
+        "macro_f1_observed_labels": 0.22857519168499113,
+        "observed_intent_count": 15,
+        "classification_report": {
+          "cancel_order": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 12.0
+          },
+          "change_order": {
+            "precision": 0.038461538461538464,
+            "recall": 1.0,
+            "f1-score": 0.07407407407407407,
+            "support": 1.0
+          },
+          "change_shipping_address": {
+            "precision": 0.15384615384615385,
+            "recall": 0.2222222222222222,
+            "f1-score": 0.18181818181818182,
+            "support": 18.0
+          },
+          "check_payment_methods": {
+            "precision": 0.025,
+            "recall": 1.0,
+            "f1-score": 0.04878048780487805,
+            "support": 1.0
+          },
+          "check_refund_policy": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "delete_account": {
+            "precision": 0.14285714285714285,
+            "recall": 1.0,
+            "f1-score": 0.25,
+            "support": 1.0
+          },
+          "delivery_period": {
+            "precision": 0.045454545454545456,
+            "recall": 0.09090909090909091,
+            "f1-score": 0.06060606060606061,
+            "support": 11.0
+          },
+          "edit_account": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 12.0
+          },
+          "get_refund": {
+            "precision": 0.5789473684210527,
+            "recall": 0.7586206896551724,
+            "f1-score": 0.6567164179104478,
+            "support": 29.0
+          },
+          "payment_issue": {
+            "precision": 0.8431372549019608,
+            "recall": 0.296551724137931,
+            "f1-score": 0.4387755102040816,
+            "support": 145.0
+          },
+          "recover_password": {
+            "precision": 0.8571428571428571,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.75,
+            "support": 9.0
+          },
+          "registration_problems": {
+            "precision": 0.058823529411764705,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.1,
+            "support": 3.0
+          },
+          "set_up_shipping_address": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "track_order": {
+            "precision": 0.8958333333333334,
+            "recall": 0.671875,
+            "f1-score": 0.7678571428571429,
+            "support": 192.0
+          },
+          "track_refund": {
+            "precision": 1.0,
+            "recall": 0.05263157894736842,
+            "f1-score": 0.1,
+            "support": 19.0
+          },
+          "micro avg": {
+            "precision": 0.5440414507772021,
+            "recall": 0.45161290322580644,
+            "f1-score": 0.4935370152761457,
+            "support": 465.0
+          },
+          "macro avg": {
+            "precision": 0.3093002482553567,
+            "recall": 0.40618735372478565,
+            "f1-score": 0.22857519168499113,
+            "support": 465.0
+          },
+          "weighted avg": {
+            "precision": 0.7342165191356244,
+            "recall": 0.45161290322580644,
+            "f1-score": 0.5233506344706218,
+            "support": 465.0
+          }
+        }
+      },
+      "ood_signal": {
+        "similarity_reject_recall": 0.8533886583679114,
+        "similarity_reject_rate_in_scope": 0.7827956989247312,
+        "auroc_1_minus_similarity_id_vs_ood": 0.6184178824789185,
+        "auroc_1_minus_confidence_id_vs_ood": 0.669117625187763,
+        "ood_auto_accept_count": 29,
+        "ood_auto_accept_rate": 0.040110650069156296
+      },
+      "frozen_accept_policy": {
+        "confidence_floor": 0.88,
+        "training_similarity_floor": 0.475,
+        "top_two_margin_floor": 0.8,
+        "input_or_risk_review_flags_force_review": true,
+        "accepted_count": 78,
+        "coverage": 0.06554621848739496,
+        "correct_accepted_count": 35,
+        "accepted_in_scope_count": 49,
+        "in_scope_coverage": 0.1053763440860215,
+        "accepted_precision_correct_in_scope": 0.44871794871794873,
+        "accepted_in_scope_accuracy": 0.7142857142857143,
+        "accepted_ambiguous_count": 0,
+        "accepted_ood_count": 29,
+        "false_accept_rate_ood": 0.040110650069156296,
+        "risk_ci_bootstrap_95": {
+          "low_95": 0.4444444444444444,
+          "high_95": 0.6623376623376623,
+          "replicates": 2000
+        },
+        "precision_ci_bootstrap_95": {
+          "low_95": 0.33802341073467834,
+          "high_95": 0.5555555555555556,
+          "replicates": 2000
+        }
+      },
+      "counts": {
+        "manual_review_flags": 8,
+        "similarity_below_floor": 983,
+        "confidence_below_floor": 921,
+        "margin_below_floor": 880
+      }
+    },
+    "semantic_svc_C1": {
+      "candidate": "semantic_svc_C1",
+      "rows": 1190,
+      "gold_counts": {
+        "in_scope": 465,
+        "OOD": 723,
+        "AMBIGUOUS": 2
+      },
+      "in_scope": {
+        "accuracy": 0.4752688172043011,
+        "macro_f1_observed_labels": 0.31322618549523645,
+        "observed_intent_count": 15,
+        "classification_report": {
+          "cancel_order": {
+            "precision": 0.6666666666666666,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.26666666666666666,
+            "support": 12.0
+          },
+          "change_order": {
+            "precision": 0.07142857142857142,
+            "recall": 1.0,
+            "f1-score": 0.13333333333333333,
+            "support": 1.0
+          },
+          "change_shipping_address": {
+            "precision": 0.6,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.631578947368421,
+            "support": 18.0
+          },
+          "check_payment_methods": {
+            "precision": 0.1111111111111111,
+            "recall": 1.0,
+            "f1-score": 0.2,
+            "support": 1.0
+          },
+          "check_refund_policy": {
+            "precision": 0.03508771929824561,
+            "recall": 0.5,
+            "f1-score": 0.06557377049180328,
+            "support": 4.0
+          },
+          "delete_account": {
+            "precision": 0.08333333333333333,
+            "recall": 1.0,
+            "f1-score": 0.15384615384615385,
+            "support": 1.0
+          },
+          "delivery_period": {
+            "precision": 0.3157894736842105,
+            "recall": 0.5454545454545454,
+            "f1-score": 0.4,
+            "support": 11.0
+          },
+          "edit_account": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 12.0
+          },
+          "get_refund": {
+            "precision": 0.375,
+            "recall": 0.20689655172413793,
+            "f1-score": 0.26666666666666666,
+            "support": 29.0
+          },
+          "payment_issue": {
+            "precision": 0.8148148148148148,
+            "recall": 0.45517241379310347,
+            "f1-score": 0.584070796460177,
+            "support": 145.0
+          },
+          "recover_password": {
+            "precision": 0.875,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.8235294117647058,
+            "support": 9.0
+          },
+          "registration_problems": {
+            "precision": 0.02702702702702703,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.05,
+            "support": 3.0
+          },
+          "set_up_shipping_address": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "track_order": {
+            "precision": 0.9652173913043478,
+            "recall": 0.578125,
+            "f1-score": 0.7231270358306189,
+            "support": 192.0
+          },
+          "track_refund": {
+            "precision": 0.8333333333333334,
+            "recall": 0.2631578947368421,
+            "f1-score": 0.4,
+            "support": 19.0
+          },
+          "micro avg": {
+            "precision": 0.5566750629722922,
+            "recall": 0.4752688172043011,
+            "f1-score": 0.5127610208816705,
+            "support": 465.0
+          },
+          "macro avg": {
+            "precision": 0.3849206294667774,
+            "recall": 0.4995500566768715,
+            "f1-score": 0.31322618549523645,
+            "support": 465.0
+          },
+          "weighted avg": {
+            "precision": 0.775944537196967,
+            "recall": 0.4752688172043011,
+            "f1-score": 0.5723519355423623,
+            "support": 465.0
+          }
+        }
+      },
+      "ood_signal": {
+        "similarity_reject_recall": 0.8533886583679114,
+        "similarity_reject_rate_in_scope": 0.7827956989247312,
+        "auroc_1_minus_similarity_id_vs_ood": 0.6184178824789185,
+        "auroc_1_minus_confidence_id_vs_ood": 0.6202352801201684,
+        "ood_auto_accept_count": 15,
+        "ood_auto_accept_rate": 0.02074688796680498
+      },
+      "frozen_accept_policy": {
+        "confidence_floor": 0.88,
+        "training_similarity_floor": 0.475,
+        "top_two_margin_floor": 0.8,
+        "input_or_risk_review_flags_force_review": true,
+        "accepted_count": 59,
+        "coverage": 0.04957983193277311,
+        "correct_accepted_count": 39,
+        "accepted_in_scope_count": 44,
+        "in_scope_coverage": 0.09462365591397849,
+        "accepted_precision_correct_in_scope": 0.6610169491525424,
+        "accepted_in_scope_accuracy": 0.8863636363636364,
+        "accepted_ambiguous_count": 0,
+        "accepted_ood_count": 15,
+        "false_accept_rate_ood": 0.02074688796680498,
+        "risk_ci_bootstrap_95": {
+          "low_95": 0.22448979591836735,
+          "high_95": 0.46296296296296297,
+          "replicates": 2000
+        },
+        "precision_ci_bootstrap_95": {
+          "low_95": 0.5396520146520146,
+          "high_95": 0.7758685023160061,
+          "replicates": 2000
+        }
+      },
+      "counts": {
+        "manual_review_flags": 8,
+        "similarity_below_floor": 983,
+        "confidence_below_floor": 985,
+        "margin_below_floor": 957
+      }
+    },
+    "hybrid_char_semantic": {
+      "candidate": "hybrid_char_semantic",
+      "rows": 1190,
+      "gold_counts": {
+        "in_scope": 465,
+        "OOD": 723,
+        "AMBIGUOUS": 2
+      },
+      "in_scope": {
+        "accuracy": 0.4838709677419355,
+        "macro_f1_observed_labels": 0.3143150962894032,
+        "observed_intent_count": 15,
+        "classification_report": {
+          "cancel_order": {
+            "precision": 0.6666666666666666,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.26666666666666666,
+            "support": 12.0
+          },
+          "change_order": {
+            "precision": 0.07142857142857142,
+            "recall": 1.0,
+            "f1-score": 0.13333333333333333,
+            "support": 1.0
+          },
+          "change_shipping_address": {
+            "precision": 0.631578947368421,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6486486486486487,
+            "support": 18.0
+          },
+          "check_payment_methods": {
+            "precision": 0.058823529411764705,
+            "recall": 1.0,
+            "f1-score": 0.1111111111111111,
+            "support": 1.0
+          },
+          "check_refund_policy": {
+            "precision": 0.041666666666666664,
+            "recall": 0.5,
+            "f1-score": 0.07692307692307693,
+            "support": 4.0
+          },
+          "delete_account": {
+            "precision": 0.09090909090909091,
+            "recall": 1.0,
+            "f1-score": 0.16666666666666666,
+            "support": 1.0
+          },
+          "delivery_period": {
+            "precision": 0.2777777777777778,
+            "recall": 0.45454545454545453,
+            "f1-score": 0.3448275862068966,
+            "support": 11.0
+          },
+          "edit_account": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 12.0
+          },
+          "get_refund": {
+            "precision": 0.5217391304347826,
+            "recall": 0.41379310344827586,
+            "f1-score": 0.46153846153846156,
+            "support": 29.0
+          },
+          "payment_issue": {
+            "precision": 0.8169014084507042,
+            "recall": 0.4,
+            "f1-score": 0.5370370370370371,
+            "support": 145.0
+          },
+          "recover_password": {
+            "precision": 0.875,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.8235294117647058,
+            "support": 9.0
+          },
+          "registration_problems": {
+            "precision": 0.030303030303030304,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.05555555555555555,
+            "support": 3.0
+          },
+          "set_up_shipping_address": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "track_order": {
+            "precision": 0.967479674796748,
+            "recall": 0.6197916666666666,
+            "f1-score": 0.7555555555555555,
+            "support": 192.0
+          },
+          "track_refund": {
+            "precision": 0.8,
+            "recall": 0.21052631578947367,
+            "f1-score": 0.3333333333333333,
+            "support": 19.0
+          },
+          "micro avg": {
+            "precision": 0.5725190839694656,
+            "recall": 0.4838709677419355,
+            "f1-score": 0.5244755244755245,
+            "support": 465.0
+          },
+          "macro avg": {
+            "precision": 0.39001829961428164,
+            "recall": 0.5028733989929542,
+            "f1-score": 0.3143150962894032,
+            "support": 465.0
+          },
+          "weighted avg": {
+            "precision": 0.7856235486590296,
+            "recall": 0.4838709677419355,
+            "f1-score": 0.5798301068178274,
+            "support": 465.0
+          }
+        }
+      },
+      "ood_signal": {
+        "similarity_reject_recall": 0.8533886583679114,
+        "similarity_reject_rate_in_scope": 0.7827956989247312,
+        "auroc_1_minus_similarity_id_vs_ood": 0.6184178824789185,
+        "auroc_1_minus_confidence_id_vs_ood": 0.628061095495174,
+        "ood_auto_accept_count": 36,
+        "ood_auto_accept_rate": 0.04979253112033195
+      },
+      "frozen_accept_policy": {
+        "confidence_floor": 0.88,
+        "training_similarity_floor": 0.475,
+        "top_two_margin_floor": 0.8,
+        "input_or_risk_review_flags_force_review": true,
+        "accepted_count": 102,
+        "coverage": 0.08571428571428572,
+        "correct_accepted_count": 49,
+        "accepted_in_scope_count": 66,
+        "in_scope_coverage": 0.14193548387096774,
+        "accepted_precision_correct_in_scope": 0.4803921568627451,
+        "accepted_in_scope_accuracy": 0.7424242424242424,
+        "accepted_ambiguous_count": 0,
+        "accepted_ood_count": 36,
+        "false_accept_rate_ood": 0.04979253112033195,
+        "risk_ci_bootstrap_95": {
+          "low_95": 0.42391304347826086,
+          "high_95": 0.6178884625924911,
+          "replicates": 2000
+        },
+        "precision_ci_bootstrap_95": {
+          "low_95": 0.38611817603778725,
+          "high_95": 0.5728155339805825,
+          "replicates": 2000
+        }
+      },
+      "counts": {
+        "manual_review_flags": 8,
+        "similarity_below_floor": 983,
+        "confidence_below_floor": 823,
+        "margin_below_floor": 802
+      },
+      "cascade": {
+        "char_confidence_route_floor": 0.9,
+        "char_margin_route_floor": 0.5,
+        "routed_count": 954,
+        "routed_fraction": 0.8016806722689076,
+        "in_scope_corrected": 61,
+        "in_scope_regressed": 46,
+        "all_in_scope_accuracy_char": 0.45161290322580644,
+        "all_in_scope_accuracy_hybrid": 0.4838709677419355
+      }
+    }
+  },
+  "prediction_csv": "ecommerce_external_predictions.csv",
+  "prediction_csv_sha256": "cafe9f9d10000d17353ec1baf244472a30f2fd9187fe0fb5b693cba8b8143c52"
+}
