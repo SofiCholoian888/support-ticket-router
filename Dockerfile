@@ -24,7 +24,7 @@ COPY src ./src
 COPY data/metadata ./data/metadata
 COPY models/intent_classifier.joblib models/intent_classifier_meta.json ./models/
 
-RUN chmod -R a+rX /app/src /app/models && useradd --create-home --uid 10001 router
+RUN chmod -R a+rX /app/src /app/data /app/models && useradd --create-home --uid 10001 router
 USER router
 
 EXPOSE 8000
