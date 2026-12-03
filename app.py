@@ -1,4 +1,7 @@
-"""Local demo for Text → original Bitext Intent → parent Category."""
+"""Gradio demo for Text → original Bitext Intent → parent Category.
+
+Use --share to create a temporary gradio.live link.
+"""
 from __future__ import annotations
 
 import argparse
@@ -191,6 +194,7 @@ def main(argv=None):
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=7860)
     parser.add_argument("--feedback", type=Path, help="enable local triage mode and save review events to this JSONL file")
+    parser.add_argument("--share", action="store_true", help="create a temporary public gradio.live link")
     parser.add_argument("--check", action="store_true", help="load the model and classify fixed smoke examples")
     args = parser.parse_args(argv)
     model, metadata = load_classifier(args.models)
@@ -206,7 +210,18 @@ def main(argv=None):
         return
     if args.out:
         parser.error("--out can only be used with --batch")
-    build_ui(model, metadata, args.feedback).launch(server_name=args.host, server_port=args.port, show_error=False)
+    import gradio as gr
+
+    demo = build_ui(model, metadata, args.feedback)
+    demo.launch(
+        server_name=args.host, server_port=args.port, share=args.share, theme=gr.themes.Soft(), show_error=False,
+        prevent_thread_lock=args.share,
+    )
+    if args.share:
+        if not demo.share_url:
+            demo.close()
+            parser.exit(1, "Gradio did not create a public share link. See the connection error above.\n")
+        demo.block_thread()
 
 
 if __name__ == "__main__":
