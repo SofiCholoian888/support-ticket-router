@@ -20,6 +20,8 @@ The original BANKING77 labels are retained as provided. A single annotator mappe
 - These constants were selected/evaluated only on the previously used Bitext validation split. That split is post-selection; it does not establish production validity. No parameter may be changed after the external test is opened.
 - The threshold candidate accepted 2,378/2,411 validation examples with zero observed errors. This is an empirical development observation and likely optimistic due prior model selection.
 
+Frozen input fingerprints, recorded before scoring: mapping CSV SHA-256 `90a32b26a2ec1a36f3ddfc5c1342d5d46f66f80d668153eefdbedbfd8c9e104f55`; source test file Git blob SHA `799687a8367359432985b8b13d85a2baf73f92dd`; LF-normalized local copy SHA-256 `bb9b6db30293f59ae5fe670cde2db9f852efd318c8957054b445d1bcbbed8a0b3` (236,881 bytes; expected 3,080 rows).
+
 ## Locked evaluation procedure
 
 1. Verify the pinned upstream revision and source-file SHA-256.

@@ -8,10 +8,13 @@
   "license": "CC-BY-4.0",
   "test_split": {
     "expected_rows": 3080,
-    "state": "pre_registered_not_opened"
+    "state": "downloaded_hashed_not_scored",
+    "local_lf_normalized_copy_sha256": "bb9b6db30293f59ae5fe670cde2db9f852efd318c8957054b445d1bcbbed8a0b3",
+    "source_file_git_blob_sha": "799687a8367359432985b8b13d85a2baf73f92dd",
+    "local_bytes": 236881
   },
   "label_mapping_path": "data/metadata/banking77_intent_mapping.csv",
-  "label_mapping_sha256": null,
+  "label_mapping_sha256": "90a32b26a2ec1a36f3ddfc5c1342d5d46f66f80d668153eefdbedbfd8c9e104f55",
   "annotation_status": "single_annotator_pre_registered_pending_second_review",
   "primary_model": "linsvc_char_C1",
   "primary_threshold_candidate": {
@@ -37,5 +40,6 @@
     "cascade corrected and regressed cases",
     "latency p50/p95/p99 and throughput"
   ],
-  "threshold_tuning_after_test": false
+  "threshold_tuning_after_test": false,
+  "label_mapping_git_blob_sha": "0f42d733f0f8fa764f5bcb3b35a1a32e4b43d5d8"
 }
