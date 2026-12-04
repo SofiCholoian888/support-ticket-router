@@ -6,7 +6,7 @@
 
 Открывается в режиме чтения. В ноутбуке 78 ячеек, у 61 сохранён вывод, включая 10 графиков. Этапы 2–3 посвящены данным, 4–7 — обучению и оценке, 8–12 — работе приложения, тестам и выводам.
 
-**[Запустить веб-интерфейс Gradio в Colab](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/bd99ed00bc4714176f526bcd7b1979a8326de371/notebooks/Demo_Gradio_Colab.ipynb)**
+**[Запустить веб-интерфейс Gradio в Colab](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/90d1b207e95da06c936c9c2bb51cdbefd24b5ca6/notebooks/Demo_Gradio_Colab.ipynb)**
 
 Нажмите ▶ у единственной ячейки и перейдите по ссылке **Open the full interface in a new tab**. Публичный адрес `gradio.live` можно отправить преподавателю. При сбое публичного туннеля личная ссылка предназначена для владельца сессии Colab. Если браузер ограничивает переход по ней, та же форма доступна прямо под ячейкой.
 

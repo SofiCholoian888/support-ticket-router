@@ -1,6 +1,17 @@
 # Локальный runbook
 
-## Запуск
+## Запуск модели из демонстрации
+
+Из корня репозитория установите зависимости и запустите Gradio с опубликованным артефактом.
+
+```bash
+python -m pip install -e ".[api,demo,semantic]"
+python app.py --models models/colab
+```
+
+Для проверки через API запустите в другом терминале `SUPPORT_ROUTER_MODELS_DIR=models/colab uvicorn support_router.api:app` и откройте `/ready`. [Примеры запросов](../README.md#quickstart)
+
+## Воспроизведение символьной базовой модели
 
 1. Используйте Python 3.11 и установите зависимости: pip install -e ".[api,demo,dev]".
 2. Обучите модель: python -m support_router.train.

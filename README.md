@@ -2,7 +2,9 @@
 
 Система разбирает англоязычные обращения в поддержку интернет-магазина и предлагает оператору варианты маршрута. Она различает **27 интентов в 11 категориях**, учитывает несколько просьб в одном сообщении и оценивает, нужен ли уточняющий вопрос или карантин.
 
-[Посмотреть видеодемо](#video-demo) · [Открыть исследование](#research) · [Запустить демо в Colab](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/bd99ed00bc4714176f526bcd7b1979a8326de371/notebooks/Demo_Gradio_Colab.ipynb) · [Открыть ноутбук с выводами](notebooks/Этапы_1-12_Colab.ipynb) · [Запустить локально](#quickstart)
+[Посмотреть видеодемо](#video-demo) · [Открыть исследование](#research) · [Запустить демо в Colab](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/90d1b207e95da06c936c9c2bb51cdbefd24b5ca6/notebooks/Demo_Gradio_Colab.ipynb) · [Открыть ноутбук с выводами](notebooks/Этапы_1-12_Colab.ipynb) · [Запустить локально](#quickstart)
+
+[Краткий итог для преподавателя](FINAL_PROJECT_REPORT_RU.md) · [Порядок показа на защите](PRESENTATION_GUIDE_RU.md)
 
 **«Where is my refund?»** В текущем демо первый вариант — `track_refund` из категории `REFUNDS`. Клиент спрашивает, где деньги по возврату. Просьбе оформить возврат соответствует интент `get_refund`. Оператор видит три подсказки и подтверждает маршрут.
 
@@ -3954,7 +3956,7 @@ CLINC150 проверяет только три известных интент�
 
 ## Запуск и работа с проектом
 
-**Colab.** Откройте демо, запустите ячейку ▶, затем выберите **Open the full interface in a new tab**. Если публичный туннель недоступен, ячейка предложит личную ссылку и форму в выводе. [Ноутбук демо](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/bd99ed00bc4714176f526bcd7b1979a8326de371/notebooks/Demo_Gradio_Colab.ipynb)
+**Colab.** Откройте демо, запустите ячейку ▶, затем выберите **Open the full interface in a new tab**. Если публичный туннель недоступен, ячейка предложит личную ссылку и форму в выводе. [Ноутбук демо](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/90d1b207e95da06c936c9c2bb51cdbefd24b5ca6/notebooks/Demo_Gradio_Colab.ipynb)
 
 **Локально.** Для модели демо нужны Python 3.11+ и Linux x86‑64 с AVX2.
 
@@ -4013,13 +4015,13 @@ API доступен на порту 8000, Prometheus — на 9090. [Compose](d
 | [CLINC150](data/eval/clinc_retail_transfer.tsv) | Внешний тест трёх известных интентов | [CC BY 3.0](data/eval/LICENSE-CLINC.txt) | Зафиксированный тест |
 | [Ecommerce challenge](docs/ecommerce_external_benchmark_protocol.md) | Внешняя проверка с разметкой проекта | MIT у исходного датасета | Зафиксированный тест |
 | [UCI SMS, YouTube Spam и BANKING77](docs/intake_filter.md) | Обучение и оценка входного фильтра | CC BY 4.0 | Зафиксированные выборки |
-| [Авторские сценарии](data/domain_intent/) | Доменная адаптация и диагностические тесты | [PLACEHOLDER] | Версия в репозитории |
+| [Авторские сценарии](data/domain_intent/) | Доменная адаптация и диагностические тесты | Отдельная лицензия в репозитории не указана | Версия в репозитории |
 
 ### Участие и лицензия
 
-Лицензия кода [PLACEHOLDER]. Лицензии энкодеров опубликованы рядом с артефактами. Для ошибок и предложений есть GitHub Issues. Изменения модели удобно проверять сравнением с базовой версией на одинаковых разбиениях. [MiniLM · Apache‑2.0](models/encoder/LICENSE) · [BGE · MIT](models/encoder/bge/LICENSE) · [GitHub Issues](https://github.com/SofiCholoian888/support-ticket-router/issues)
+Авторы пока не указали общую лицензию на код проекта. Лицензии энкодеров опубликованы рядом с артефактами. Для ошибок и предложений есть GitHub Issues. Изменения модели удобно проверять сравнением с базовой версией на одинаковых разбиениях. [MiniLM · Apache‑2.0](models/encoder/LICENSE) · [BGE · MIT](models/encoder/bge/LICENSE) · [GitHub Issues](https://github.com/SofiCholoian888/support-ticket-router/issues)
 
-Для проверки изменений после установки зависимостей выполните `python -m pytest -q` и `ruff check app.py src scripts tests`. Публикуемый отчёт покрытия [PLACEHOLDER].
+Для проверки изменений после установки зависимостей выполните `python -m pytest -q` и `ruff check app.py src scripts tests`.
 
 <a name="output-index"></a>
 
