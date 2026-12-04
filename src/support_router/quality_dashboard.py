@@ -1,6 +1,7 @@
 """Interactive comparisons of the evaluation reports shipped with the demo."""
 
 import json
+from html import escape
 from pathlib import Path
 
 ROUTING_DATASETS = {
@@ -71,12 +72,24 @@ def _summary(rows):
     return "  \n".join(descriptions)
 
 
-def _plot_data(rows):
-    import pandas as pd
-
-    return pd.DataFrame(
-        [{"Version": label, "Rate (%)": rate} for label, rate, _, _ in rows if rate is not None],
-        columns=["Version", "Rate (%)"],
+def _comparison_chart(rows):
+    bars = []
+    for (label, rate, _, _), color in zip(rows, ("#64748b", "#087b68"), strict=True):
+        if rate is None:
+            continue
+        label = escape(label)
+        bars.append(
+            f'<div style="margin-bottom:.8rem"><div style="margin-bottom:.25rem">{label}</div>'
+            f'<div role="img" aria-label="{label}: {rate:.1f} percent" '
+            f'style="background:var(--border-color-primary,#e5e7eb);border-radius:6px">'
+            f'<div style="width:{rate:.3f}%;height:18px;border-radius:6px;background:{color}"></div></div></div>'
+        )
+    if not bars:
+        return ""
+    ticks = "".join(f"<span>{tick}%</span>" for tick in range(0, 101, 25))
+    return (
+        '<div style="padding:.6rem 0">' + "".join(bars)
+        + f'<div style="display:flex;justify-content:space-between">{ticks}</div></div>'
     )
 
 
@@ -100,14 +113,6 @@ def build_quality_dashboard(gr, reports: Path):
     routing = json.loads(routing_file.read_text(encoding="utf-8"))
     intake = json.loads(intake_file.read_text(encoding="utf-8"))
 
-    def plot(rows):
-        labels = [row[0] for row in rows]
-        return gr.BarPlot(
-            _plot_data(rows), x="Version", y="Rate (%)", color="Version", sort=labels,
-            color_map=dict(zip(labels, ("#64748b", "#087b68"), strict=True)),
-            y_lim=[0, 100], x_title="Model version", y_title="Rate (%)", buttons=[],
-        )
-
     with gr.Tabs():
         with gr.Tab("Intent routing"):
             with gr.Row():
@@ -118,7 +123,7 @@ def build_quality_dashboard(gr, reports: Path):
                 metric = gr.Radio([(v[0], k) for k, v in ROUTING_METRICS.items()], value="exact", label="Routing metric")
             initial = routing_comparison(routing, "ecommerce", "exact")
             routing_summary = gr.Markdown(_summary(initial))
-            routing_plot = plot(initial)
+            routing_plot = gr.HTML(_comparison_chart(initial))
             routing_context = gr.Markdown(ROUTING_DATASETS["ecommerce"][1] + " " + ROUTING_METRICS["exact"][1])
             with gr.Accordion("Top-1 breakdown by intent", open=False):
                 breakdown = gr.Dataframe(
@@ -140,17 +145,17 @@ def build_quality_dashboard(gr, reports: Path):
                 action = gr.Radio([(v, k) for k, v in INTAKE_ACTIONS.items()], value="QUARANTINE", label="Filter action")
             initial = intake_comparison(intake, "sms", "SPAM", "QUARANTINE")
             intake_summary = gr.Markdown(_summary(initial))
-            intake_plot = plot(initial)
+            intake_plot = gr.HTML(_comparison_chart(initial))
             gr.Markdown("Filter action rates use the selected message group as the denominator.")
 
     def update_routing(dataset_key, metric_key):
         rows = routing_comparison(routing, dataset_key, metric_key)
         description = ROUTING_DATASETS[dataset_key][1] + " " + ROUTING_METRICS[metric_key][1]
-        return _summary(rows), _plot_data(rows), description, _intent_breakdown(routing, dataset_key)
+        return _summary(rows), _comparison_chart(rows), description, _intent_breakdown(routing, dataset_key)
 
     def update_intake(dataset_key, group_key, action_key):
         rows = intake_comparison(intake, dataset_key, group_key, action_key)
-        return _summary(rows), _plot_data(rows)
+        return _summary(rows), _comparison_chart(rows)
 
     gr.on(
         [dataset.input, metric.input], update_routing, [dataset, metric],
