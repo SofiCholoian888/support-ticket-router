@@ -2,7 +2,7 @@
 
 Система разбирает англоязычные обращения в поддержку интернет-магазина и предлагает оператору варианты маршрута. Она различает **27 интентов в 11 категориях**, учитывает несколько просьб в одном сообщении и оценивает, нужен ли уточняющий вопрос или карантин.
 
-[Посмотреть видеодемо](#video-demo) · [Дашборд](#project-dashboard) · [Открыть исследование](#research) · [Запустить демо в Colab](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/bd99ed00bc4714176f526bcd7b1979a8326de371/notebooks/Demo_Gradio_Colab.ipynb) · [Открыть ноутбук с выводами](notebooks/Этапы_1-12_Colab.ipynb) · [Запустить локально](#quickstart)
+[Посмотреть видеодемо](#video-demo) · [Дашборд](#project-dashboard) · [Открыть исследование](#research) · [Запустить демо в Colab](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/6099ebf575c96888b31f3412895dac3677910d7d/notebooks/Demo_Gradio_Colab.ipynb) · [Открыть ноутбук с выводами](notebooks/Этапы_1-12_Colab.ipynb) · [Запустить локально](#quickstart)
 
 **«Where is my refund?»** В текущем демо первый вариант — `track_refund` из категории `REFUNDS`. Клиент спрашивает, где деньги по возврату. Просьбе оформить возврат соответствует другой интент, `get_refund`. Оператор видит обе подсказки и может подтвердить подходящую.
 
@@ -34,11 +34,14 @@
 
 <a name="project-dashboard"></a>
 
-## Дашборд качества
+## Интерактивный дашборд качества
 
-[![Сравнение версий. Блок маршрутизации показывает Top-1 и Top-3 на ecommerce и Top-1 на CLINC150. Блок фильтра показывает долю спама, предложенного в карантин, на SMS, YouTube и авторских сценариях.](docs/research/project-dashboard.png)](docs/research/project-dashboard.png)
+**[Открыть дашборд через Colab](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/6099ebf575c96888b31f3412895dac3677910d7d/notebooks/Demo_Gradio_Colab.ipynb)** · Запустите ячейку ▶ и нажмите **Open the quality dashboard**. В уже запущенном демо выберите **Quality dashboard** в навигации. При локальном запуске панель доступна по адресу `http://127.0.0.1:7860/dashboard`.
 
-На ecommerce правильный интент входит в первую тройку в **376 из 465** случаев. На авторских сценариях поддержки фильтр предложил карантин для **4 из 12** спам-сообщений. [Маршрутизация](docs/retail_refinement.md) · [Входной фильтр](docs/intake_filter.md)
+- **Intent routing.** Выберите выборку и метрику Top‑1, Top‑3 или Macro‑F1. Столбцы и значения обновятся. В **Top-1 breakdown by intent** можно посмотреть результат по каждому интенту.
+- **Intake filter.** Выберите корпус, группу сообщений и действие фильтра. Например, можно сравнить долю предложений карантина среди спама и среди обычных обращений.
+
+Панель сравнивает версии по сохранённым тестовым отчётам. Рядом с долями видны размеры выборок, для Top‑1 и Top‑3 — число верных подсказок, для фильтра — число выбранных действий. [Маршрутизация](docs/retail_refinement.md) · [Входной фильтр](docs/intake_filter.md)
 
 <a name="research"></a>
 
@@ -3928,7 +3931,7 @@ API загрузил модель с диска, вернул `ready` и дал 
 
 ## Запуск и работа с проектом
 
-**Colab.** Откройте демо, запустите ячейку ▶, затем выберите **Open the full interface in a new tab**. Если публичный туннель недоступен, ячейка предложит личную ссылку и форму в выводе. [Ноутбук демо](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/bd99ed00bc4714176f526bcd7b1979a8326de371/notebooks/Demo_Gradio_Colab.ipynb)
+**Colab.** Откройте демо, запустите ячейку ▶, затем выберите **Open the full interface in a new tab**. Если публичный туннель недоступен, ячейка предложит личную ссылку и форму в выводе. [Ноутбук демо](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/6099ebf575c96888b31f3412895dac3677910d7d/notebooks/Demo_Gradio_Colab.ipynb)
 
 **Локально.** Для модели демо нужны Python 3.11+ и Linux x86‑64 с AVX2.
 
