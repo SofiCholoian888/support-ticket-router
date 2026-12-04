@@ -26,7 +26,9 @@
 
 ## Демо в Gradio
 
-Запустите ячейку ▶ и нажмите **Открыть полный интерфейс в новой вкладке**. Для совместного просмотра можно отправить преподавателю выданный адрес `gradio.live`. При сбое публичного туннеля ноутбук предложит личную ссылку Colab и встроенную форму. Оставьте среду подключённой на время показа. [Открыть запуск демо в Colab](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/5adf0e4fde7c474af2b164021c49d7de39ec1d6a/notebooks/Demo_Gradio_Colab.ipynb)
+Англоязычная форма показывает рекомендации MiniLM и BGE по 27 интентам. На 465 ecommerce-обращениях верный интент оказался первым в 267 случаях и вошёл в тройку в 376 случаях. [Сравнение с предыдущей моделью](docs/retail_refinement.md)
+
+Запустите ячейку ▶ и нажмите **Open the full interface in a new tab**. Для совместного просмотра можно отправить преподавателю выданный адрес `gradio.live`. При сбое публичного туннеля ноутбук предложит личную ссылку Colab и встроенную форму. Оставьте среду подключённой на время показа. [Открыть запуск демо в Colab](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/bd99ed00bc4714176f526bcd7b1979a8326de371/notebooks/Demo_Gradio_Colab.ipynb)
 
 Из локального клона интерфейс с готовой моделью запускается командой `python app.py --models models/colab --share` после установки `pip install -e ".[demo,semantic]"`. Ссылка появится в терминале.
 
