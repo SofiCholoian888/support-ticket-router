@@ -1,8 +1,10 @@
-# Результаты проекта
+# Архив результатов классификатора категорий
+
+Результаты действующей модели интентов опубликованы в [итогах исследования](../README.md#stage-12).
 
 Этот файл собран из `reports/current_release.json`. Числа не вводятся вручную.
 
-## Текущий релиз
+## Релиз на момент эксперимента
 
 | Параметр | Значение |
 |---|---|
@@ -72,7 +74,7 @@ LLM zero/few-shot: `NOT_RUN`.
 
 ## Что изменено после аудита
 
-Полная карта: [`docs/audit_change_map.md`](../docs/audit_change_map.md).
+Полная карта: [`docs/audit_change_map.md`](https://github.com/SofiCholoian888/support-ticket-router/blob/abdda19a4057cf126e47ba17baf45f15340bc01c/docs/audit_change_map.md).
 
 - замороженный независимый набор и протокол;
 - cost-sensitive правило `R(a|x)` и валидация матрицы потерь;

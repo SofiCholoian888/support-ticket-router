@@ -1,4 +1,4 @@
-# Фаза 1 — аудит таксономии Bitext и текущего классификатора
+# Фаза 1 — аудит таксономии Bitext и исходного классификатора
 
 **Репозиторий:** [SofiCholoian888/support-ticket-router](https://github.com/SofiCholoian888/support-ticket-router)  
 **Рабочая ветка:** `codex/router-review-fixes`  
@@ -59,7 +59,7 @@
 
 ## 2. Что фактически классифицирует текущая система
 
-Сейчас основная модель — `linsvc_wc_C1`: TF-IDF по словам (1–2 грамма) и символам (3–5 граммов), LinearSVC с сигмоидной калибровкой. Её 11 выходных классов — категории Bitext, а не интенты. Это видно в [паспорте модели](../models/router_meta.json), [обучении](../src/support_router/train.py#L102) и [конфигурации моделей](../src/support_router/models.py#L59-L70).
+Сейчас основная модель — `linsvc_wc_C1`: TF-IDF по словам (1–2 грамма) и символам (3–5 граммов), LinearSVC с сигмоидной калибровкой. Её 11 выходных классов — категории Bitext, а не интенты. Это видно в [паспорте модели](../models/router_meta.json), [обучении](https://github.com/SofiCholoian888/support-ticket-router/blob/abdda19a4057cf126e47ba17baf45f15340bc01c/src/support_router/train.py#L102) и [конфигурации моделей](https://github.com/SofiCholoian888/support-ticket-router/blob/abdda19a4057cf126e47ba17baf45f15340bc01c/src/support_router/models.py#L59-L70).
 
 | Часть | Текущее поведение | Следствие |
 |---|---|---|
@@ -69,11 +69,11 @@
 | Реестр таксономии | `taxonomy.py` и `data/metadata/bitext_taxonomy.json` отсутствуют | Категории и частичные пары intent/category заданы вручную в разных местах |
 | LOIO-оценка | Предсказывает категорию при исключении интента из train | Это оценка переноса между интентами одной категории, а не качество intent-классификатора |
 
-В [`evaluation.py`](../src/support_router/evaluation.py#L16-L53) LOIO намеренно включает 25 интентов: исключаются две категории с единственным дочерним интентом — `CANCELLATION_FEE → check_cancellation_fee` и `NEWSLETTER → newsletter_subscription`. Если убрать единственный интент, в обучении не останется его родительской категории. Это объясняет число 25, но такие результаты нельзя представлять как оценку классификации всех 27 интентов.
+В [`evaluation.py`](https://github.com/SofiCholoian888/support-ticket-router/blob/abdda19a4057cf126e47ba17baf45f15340bc01c/src/support_router/evaluation.py#L16-L53) LOIO намеренно включает 25 интентов: исключаются две категории с единственным дочерним интентом — `CANCELLATION_FEE → check_cancellation_fee` и `NEWSLETTER → newsletter_subscription`. Если убрать единственный интент, в обучении не останется его родительской категории. Это объясняет число 25, но такие результаты нельзя представлять как оценку классификации всех 27 интентов.
 
 ### Multi-intent
 
-Основная модель интенты не предсказывает. Дополнительный режим в [`multiple_requests.py`](../src/support_router/multiple_requests.py#L23-L55) использует вручную заданные регулярные выражения и покрывает только часть исходных меток. Кроме того, в нём появились несуществующие в Bitext имена: `recover_account`, `change_payment_method`, `invoice_issue`, `subscribe_newsletter`, `unsubscribe_newsletter`. В [`independent_multi.csv`](../data/eval/independent_multi.csv) как ожидаемые метки используются, в частности, `change_payment_method` и `unsubscribe_newsletter`. Например, правило для «set up address» возвращает `change_shipping_address`, хотя в Bitext это отдельный интент `set_up_shipping_address`; обращение в customer service может быть сведено к `contact_human_agent`.
+Основная модель интенты не предсказывает. Дополнительный режим в [`multiple_requests.py`](https://github.com/SofiCholoian888/support-ticket-router/blob/abdda19a4057cf126e47ba17baf45f15340bc01c/src/support_router/multiple_requests.py#L23-L55) использует вручную заданные регулярные выражения и покрывает только часть исходных меток. Кроме того, в нём появились несуществующие в Bitext имена: `recover_account`, `change_payment_method`, `invoice_issue`, `subscribe_newsletter`, `unsubscribe_newsletter`. В [`independent_multi.csv`](../data/eval/independent_multi.csv) как ожидаемые метки используются, в частности, `change_payment_method` и `unsubscribe_newsletter`. Например, правило для «set up address» возвращает `change_shipping_address`, хотя в Bitext это отдельный интент `set_up_shipping_address`; обращение в customer service может быть сведено к `contact_human_agent`.
 
 В текущем multi-intent отчёте — 12 авторских примеров, 9 точных совпадений (75%), precision 1.00 и recall 0.75. Это полезная проверка конкретных правил, но не доказательство качества распознавания нескольких интентов в общем потоке и не оценка на 27 исходных классах.
 
@@ -114,7 +114,7 @@ MiniLM-каскад на том же ограниченном категориа
 3. **Критично для объёма работ:** логика поддержки-очередей пересекает core, API, интерфейс, мониторинг, тесты, документацию и текущие отчёты. Удаление только поля из ответа оставит активную Queue-модель внутри системы.
 4. **Ограничение качества:** 99.6% на Bitext test не переносится на новые формулировки: авторская категориальная accuracy ниже 51%, а на `no_keywords` — около 22%.
 5. **Слабая независимая доказательная база:** авторские наборы малы, post-selection и размечены по категориям. Новая locked intent-оценка нужна отдельно; текущий набор нельзя называть blind.
-6. **Fail-open в теневой политике:** неверный `deadline_utc` из доверенного CRM добавляет `INVALID_CONTEXT_DEADLINE` в [`rules.py`](../src/support_router/rules.py#L114-L124), но [`routing.py`](../src/support_router/routing.py#L120-L140) удаляет причины из этого списка из блокирующих причин. Для такой даты приоритет остаётся P3, поэтому теневой маршрут может получить статус `AUTO_RECOMMENDED`. Сейчас production auto отключён, но при сохранении подобных правил некорректный контекст должен закрывать автоматическое решение.
+6. **Fail-open в теневой политике:** неверный `deadline_utc` из доверенного CRM добавляет `INVALID_CONTEXT_DEADLINE` в [`rules.py`](https://github.com/SofiCholoian888/support-ticket-router/blob/abdda19a4057cf126e47ba17baf45f15340bc01c/src/support_router/rules.py#L114-L124), но [`routing.py`](https://github.com/SofiCholoian888/support-ticket-router/blob/abdda19a4057cf126e47ba17baf45f15340bc01c/src/support_router/routing.py#L120-L140) удаляет причины из этого списка из блокирующих причин. Для такой даты приоритет остаётся P3, поэтому теневой маршрут может получить статус `AUTO_RECOMMENDED`. Сейчас production auto отключён, но при сохранении подобных правил некорректный контекст должен закрывать автоматическое решение.
 7. **CI красный:** workflow run [45279185114](https://github.com/SofiCholoian888/support-ticket-router/actions/runs/45279185114) завершился с 2 failing, 275 passing, 3 skipped; Ruff прошёл. Два теста не смогли запустить `scripts/prepare_data.py --verify` и `scripts/release_manifest.py --verify`: subprocess получил `ModuleNotFoundError: No module named 'support_router'`. В `.github/workflows/ci.yml` зависимости устанавливаются без установки проекта из `src`-layout. Исправить и перепроверить нужно на инженерной фазе.
 
 ## 5. План
