@@ -24,7 +24,6 @@ from support_router.feedback import (  # noqa: E402
     make_triage_feedback_event,
 )
 from support_router.intake_filter import CLARIFICATION_PROMPT, CLARIFY, FORWARD, QUARANTINE, load_intake_filter  # noqa: E402
-from support_router.quality_dashboard import build_quality_dashboard  # noqa: E402
 from support_router.taxonomy import INTENTS, category_for_intent  # noqa: E402
 
 EXAMPLES = [
@@ -221,8 +220,6 @@ def build_ui(model, metadata, feedback_path=None):
                    [review_state, message], api_visibility="private", concurrency_limit=1)
         gr.api(run, api_name="classify")
         gr.api(preview_intake, api_name="preview_intake")
-    with demo.route("Quality dashboard", "/dashboard"):
-        build_quality_dashboard(gr, ROOT / "reports")
     return demo
 
 
