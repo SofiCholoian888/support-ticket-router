@@ -1,7 +1,7 @@
 {
   "schema_version": "4.0",
-  "model_id": "intent-semantic_svc_C1-temperature-afca20259836-domain-8be5f94af666-cal-d85aee6cfda6",
-  "model_name": "semantic_svc_C1",
+  "model_id": "intent-semantic_svc_C1-temperature-afca20259836-domain-8be5f94af666-cal-d85aee6cfda6-joint-retail-7d340d676829-C1-w1-1",
+  "model_name": "semantic_joint_retail_svc",
   "model_type": "TemperatureProbabilityModel",
   "base_type": "LinearSVC",
   "classes": [
@@ -39,7 +39,7 @@
   "target_column": "intent",
   "preprocess_version": "2.0-negation-placeholders",
   "policy": {},
-  "artifact_sha256": "d1c9b09f4ce1d35fe0808ec49e12c1cad54dbd76d1c031e5c9d57d6675add99e",
+  "artifact_sha256": "c2b448ecbf2b8b46422b25e2b005ca88706e527610b11e4f3a1d19d9bf2febcd",
   "module_sha256": "f2cede0db8a5cb8cbe9563aa55d608c3d0a611964981f9d3aa2071f503321701",
   "module_sha256_covers": [
     "config.py",
@@ -72,23 +72,38 @@
     "dataset_sha256": "19a3031d649ce432202acd807630b1b52884507185f32832d58714f3fac7d82b",
     "taxonomy_version": "bitext-sample-2020-v1",
     "split_manifest_sha256": "4a47fa5923ddb2e6880df8fe824a6fc3f25a3df1f7199762bd86809518f450e4",
-    "training_rows": 12731,
+    "training_rows": 12839,
     "calibration_rows": 2418,
     "validation_rows": 2411,
     "test_rows": 3122,
-    "model_name": "semantic_svc_C1",
+    "model_name": "semantic_joint_retail_svc",
     "calibration_method": "temperature",
     "feature_columns": [
       "text"
     ],
     "target_column": "intent",
-    "trained_by": "support_router.train",
+    "trained_by": "scripts.refine_retail_intents",
     "domain_train_sha256": "8be5f94af66619b232ba8ffc5d00ca4a2221f6f96693bcd1afcce95102f07762",
     "domain_training_rows": 982,
     "domain_calibration_sha256": "d85aee6cfda6ba355f7e49493f2080addfbb87475dbe2a58816f88d3ed534e61",
     "domain_calibration_rows": 51,
-    "domain_temperature_fit": 0.050000004475738984,
-    "domain_temperature_applied": 0.20097785828296172
+    "domain_temperature_fit": 0.05000000491092183,
+    "domain_temperature_applied": 0.1915953021080744,
+    "parent_artifact_sha256": "d1c9b09f4ce1d35fe0808ec49e12c1cad54dbd76d1c031e5c9d57d6675add99e",
+    "retail_train_sha256": "7d340d676829fadb39cc19e1b30456abb37f58c69c3722439c240c9ed5874c0c",
+    "retail_rows": 108,
+    "bge_revision": "ea104dacec62c0de699686887e3f920caeb4f3e3",
+    "selected_setting": {
+      "encoder": "joint",
+      "C": 1,
+      "existing_domain_weight": 1,
+      "retail_weight": 1,
+      "dev_macro_f1": {
+        "authored": 0.9085858585858585,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9850632119817299
+      }
+    }
   },
   "test": null,
   "security_notice": "Adjacent SHA256 is not authenticity; joblib is unsafe for untrusted artifacts",
@@ -98,10 +113,10 @@
     "metrics": {
       "intent": {
         "n": 2411,
-        "accuracy": 0.9962671090833679,
-        "macro_f1": 0.9850022062552769,
-        "weighted_f1": 0.9962188715340744,
-        "errors": 9,
+        "accuracy": 0.9966818747407714,
+        "macro_f1": 0.98506321198173,
+        "weighted_f1": 0.9966768766398588,
+        "errors": 8,
         "labels": [
           "create_account",
           "delete_account",
@@ -170,8 +185,8 @@
           },
           "check_cancellation_fee": {
             "precision": 1.0,
-            "recall": 0.9,
-            "f1-score": 0.9473684210526315,
+            "recall": 1.0,
+            "f1-score": 1.0,
             "support": 10.0
           },
           "contact_customer_service": {
@@ -181,9 +196,9 @@
             "support": 132.0
           },
           "contact_human_agent": {
-            "precision": 0.9923664122137404,
+            "precision": 0.9961685823754789,
             "recall": 1.0,
-            "f1-score": 0.9961685823754789,
+            "f1-score": 0.9980806142034548,
             "support": 260.0
           },
           "delivery_options": {
@@ -217,9 +232,9 @@
             "support": 150.0
           },
           "get_invoice": {
-            "precision": 0.9935897435897436,
+            "precision": 1.0,
             "recall": 1.0,
-            "f1-score": 0.9967845659163987,
+            "f1-score": 1.0,
             "support": 155.0
           },
           "newsletter_subscription": {
@@ -235,21 +250,21 @@
             "support": 3.0
           },
           "change_order": {
-            "precision": 0.9833333333333333,
-            "recall": 0.9833333333333333,
-            "f1-score": 0.9833333333333333,
+            "precision": 1.0,
+            "recall": 0.9666666666666667,
+            "f1-score": 0.9830508474576272,
             "support": 60.0
           },
           "place_order": {
-            "precision": 0.875,
+            "precision": 0.7777777777777778,
             "recall": 1.0,
-            "f1-score": 0.9333333333333333,
+            "f1-score": 0.875,
             "support": 7.0
           },
           "track_order": {
-            "precision": 1.0,
+            "precision": 0.9960474308300395,
             "recall": 1.0,
-            "f1-score": 1.0,
+            "f1-score": 0.998019801980198,
             "support": 252.0
           },
           "check_payment_methods": {
@@ -260,8 +275,8 @@
           },
           "payment_issue": {
             "precision": 1.0,
-            "recall": 0.9823008849557522,
-            "f1-score": 0.9910714285714286,
+            "recall": 0.9911504424778761,
+            "f1-score": 0.9955555555555555,
             "support": 113.0
           },
           "check_refund_policy": {
@@ -294,17 +309,17 @@
             "f1-score": 1.0,
             "support": 1.0
           },
-          "accuracy": 0.9962671090833679,
+          "accuracy": 0.9966818747407714,
           "macro avg": {
-            "precision": 0.9932350116488231,
-            "recall": 0.9798038295732445,
-            "f1-score": 0.9850022062552769,
+            "precision": 0.9904833191246186,
+            "recall": 0.9832180107160391,
+            "f1-score": 0.98506321198173,
             "support": 2411.0
           },
           "weighted avg": {
-            "precision": 0.9963391213631693,
-            "recall": 0.9962671090833679,
-            "f1-score": 0.9962188715340744,
+            "precision": 0.9968806190816497,
+            "recall": 0.9966818747407714,
+            "f1-score": 0.9966768766398588,
             "support": 2411.0
           }
         },
@@ -490,7 +505,7 @@
             0,
             0,
             0,
-            9,
+            10,
             0,
             0,
             0,
@@ -498,7 +513,7 @@
             0,
             0,
             0,
-            1,
+            0,
             0,
             0,
             0,
@@ -791,8 +806,8 @@
             0,
             0,
             2,
-            1,
             0,
+            1,
             0,
             0,
             0,
@@ -820,9 +835,9 @@
             0,
             0,
             0,
-            59,
+            58,
             1,
-            0,
+            1,
             0,
             0,
             0,
@@ -927,7 +942,7 @@
             0,
             0,
             0,
-            2,
+            1,
             0,
             0,
             0,
@@ -940,7 +955,7 @@
             0,
             0,
             0,
-            111,
+            112,
             0,
             0,
             0,
@@ -1096,9 +1111,9 @@
       },
       "category": {
         "n": 2411,
-        "accuracy": 0.9987557030277893,
-        "macro_f1": 0.9942038896486337,
-        "weighted_f1": 0.9987433026237867,
+        "accuracy": 0.9995852343425964,
+        "macro_f1": 0.999569627912475,
+        "weighted_f1": 0.9995847809369012,
         "labels": [
           "ACCOUNT",
           "CANCELLATION_FEE",
@@ -1113,60 +1128,74 @@
           "SHIPPING"
         ]
       },
-      "hierarchical_exact_match": 0.9962671090833679,
+      "hierarchical_exact_match": 0.9966818747407714,
       "parent_child_consistency": 1.0
     },
     "calibration": {
       "n": 2411,
-      "intent_log_loss": 0.012618866120572739,
-      "intent_multiclass_brier": 0.006250248099449017,
-      "intent_ece_top_label": 0.0019515594018698536,
+      "intent_log_loss": 0.010174339903784631,
+      "intent_multiclass_brier": 0.005245220130967765,
+      "intent_ece_top_label": 0.002399478254961871,
       "intent_reliability_bins": [
+        {
+          "low": 0.2,
+          "high": 0.30000000000000004,
+          "n": 1,
+          "confidence": 0.29429125166807624,
+          "accuracy": 1.0
+        },
+        {
+          "low": 0.30000000000000004,
+          "high": 0.4,
+          "n": 1,
+          "confidence": 0.3062896190581765,
+          "accuracy": 1.0
+        },
         {
           "low": 0.4,
           "high": 0.5,
           "n": 3,
-          "confidence": 0.4733695960211315,
-          "accuracy": 0.6666666666666666
+          "confidence": 0.4435694377114833,
+          "accuracy": 0.3333333333333333
         },
         {
           "low": 0.5,
           "high": 0.6000000000000001,
-          "n": 6,
-          "confidence": 0.566335735893542,
-          "accuracy": 0.5
+          "n": 5,
+          "confidence": 0.5554588031010312,
+          "accuracy": 0.8
         },
         {
           "low": 0.6000000000000001,
           "high": 0.7000000000000001,
-          "n": 5,
-          "confidence": 0.6353988847002517,
-          "accuracy": 0.8
+          "n": 6,
+          "confidence": 0.6316840854337837,
+          "accuracy": 0.5
         },
         {
           "low": 0.7000000000000001,
           "high": 0.8,
-          "n": 6,
-          "confidence": 0.7396190548519789,
-          "accuracy": 0.8333333333333334
+          "n": 3,
+          "confidence": 0.743562899686998,
+          "accuracy": 1.0
         },
         {
           "low": 0.8,
           "high": 0.9,
-          "n": 8,
-          "confidence": 0.8569550464611855,
-          "accuracy": 0.75
+          "n": 5,
+          "confidence": 0.8445170784438476,
+          "accuracy": 1.0
         },
         {
           "low": 0.9,
           "high": 1.0,
-          "n": 2383,
-          "confidence": 0.9989566208680092,
-          "accuracy": 0.9995803608896349
+          "n": 2387,
+          "confidence": 0.9989545545770894,
+          "accuracy": 0.9991621281943862
         }
       ],
-      "category_log_loss": 0.004980827934042384,
-      "category_multiclass_brier": 0.002038934937175387,
+      "category_log_loss": 0.0038105288113070533,
+      "category_multiclass_brier": 0.001539679659597223,
       "category_probability_source": "sum of child intent probabilities; category calibration is reported separately"
     }
   }

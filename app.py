@@ -38,22 +38,6 @@ EXAMPLES = [
 ]
 
 
-INTENT_NAMES = {
-    "create_account": "Создать аккаунт", "delete_account": "Удалить аккаунт", "edit_account": "Изменить профиль",
-    "recover_password": "Восстановить пароль", "registration_problems": "Проблема с регистрацией",
-    "switch_account": "Сменить аккаунт", "check_cancellation_fee": "Узнать комиссию за отмену",
-    "contact_customer_service": "Связаться с поддержкой", "contact_human_agent": "Позвать оператора",
-    "delivery_options": "Узнать способы доставки", "delivery_period": "Узнать сроки доставки",
-    "complaint": "Подать жалобу", "review": "Оставить отзыв", "check_invoices": "Проверить счета",
-    "get_invoice": "Получить счёт", "newsletter_subscription": "Управлять подпиской на рассылку",
-    "cancel_order": "Отменить заказ", "change_order": "Изменить заказ", "place_order": "Оформить заказ",
-    "track_order": "Отследить заказ", "check_payment_methods": "Узнать способы оплаты",
-    "payment_issue": "Решить проблему с оплатой", "check_refund_policy": "Узнать условия возврата денег",
-    "get_refund": "Запросить возврат денег", "track_refund": "Проверить статус возврата денег",
-    "change_shipping_address": "Изменить адрес доставки", "set_up_shipping_address": "Указать адрес доставки",
-}
-
-
 def load_classifier(models_dir=None):
     return router.load_bundle(models_dir or router.models_dir(), trust_local_artifact=True)
 
@@ -96,20 +80,20 @@ def build_ui(model, metadata, feedback_path=None):
 
     intake_filter = load_intake_filter()
     actions = {
-        FORWARD: "Передать оператору",
-        CLARIFY: "Запросить уточнение",
-        QUARANTINE: "Предложен карантин",
+        FORWARD: "Forward to an agent",
+        CLARIFY: "Ask for clarification",
+        QUARANTINE: "Recommend quarantine",
     }
     reasons = {
-        "empty_input": "Введите сообщение клиента.",
-        "needs_context": "По сообщению пока нельзя определить, с чем нужна помощь.",
-        "existing_ticket": "Сообщение продолжает открытое обращение.",
-        "reply_to_agent": "Короткое сообщение отвечает на предыдущий вопрос оператора.",
-        "clarification_already_sent": "Уточнение уже запрашивали. Следующую реплику проверяет оператор.",
-        "link_only": "Отдельную ссылку проверяет оператор.",
-        "reported_promotion": "Клиент сообщает о полученной рассылке.",
-        "below_spam_threshold": "Балл спама ниже порога карантина.",
-        "high_spam_score": "Балл спама достиг порога карантина.",
+        "empty_input": "Enter a customer message.",
+        "needs_context": "The message needs more context before it can be routed.",
+        "existing_ticket": "The customer is following up on an open ticket.",
+        "reply_to_agent": "This short reply answers the agent’s previous question.",
+        "clarification_already_sent": "The customer has already received a clarification request. An agent should review the reply.",
+        "link_only": "An agent should review the standalone link.",
+        "reported_promotion": "The customer is reporting an unwanted promotion.",
+        "below_spam_threshold": "The spam score is below the quarantine threshold.",
+        "high_spam_score": "The spam score reached the quarantine threshold.",
     }
 
     def run(text: str) -> dict:
@@ -132,30 +116,32 @@ def build_ui(model, metadata, feedback_path=None):
         action = result["action"]
         summary = [f"### {actions[action]}", reasons[result["reason"]]]
         if result["score"] is not None:
-            summary.append(f"Балл спама **{result['score']:.3f}** · порог **{intake_filter.threshold:.3f}**")
+            summary.append(f"Spam score **{result['score']:.3f}** · threshold **{intake_filter.threshold:.3f}**")
         if action == CLARIFY:
-            summary.append(f"**Вопрос клиенту**\n\n> {CLARIFICATION_PROMPT}")
+            summary.append(f"**Question for the customer**\n\n> {CLARIFICATION_PROMPT}")
         rows = []
         continuation = result["reason"] == "reply_to_agent"
         if continuation:
-            summary.append("Продолжите диалог по уже выбранному маршруту.")
+            summary.append("Continue the conversation on its existing route.")
+        elif routing.get("status") in {"OOD", "INVALID_INPUT", "MODEL_ERROR"}:
+            summary.append("No reliable intent suggestion is available. An agent should review this message.")
         elif classification.get("intents"):
-            summary.append("**В сообщении несколько просьб.** Проверьте каждый предложенный маршрут.")
-            rows = [[INTENT_NAMES[item["intent"]], item["category"], round(item["confidence"], 3)]
+            summary.append("**Multiple requests detected.** Review each proposed route.")
+            rows = [[item["intent"], item["category"], round(item["confidence"], 3)]
                     for item in classification["intents"]]
         elif classification.get("intent"):
             ranked = classification["intent"]["top_k"][:3]
-            rows = [[INTENT_NAMES[item["label"]], category_for_intent(item["label"]), round(item["confidence"], 3)]
+            rows = [[item["label"], category_for_intent(item["label"]), round(item["confidence"], 3)]
                     for item in ranked]
-            summary.append("**Три подсказки для оператора**")
+            summary.append("**Top three suggested intents**")
         if rows:
-            table = ["| Интент | Категория | Балл модели |", "| --- | --- | ---: |"]
+            table = ["| Intent | Category | Model score |", "| --- | --- | ---: |"]
             table.extend(f"| {intent} | {category} | {score:.3f} |" for intent, category, score in rows)
             summary.append("\n".join(table))
-        if routing.get("status") in {"OOD", "AMBIGUOUS", "INVALID_INPUT", "MODEL_ERROR"}:
-            summary.append("Для этой реплики требуется ручной разбор.")
+        if routing.get("status") == "AMBIGUOUS":
+            summary.append("This message needs manual review.")
         if routing.get("risk_flags"):
-            summary.append("Сигналы для проверки: " + ", ".join(routing["risk_flags"]))
+            summary.append("Review flags: " + ", ".join(routing["risk_flags"]))
         inputs = (text, existing, attempted, previous)
         state = (inputs, routing, time.monotonic()) if routing and not continuation else None
         return ("\n\n".join(summary), result, state,
@@ -163,7 +149,7 @@ def build_ui(model, metadata, feedback_path=None):
 
     def save_review(state, outcome, labels, reviewer_id, deidentified, text, existing, attempted, previous):
         if not state or state[0] != (text, existing, attempted, previous):
-            return None, "Сначала проверьте текущее сообщение и контекст."
+            return None, "Assess the current message and its context before confirming."
         _, routing, started = state
         try:
             event = make_triage_feedback_event(
@@ -176,24 +162,24 @@ def build_ui(model, metadata, feedback_path=None):
         except (ValueError, OSError) as exc:
             return state, str(exc)
         selected = ", ".join(event["reviewed_intents"]) or dict((code, title) for title, code in outcomes)[outcome]
-        prefix = "Решение записано" if feedback_path is not None else "Демонстрационное решение принято"
+        prefix = "Decision saved" if feedback_path is not None else "Demo decision confirmed"
         return None, f"{prefix}: **{selected}**."
 
-    outcomes = [("Один маршрут", ROUTED), ("Несколько просьб", MULTIPLE),
-                ("Вне таксономии", OUT_OF_SCOPE), ("Нужно уточнение", NEEDS_CLARIFICATION)]
-    with gr.Blocks(title="Маршрутизация обращений", analytics_enabled=False) as demo:
-        gr.Markdown("# Маршрутизация обращений\nПроверка английских сообщений для поддержки интернет-магазина. "
-                    "Демо показывает рекомендации фильтра и модели. Оператор подтверждает маршрут.")
+    outcomes = [("Single intent", ROUTED), ("Multiple intents", MULTIPLE),
+                ("Outside the taxonomy", OUT_OF_SCOPE), ("Needs clarification", NEEDS_CLARIFICATION)]
+    with gr.Blocks(title="Support ticket router", analytics_enabled=False) as demo:
+        gr.Markdown("# Support ticket router\nAssess an English-language message from an online shopper. "
+                    "Review the suggested intents and confirm the route.")
         with gr.Row():
             with gr.Column(scale=1, min_width=300):
-                text = gr.Textbox(lines=4, max_length=MAX_TEXT_CHARS, label="Сообщение клиента",
+                text = gr.Textbox(lines=4, max_length=MAX_TEXT_CHARS, label="Customer message",
                                   value="Where is my refund?")
-                with gr.Accordion("Контекст диалога", open=False):
-                    previous = gr.Textbox(label="Предыдущая реплика оператора", max_length=MAX_TEXT_CHARS)
-                    existing = gr.Checkbox(label="Обращение уже открыто")
-                    attempted = gr.Checkbox(label="Уточнение уже запрашивали")
+                with gr.Accordion("Conversation context", open=False):
+                    previous = gr.Textbox(label="Previous agent message", max_length=MAX_TEXT_CHARS)
+                    existing = gr.Checkbox(label="Ticket already open")
+                    attempted = gr.Checkbox(label="Clarification already requested")
                 inputs = [text, existing, attempted, previous]
-                submit = gr.Button("Проверить обращение", variant="primary")
+                submit = gr.Button("Assess ticket", variant="primary")
                 examples = [
                     ["Where is my refund?", False, False, ""],
                     ["Reset my password and check my refund", False, False, ""],
@@ -202,32 +188,32 @@ def build_ui(model, metadata, feedback_path=None):
                     ["123456", False, False, ""],
                     ["123456", False, False, "Could you give me your order number?"],
                 ]
-                gr.Examples(examples=examples, inputs=inputs, label="Примеры для проверки",
-                            example_labels=["Возврат", "Две просьбы", "Рассылка", "Жалоба на рассылку",
-                                            "Номер без контекста", "Ответ оператору"])
+                gr.Examples(examples=examples, inputs=inputs, label="Try an example",
+                            example_labels=["Refund status", "Two requests", "Spam offer", "Report a spam message",
+                                            "Number without context", "Reply to an agent"])
             with gr.Column(scale=1, min_width=300):
-                gr.Markdown("## Результат проверки")
-                summary = gr.Markdown("Введите сообщение или выберите пример и нажмите **Проверить обращение**.")
+                gr.Markdown("## Assessment")
+                summary = gr.Markdown("Enter a message or choose an example, then select **Assess ticket**.")
                 review_state = gr.State()
                 with gr.Group(visible=False) as review:
-                    gr.Markdown("### Решение оператора")
-                    decision = gr.Radio(choices=outcomes, label="Исход проверки")
-                    labels = gr.Dropdown(choices=[(INTENT_NAMES[label], label) for label in INTENTS], multiselect=True, label="Подтверждённые интенты")
-                    reviewer = gr.Textbox(label="Идентификатор оператора", value="" if feedback_path else "demo",
+                    gr.Markdown("### Agent decision")
+                    decision = gr.Radio(choices=outcomes, label="Review outcome")
+                    labels = gr.Dropdown(choices=list(INTENTS), multiselect=True, label="Confirmed intents")
+                    reviewer = gr.Textbox(label="Agent ID", value="" if feedback_path else "demo",
                                           visible=feedback_path is not None)
-                    safe_text = gr.Textbox(label="Обезличенный текст для обучения (необязательно)",
+                    safe_text = gr.Textbox(label="De-identified training example (optional)",
                                            max_length=MAX_TEXT_CHARS, visible=feedback_path is not None)
-                    save = gr.Button("Подтвердить решение")
+                    save = gr.Button("Confirm decision")
                     message = gr.Markdown()
-        with gr.Accordion("Технические данные", open=False):
+        with gr.Accordion("Technical details", open=False):
             gr.JSON(value={"model_id": model.model_id, "filter_id": intake_filter.model_id,
-                           "taxonomy_version": metadata.get("taxonomy_version")}, label="Версии")
-            details = gr.JSON(label="Ответ обработчика")
+                           "taxonomy_version": metadata.get("taxonomy_version")}, label="Versions")
+            details = gr.JSON(label="Router response")
         outputs = [summary, details, review_state, review, decision, labels, safe_text, message]
         submit.click(assess, inputs, outputs, api_name="assess")
         text.submit(assess, inputs, outputs, api_visibility="private")
         gr.on(triggers=[component.change for component in inputs], fn=lambda: (
-            "Нажмите **Проверить обращение**, чтобы получить результат.",
+            "Select **Assess ticket** to view the assessment.",
             None, None, gr.Group(visible=False), None, [], "", "",
         ), outputs=outputs, queue=False, api_visibility="private")
         save.click(save_review, [review_state, decision, labels, reviewer, safe_text, *inputs],
@@ -266,7 +252,7 @@ def main(argv=None):
     demo = build_ui(model, metadata, args.feedback)
     demo.launch(
         server_name=args.host, server_port=args.port, share=args.share, theme=gr.themes.Soft(), show_error=False,
-        prevent_thread_lock=args.share,
+        prevent_thread_lock=args.share, css="footer { display: none !important; }",
     )
     if args.share:
         if not demo.share_url:

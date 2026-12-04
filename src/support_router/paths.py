@@ -23,6 +23,9 @@ def models_dir() -> Path:
 
 
 def encoder_dir() -> Path:
-    """Legacy optional encoder folder, retained for archived experiments."""
+    """Resolve shared encoder assets or an encoder stored beside a custom classifier."""
     env = os.environ.get("SUPPORT_ENCODER_DIR")
-    return Path(env) if env else models_dir() / "encoder"
+    if env:
+        return Path(env)
+    adjacent = models_dir() / "encoder"
+    return adjacent if adjacent.is_dir() else project_root() / "models/encoder"

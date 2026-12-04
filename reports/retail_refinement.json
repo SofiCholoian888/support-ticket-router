@@ -1,0 +1,1271 @@
+{
+  "parent_sha256": "d1c9b09f4ce1d35fe0808ec49e12c1cad54dbd76d1c031e5c9d57d6675add99e",
+  "candidate_sha256": "c2b448ecbf2b8b46422b25e2b005ca88706e527610b11e4f3a1d19d9bf2febcd",
+  "retail_train_sha256": "7d340d676829fadb39cc19e1b30456abb37f58c69c3722439c240c9ed5874c0c",
+  "clinc_sha256": "a63361a3bc35faeb03d4d6a240b848ef96bdbc10f7879117a2be7e827c417c8e",
+  "baseline_dev_macro_f1": {
+    "authored": 0.7851592851592851,
+    "abcd": 0.9742351046698873,
+    "bitext": 0.9850022062552769
+  },
+  "grid": [
+    {
+      "encoder": "minilm",
+      "C": 0.25,
+      "existing_domain_weight": 1,
+      "retail_weight": 1,
+      "dev_macro_f1": {
+        "authored": 0.7946775446775448,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9718662392907004
+      }
+    },
+    {
+      "encoder": "minilm",
+      "C": 0.25,
+      "existing_domain_weight": 1,
+      "retail_weight": 4,
+      "dev_macro_f1": {
+        "authored": 0.757925407925408,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9780688882623514
+      }
+    },
+    {
+      "encoder": "minilm",
+      "C": 0.25,
+      "existing_domain_weight": 1,
+      "retail_weight": 16,
+      "dev_macro_f1": {
+        "authored": 0.8282828282828283,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9779244819613157
+      }
+    },
+    {
+      "encoder": "minilm",
+      "C": 0.25,
+      "existing_domain_weight": 4,
+      "retail_weight": 4,
+      "dev_macro_f1": {
+        "authored": 0.8224553224553225,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9803700969510817
+      }
+    },
+    {
+      "encoder": "minilm",
+      "C": 0.25,
+      "existing_domain_weight": 4,
+      "retail_weight": 16,
+      "dev_macro_f1": {
+        "authored": 0.8282828282828283,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.980422603164613
+      }
+    },
+    {
+      "encoder": "minilm",
+      "C": 1,
+      "existing_domain_weight": 1,
+      "retail_weight": 1,
+      "dev_macro_f1": {
+        "authored": 0.7942501942501942,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9824955759074067
+      }
+    },
+    {
+      "encoder": "minilm",
+      "C": 1,
+      "existing_domain_weight": 1,
+      "retail_weight": 4,
+      "dev_macro_f1": {
+        "authored": 0.7942501942501942,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9895173379911144
+      }
+    },
+    {
+      "encoder": "minilm",
+      "C": 1,
+      "existing_domain_weight": 1,
+      "retail_weight": 16,
+      "dev_macro_f1": {
+        "authored": 0.8282828282828283,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9895173379911144
+      }
+    },
+    {
+      "encoder": "minilm",
+      "C": 1,
+      "existing_domain_weight": 4,
+      "retail_weight": 4,
+      "dev_macro_f1": {
+        "authored": 0.8255633255633256,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9893028851919746
+      }
+    },
+    {
+      "encoder": "minilm",
+      "C": 1,
+      "existing_domain_weight": 4,
+      "retail_weight": 16,
+      "dev_macro_f1": {
+        "authored": 0.8282828282828283,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9890414118652892
+      }
+    },
+    {
+      "encoder": "minilm",
+      "C": 4,
+      "existing_domain_weight": 1,
+      "retail_weight": 1,
+      "dev_macro_f1": {
+        "authored": 0.8255633255633256,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9821959256171743
+      }
+    },
+    {
+      "encoder": "minilm",
+      "C": 4,
+      "existing_domain_weight": 1,
+      "retail_weight": 4,
+      "dev_macro_f1": {
+        "authored": 0.8255633255633256,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9821959256171743
+      }
+    },
+    {
+      "encoder": "minilm",
+      "C": 4,
+      "existing_domain_weight": 1,
+      "retail_weight": 16,
+      "dev_macro_f1": {
+        "authored": 0.8255633255633256,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9917638268517424
+      }
+    },
+    {
+      "encoder": "minilm",
+      "C": 4,
+      "existing_domain_weight": 4,
+      "retail_weight": 4,
+      "dev_macro_f1": {
+        "authored": 0.8255633255633256,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9802156818982952
+      }
+    },
+    {
+      "encoder": "minilm",
+      "C": 4,
+      "existing_domain_weight": 4,
+      "retail_weight": 16,
+      "dev_macro_f1": {
+        "authored": 0.8255633255633256,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9895294073884913
+      }
+    },
+    {
+      "encoder": "bge",
+      "C": 0.25,
+      "existing_domain_weight": 1,
+      "retail_weight": 1,
+      "dev_macro_f1": {
+        "authored": 0.8524475524475524,
+        "abcd": 0.9920634920634921,
+        "bitext": 0.9828225826149785
+      }
+    },
+    {
+      "encoder": "bge",
+      "C": 0.25,
+      "existing_domain_weight": 1,
+      "retail_weight": 4,
+      "dev_macro_f1": {
+        "authored": 0.8797202797202797,
+        "abcd": 0.9920634920634921,
+        "bitext": 0.9714924309364277
+      }
+    },
+    {
+      "encoder": "bge",
+      "C": 0.25,
+      "existing_domain_weight": 1,
+      "retail_weight": 16,
+      "dev_macro_f1": {
+        "authored": 0.8524475524475524,
+        "abcd": 0.9920634920634921,
+        "bitext": 0.9707496409694618
+      }
+    },
+    {
+      "encoder": "bge",
+      "C": 1,
+      "existing_domain_weight": 1,
+      "retail_weight": 1,
+      "dev_macro_f1": {
+        "authored": 0.8404040404040405,
+        "abcd": 1.0,
+        "bitext": 0.9781519150880474
+      }
+    },
+    {
+      "encoder": "bge",
+      "C": 1,
+      "existing_domain_weight": 1,
+      "retail_weight": 4,
+      "dev_macro_f1": {
+        "authored": 0.8675990675990676,
+        "abcd": 1.0,
+        "bitext": 0.9781520627287541
+      }
+    },
+    {
+      "encoder": "bge",
+      "C": 1,
+      "existing_domain_weight": 1,
+      "retail_weight": 16,
+      "dev_macro_f1": {
+        "authored": 0.895959595959596,
+        "abcd": 1.0,
+        "bitext": 0.977901332148197
+      }
+    },
+    {
+      "encoder": "bge",
+      "C": 4,
+      "existing_domain_weight": 1,
+      "retail_weight": 1,
+      "dev_macro_f1": {
+        "authored": 0.8404040404040405,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9731470196809362
+      }
+    },
+    {
+      "encoder": "bge",
+      "C": 4,
+      "existing_domain_weight": 1,
+      "retail_weight": 4,
+      "dev_macro_f1": {
+        "authored": 0.8404040404040405,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9731470196809362
+      }
+    },
+    {
+      "encoder": "bge",
+      "C": 4,
+      "existing_domain_weight": 1,
+      "retail_weight": 16,
+      "dev_macro_f1": {
+        "authored": 0.8404040404040405,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9731470196809362
+      }
+    },
+    {
+      "encoder": "joint",
+      "C": 0.25,
+      "existing_domain_weight": 1,
+      "retail_weight": 1,
+      "dev_macro_f1": {
+        "authored": 0.7932900432900434,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9807351354315735
+      }
+    },
+    {
+      "encoder": "joint",
+      "C": 0.25,
+      "existing_domain_weight": 1,
+      "retail_weight": 4,
+      "dev_macro_f1": {
+        "authored": 0.7932900432900434,
+        "abcd": 0.9662985967333793,
+        "bitext": 0.971004958381297
+      }
+    },
+    {
+      "encoder": "joint",
+      "C": 0.25,
+      "existing_domain_weight": 1,
+      "retail_weight": 16,
+      "dev_macro_f1": {
+        "authored": 0.8574980574980574,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.978237255252651
+      }
+    },
+    {
+      "encoder": "joint",
+      "C": 1,
+      "existing_domain_weight": 1,
+      "retail_weight": 1,
+      "dev_macro_f1": {
+        "authored": 0.9085858585858585,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9850632119817299
+      }
+    },
+    {
+      "encoder": "joint",
+      "C": 1,
+      "existing_domain_weight": 1,
+      "retail_weight": 4,
+      "dev_macro_f1": {
+        "authored": 0.9085858585858585,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9846462951784575
+      }
+    },
+    {
+      "encoder": "joint",
+      "C": 1,
+      "existing_domain_weight": 1,
+      "retail_weight": 16,
+      "dev_macro_f1": {
+        "authored": 0.8979020979020979,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9828135841779401
+      }
+    },
+    {
+      "encoder": "joint",
+      "C": 4,
+      "existing_domain_weight": 1,
+      "retail_weight": 1,
+      "dev_macro_f1": {
+        "authored": 0.9085858585858585,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9848819920679759
+      }
+    },
+    {
+      "encoder": "joint",
+      "C": 4,
+      "existing_domain_weight": 1,
+      "retail_weight": 4,
+      "dev_macro_f1": {
+        "authored": 0.8756798756798756,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9848819920679759
+      }
+    },
+    {
+      "encoder": "joint",
+      "C": 4,
+      "existing_domain_weight": 1,
+      "retail_weight": 16,
+      "dev_macro_f1": {
+        "authored": 0.8756798756798756,
+        "abcd": 0.9742351046698873,
+        "bitext": 0.9848819920679759
+      }
+    }
+  ],
+  "selected": {
+    "encoder": "joint",
+    "C": 1,
+    "existing_domain_weight": 1,
+    "retail_weight": 1,
+    "dev_macro_f1": {
+      "authored": 0.9085858585858585,
+      "abcd": 0.9742351046698873,
+      "bitext": 0.9850632119817299
+    }
+  },
+  "test": {
+    "abcd": {
+      "previous": {
+        "n": 99,
+        "exact": 99,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "top3": 99,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 9,
+            "exact": 9
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 8
+          },
+          "payment_issue": {
+            "n": 21,
+            "exact": 21
+          },
+          "recover_password": {
+            "n": 21,
+            "exact": 21
+          },
+          "track_order": {
+            "n": 19,
+            "exact": 19
+          },
+          "track_refund": {
+            "n": 21,
+            "exact": 21
+          }
+        },
+        "label_counts": {
+          "payment_issue": 21,
+          "OOD": 85,
+          "edit_account": 9,
+          "recover_password": 21,
+          "track_order": 19,
+          "AMBIGUOUS": 3,
+          "track_refund": 21,
+          "get_refund": 8
+        },
+        "correct_after_intake": 99,
+        "known_forwarded": 99
+      },
+      "candidate": {
+        "n": 99,
+        "exact": 99,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "top3": 99,
+        "false_splits": 0,
+        "per_intent": {
+          "edit_account": {
+            "n": 9,
+            "exact": 9
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 8
+          },
+          "payment_issue": {
+            "n": 21,
+            "exact": 21
+          },
+          "recover_password": {
+            "n": 21,
+            "exact": 21
+          },
+          "track_order": {
+            "n": 19,
+            "exact": 19
+          },
+          "track_refund": {
+            "n": 21,
+            "exact": 21
+          }
+        },
+        "label_counts": {
+          "payment_issue": 21,
+          "OOD": 85,
+          "edit_account": 9,
+          "recover_password": 21,
+          "track_order": 19,
+          "AMBIGUOUS": 3,
+          "track_refund": 21,
+          "get_refund": 8
+        },
+        "correct_after_intake": 99,
+        "known_forwarded": 99
+      }
+    },
+    "authored": {
+      "previous": {
+        "n": 48,
+        "exact": 37,
+        "accuracy": 0.7708333333333334,
+        "macro_f1": 0.8096243625655389,
+        "top3": 43,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 8,
+            "exact": 7
+          },
+          "delivery_period": {
+            "n": 8,
+            "exact": 8
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 5
+          },
+          "payment_issue": {
+            "n": 8,
+            "exact": 5
+          },
+          "track_order": {
+            "n": 8,
+            "exact": 6
+          },
+          "track_refund": {
+            "n": 8,
+            "exact": 6
+          }
+        },
+        "label_counts": {
+          "payment_issue": 8,
+          "check_payment_methods": 8,
+          "track_refund": 8,
+          "get_refund": 8,
+          "track_order": 8,
+          "delivery_period": 8,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        },
+        "correct_after_intake": 37,
+        "known_forwarded": 48
+      },
+      "candidate": {
+        "n": 48,
+        "exact": 40,
+        "accuracy": 0.8333333333333334,
+        "macro_f1": 0.8591970121381887,
+        "top3": 46,
+        "false_splits": 0,
+        "per_intent": {
+          "check_payment_methods": {
+            "n": 8,
+            "exact": 6
+          },
+          "delivery_period": {
+            "n": 8,
+            "exact": 8
+          },
+          "get_refund": {
+            "n": 8,
+            "exact": 6
+          },
+          "payment_issue": {
+            "n": 8,
+            "exact": 7
+          },
+          "track_order": {
+            "n": 8,
+            "exact": 6
+          },
+          "track_refund": {
+            "n": 8,
+            "exact": 7
+          }
+        },
+        "label_counts": {
+          "payment_issue": 8,
+          "check_payment_methods": 8,
+          "track_refund": 8,
+          "get_refund": 8,
+          "track_order": 8,
+          "delivery_period": 8,
+          "AMBIGUOUS": 12,
+          "OOD": 24
+        },
+        "correct_after_intake": 40,
+        "known_forwarded": 48
+      }
+    },
+    "neurocheckout": {
+      "previous": {
+        "n": 28,
+        "exact": 14,
+        "accuracy": 0.5,
+        "macro_f1": 0.3965367965367966,
+        "top3": 22,
+        "false_splits": 0,
+        "per_intent": {
+          "cancel_order": {
+            "n": 1,
+            "exact": 1
+          },
+          "change_shipping_address": {
+            "n": 1,
+            "exact": 1
+          },
+          "check_refund_policy": {
+            "n": 2,
+            "exact": 0
+          },
+          "complaint": {
+            "n": 6,
+            "exact": 2
+          },
+          "contact_human_agent": {
+            "n": 1,
+            "exact": 0
+          },
+          "delivery_options": {
+            "n": 1,
+            "exact": 0
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 4
+          },
+          "payment_issue": {
+            "n": 1,
+            "exact": 1
+          },
+          "track_order": {
+            "n": 7,
+            "exact": 4
+          },
+          "track_refund": {
+            "n": 2,
+            "exact": 1
+          }
+        },
+        "label_counts": {
+          "complaint": 6,
+          "AMBIGUOUS": 2,
+          "OOD": 20,
+          "payment_issue": 1,
+          "contact_human_agent": 1,
+          "track_order": 7,
+          "change_shipping_address": 1,
+          "check_refund_policy": 2,
+          "delivery_options": 1,
+          "track_refund": 2,
+          "get_refund": 6,
+          "cancel_order": 1
+        },
+        "correct_after_intake": 14,
+        "known_forwarded": 28
+      },
+      "candidate": {
+        "n": 28,
+        "exact": 14,
+        "accuracy": 0.5,
+        "macro_f1": 0.42653846153846153,
+        "top3": 24,
+        "false_splits": 0,
+        "per_intent": {
+          "cancel_order": {
+            "n": 1,
+            "exact": 1
+          },
+          "change_shipping_address": {
+            "n": 1,
+            "exact": 1
+          },
+          "check_refund_policy": {
+            "n": 2,
+            "exact": 0
+          },
+          "complaint": {
+            "n": 6,
+            "exact": 1
+          },
+          "contact_human_agent": {
+            "n": 1,
+            "exact": 0
+          },
+          "delivery_options": {
+            "n": 1,
+            "exact": 0
+          },
+          "get_refund": {
+            "n": 6,
+            "exact": 4
+          },
+          "payment_issue": {
+            "n": 1,
+            "exact": 1
+          },
+          "track_order": {
+            "n": 7,
+            "exact": 5
+          },
+          "track_refund": {
+            "n": 2,
+            "exact": 1
+          }
+        },
+        "label_counts": {
+          "complaint": 6,
+          "AMBIGUOUS": 2,
+          "OOD": 20,
+          "payment_issue": 1,
+          "contact_human_agent": 1,
+          "track_order": 7,
+          "change_shipping_address": 1,
+          "check_refund_policy": 2,
+          "delivery_options": 1,
+          "track_refund": 2,
+          "get_refund": 6,
+          "cancel_order": 1
+        },
+        "correct_after_intake": 14,
+        "known_forwarded": 28
+      }
+    },
+    "clinc": {
+      "previous": {
+        "n": 89,
+        "exact": 70,
+        "accuracy": 0.7865168539325843,
+        "macro_f1": 0.8208399787347155,
+        "top3": 79,
+        "false_splits": 0,
+        "per_intent": {
+          "payment_issue": {
+            "n": 30,
+            "exact": 27
+          },
+          "place_order": {
+            "n": 30,
+            "exact": 14
+          },
+          "track_order": {
+            "n": 29,
+            "exact": 29
+          }
+        },
+        "label_counts": {
+          "track_order": 29,
+          "place_order": 30,
+          "payment_issue": 30
+        },
+        "correct_after_intake": 70,
+        "known_forwarded": 89
+      },
+      "candidate": {
+        "n": 89,
+        "exact": 86,
+        "accuracy": 0.9662921348314607,
+        "macro_f1": 0.9768064228367529,
+        "top3": 89,
+        "false_splits": 0,
+        "per_intent": {
+          "payment_issue": {
+            "n": 30,
+            "exact": 30
+          },
+          "place_order": {
+            "n": 30,
+            "exact": 27
+          },
+          "track_order": {
+            "n": 29,
+            "exact": 29
+          }
+        },
+        "label_counts": {
+          "track_order": 29,
+          "place_order": 30,
+          "payment_issue": 30
+        },
+        "correct_after_intake": 86,
+        "known_forwarded": 89
+      }
+    },
+    "ecommerce": {
+      "previous": {
+        "n": 465,
+        "exact": 265,
+        "accuracy": 0.5698924731182796,
+        "macro_f1": 0.3771559860350508,
+        "top3": 365,
+        "false_splits": 1,
+        "per_intent": {
+          "cancel_order": {
+            "n": 12,
+            "exact": 3
+          },
+          "change_order": {
+            "n": 1,
+            "exact": 0
+          },
+          "change_shipping_address": {
+            "n": 18,
+            "exact": 12
+          },
+          "check_payment_methods": {
+            "n": 1,
+            "exact": 1
+          },
+          "check_refund_policy": {
+            "n": 4,
+            "exact": 1
+          },
+          "delete_account": {
+            "n": 1,
+            "exact": 1
+          },
+          "delivery_period": {
+            "n": 11,
+            "exact": 8
+          },
+          "edit_account": {
+            "n": 12,
+            "exact": 3
+          },
+          "get_refund": {
+            "n": 29,
+            "exact": 14
+          },
+          "payment_issue": {
+            "n": 145,
+            "exact": 87
+          },
+          "recover_password": {
+            "n": 9,
+            "exact": 9
+          },
+          "registration_problems": {
+            "n": 3,
+            "exact": 1
+          },
+          "set_up_shipping_address": {
+            "n": 8,
+            "exact": 0
+          },
+          "track_order": {
+            "n": 192,
+            "exact": 110
+          },
+          "track_refund": {
+            "n": 19,
+            "exact": 15
+          }
+        },
+        "label_counts": {
+          "OOD": 723,
+          "track_refund": 19,
+          "track_order": 192,
+          "cancel_order": 12,
+          "payment_issue": 145,
+          "get_refund": 29,
+          "change_shipping_address": 18,
+          "change_order": 1,
+          "recover_password": 9,
+          "registration_problems": 3,
+          "check_refund_policy": 4,
+          "check_payment_methods": 1,
+          "delivery_period": 11,
+          "AMBIGUOUS": 2,
+          "set_up_shipping_address": 8,
+          "edit_account": 12,
+          "delete_account": 1
+        },
+        "correct_after_intake": 265,
+        "known_forwarded": 465
+      },
+      "candidate": {
+        "n": 465,
+        "exact": 267,
+        "accuracy": 0.5741935483870968,
+        "macro_f1": 0.4020169329093251,
+        "top3": 376,
+        "false_splits": 1,
+        "per_intent": {
+          "cancel_order": {
+            "n": 12,
+            "exact": 2
+          },
+          "change_order": {
+            "n": 1,
+            "exact": 0
+          },
+          "change_shipping_address": {
+            "n": 18,
+            "exact": 14
+          },
+          "check_payment_methods": {
+            "n": 1,
+            "exact": 1
+          },
+          "check_refund_policy": {
+            "n": 4,
+            "exact": 1
+          },
+          "delete_account": {
+            "n": 1,
+            "exact": 1
+          },
+          "delivery_period": {
+            "n": 11,
+            "exact": 7
+          },
+          "edit_account": {
+            "n": 12,
+            "exact": 5
+          },
+          "get_refund": {
+            "n": 29,
+            "exact": 8
+          },
+          "payment_issue": {
+            "n": 145,
+            "exact": 93
+          },
+          "recover_password": {
+            "n": 9,
+            "exact": 9
+          },
+          "registration_problems": {
+            "n": 3,
+            "exact": 2
+          },
+          "set_up_shipping_address": {
+            "n": 8,
+            "exact": 2
+          },
+          "track_order": {
+            "n": 192,
+            "exact": 106
+          },
+          "track_refund": {
+            "n": 19,
+            "exact": 16
+          }
+        },
+        "label_counts": {
+          "OOD": 723,
+          "track_refund": 19,
+          "track_order": 192,
+          "cancel_order": 12,
+          "payment_issue": 145,
+          "get_refund": 29,
+          "change_shipping_address": 18,
+          "change_order": 1,
+          "recover_password": 9,
+          "registration_problems": 3,
+          "check_refund_policy": 4,
+          "check_payment_methods": 1,
+          "delivery_period": 11,
+          "AMBIGUOUS": 2,
+          "set_up_shipping_address": 8,
+          "edit_account": 12,
+          "delete_account": 1
+        },
+        "correct_after_intake": 267,
+        "known_forwarded": 465
+      }
+    },
+    "bitext": {
+      "previous": {
+        "n": 3122,
+        "exact": 3110,
+        "accuracy": 0.9961563100576554,
+        "macro_f1": 0.9919101543729771,
+        "top3": 3116,
+        "false_splits": 0,
+        "per_intent": {
+          "cancel_order": {
+            "n": 2,
+            "exact": 2
+          },
+          "change_order": {
+            "n": 119,
+            "exact": 119
+          },
+          "change_shipping_address": {
+            "n": 23,
+            "exact": 23
+          },
+          "check_cancellation_fee": {
+            "n": 8,
+            "exact": 8
+          },
+          "check_invoices": {
+            "n": 179,
+            "exact": 179
+          },
+          "check_payment_methods": {
+            "n": 21,
+            "exact": 21
+          },
+          "check_refund_policy": {
+            "n": 91,
+            "exact": 88
+          },
+          "complaint": {
+            "n": 27,
+            "exact": 27
+          },
+          "contact_customer_service": {
+            "n": 364,
+            "exact": 364
+          },
+          "contact_human_agent": {
+            "n": 123,
+            "exact": 123
+          },
+          "create_account": {
+            "n": 617,
+            "exact": 615
+          },
+          "delete_account": {
+            "n": 77,
+            "exact": 77
+          },
+          "delivery_options": {
+            "n": 7,
+            "exact": 7
+          },
+          "delivery_period": {
+            "n": 27,
+            "exact": 27
+          },
+          "edit_account": {
+            "n": 9,
+            "exact": 9
+          },
+          "get_invoice": {
+            "n": 226,
+            "exact": 225
+          },
+          "get_refund": {
+            "n": 31,
+            "exact": 30
+          },
+          "newsletter_subscription": {
+            "n": 31,
+            "exact": 31
+          },
+          "payment_issue": {
+            "n": 823,
+            "exact": 818
+          },
+          "place_order": {
+            "n": 15,
+            "exact": 15
+          },
+          "recover_password": {
+            "n": 168,
+            "exact": 168
+          },
+          "registration_problems": {
+            "n": 18,
+            "exact": 18
+          },
+          "review": {
+            "n": 23,
+            "exact": 23
+          },
+          "set_up_shipping_address": {
+            "n": 3,
+            "exact": 3
+          },
+          "switch_account": {
+            "n": 31,
+            "exact": 31
+          },
+          "track_order": {
+            "n": 40,
+            "exact": 40
+          },
+          "track_refund": {
+            "n": 19,
+            "exact": 19
+          }
+        },
+        "label_counts": {
+          "create_account": 617,
+          "delete_account": 77,
+          "edit_account": 9,
+          "recover_password": 168,
+          "registration_problems": 18,
+          "switch_account": 31,
+          "check_cancellation_fee": 8,
+          "contact_customer_service": 364,
+          "contact_human_agent": 123,
+          "delivery_options": 7,
+          "delivery_period": 27,
+          "complaint": 27,
+          "review": 23,
+          "check_invoices": 179,
+          "get_invoice": 226,
+          "newsletter_subscription": 31,
+          "cancel_order": 2,
+          "change_order": 119,
+          "place_order": 15,
+          "track_order": 40,
+          "check_payment_methods": 21,
+          "payment_issue": 823,
+          "check_refund_policy": 91,
+          "get_refund": 31,
+          "track_refund": 19,
+          "change_shipping_address": 23,
+          "set_up_shipping_address": 3
+        },
+        "correct_after_intake": 3107,
+        "known_forwarded": 3119
+      },
+      "candidate": {
+        "n": 3122,
+        "exact": 3110,
+        "accuracy": 0.9961563100576554,
+        "macro_f1": 0.9907079877058921,
+        "top3": 3120,
+        "false_splits": 0,
+        "per_intent": {
+          "cancel_order": {
+            "n": 2,
+            "exact": 2
+          },
+          "change_order": {
+            "n": 119,
+            "exact": 119
+          },
+          "change_shipping_address": {
+            "n": 23,
+            "exact": 23
+          },
+          "check_cancellation_fee": {
+            "n": 8,
+            "exact": 8
+          },
+          "check_invoices": {
+            "n": 179,
+            "exact": 179
+          },
+          "check_payment_methods": {
+            "n": 21,
+            "exact": 21
+          },
+          "check_refund_policy": {
+            "n": 91,
+            "exact": 88
+          },
+          "complaint": {
+            "n": 27,
+            "exact": 27
+          },
+          "contact_customer_service": {
+            "n": 364,
+            "exact": 364
+          },
+          "contact_human_agent": {
+            "n": 123,
+            "exact": 122
+          },
+          "create_account": {
+            "n": 617,
+            "exact": 615
+          },
+          "delete_account": {
+            "n": 77,
+            "exact": 77
+          },
+          "delivery_options": {
+            "n": 7,
+            "exact": 7
+          },
+          "delivery_period": {
+            "n": 27,
+            "exact": 27
+          },
+          "edit_account": {
+            "n": 9,
+            "exact": 9
+          },
+          "get_invoice": {
+            "n": 226,
+            "exact": 225
+          },
+          "get_refund": {
+            "n": 31,
+            "exact": 31
+          },
+          "newsletter_subscription": {
+            "n": 31,
+            "exact": 31
+          },
+          "payment_issue": {
+            "n": 823,
+            "exact": 818
+          },
+          "place_order": {
+            "n": 15,
+            "exact": 15
+          },
+          "recover_password": {
+            "n": 168,
+            "exact": 168
+          },
+          "registration_problems": {
+            "n": 18,
+            "exact": 18
+          },
+          "review": {
+            "n": 23,
+            "exact": 23
+          },
+          "set_up_shipping_address": {
+            "n": 3,
+            "exact": 3
+          },
+          "switch_account": {
+            "n": 31,
+            "exact": 31
+          },
+          "track_order": {
+            "n": 40,
+            "exact": 40
+          },
+          "track_refund": {
+            "n": 19,
+            "exact": 19
+          }
+        },
+        "label_counts": {
+          "create_account": 617,
+          "delete_account": 77,
+          "edit_account": 9,
+          "recover_password": 168,
+          "registration_problems": 18,
+          "switch_account": 31,
+          "check_cancellation_fee": 8,
+          "contact_customer_service": 364,
+          "contact_human_agent": 123,
+          "delivery_options": 7,
+          "delivery_period": 27,
+          "complaint": 27,
+          "review": 23,
+          "check_invoices": 179,
+          "get_invoice": 226,
+          "newsletter_subscription": 31,
+          "cancel_order": 2,
+          "change_order": 119,
+          "place_order": 15,
+          "track_order": 40,
+          "check_payment_methods": 21,
+          "payment_issue": 823,
+          "check_refund_policy": 91,
+          "get_refund": 31,
+          "track_refund": 19,
+          "change_shipping_address": 23,
+          "set_up_shipping_address": 3
+        },
+        "correct_after_intake": 3107,
+        "known_forwarded": 3119
+      }
+    }
+  },
+  "multi_request": {
+    "previous": {
+      "n": 12,
+      "exact": 9,
+      "exact_match": 0.75,
+      "intent_micro_precision": 0.8421052631578947,
+      "intent_micro_recall": 0.8
+    },
+    "candidate": {
+      "n": 12,
+      "exact": 9,
+      "exact_match": 0.75,
+      "intent_micro_precision": 0.8421052631578947,
+      "intent_micro_recall": 0.8
+    }
+  }
+}

@@ -15,3 +15,7 @@ reports/ecommerce_external_predictions.csv -text
 
 # Preserve the external split checksums used by the benchmark and notebook.
 data/external_support/*.tsv -text
+models/encoder/bge/model.onnx binary
+models/encoder/bge/tokenizer.json -text
+data/domain_intent/retail_train.tsv text eol=lf
+data/eval/clinc_retail_transfer.tsv text eol=lf

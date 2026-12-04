@@ -34,3 +34,5 @@ var/feedback/
 
 # Quarantine is local runtime state.
 var/quarantine/
+
+!models/encoder/bge/

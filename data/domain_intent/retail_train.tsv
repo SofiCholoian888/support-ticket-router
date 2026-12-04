@@ -1,0 +1,109 @@
+case_id	intent	text
+retail-001	cancel_order	I bought this by mistake. Can you stop the purchase before anyone packs it?
+retail-002	cancel_order	Please withdraw my purchase; I decided to keep my old headphones.
+retail-003	cancel_order	I have changed my mind about the entire basket I just paid for.
+retail-004	cancel_order	Call off yesterday's purchase, please.
+retail-005	change_order	I picked the blue one at checkout. Could you swap it for the green one before dispatch?
+retail-006	change_order	Please add another unit to the purchase I made this morning.
+retail-007	change_order	The size on my confirmation is small. I need a medium in that shipment.
+retail-008	change_order	I meant to buy a single pack, but my confirmation shows two. Can you adjust the quantity?
+retail-009	change_shipping_address	My parcel is going to my former flat. Can it be rerouted?
+retail-010	change_shipping_address	The label for my purchase has the wrong apartment number.
+retail-011	change_shipping_address	I moved after buying this. Please send that parcel to my new place.
+retail-012	change_shipping_address	Can you change the destination on my existing shipment?
+retail-013	check_cancellation_fee	If I back out of my purchase, will you keep any of my money?
+retail-014	check_cancellation_fee	Would stopping an order cost me anything?
+retail-015	check_cancellation_fee	What penalty applies if I call off the sale today?
+retail-016	check_cancellation_fee	Is there a charge for cancelling before dispatch?
+retail-017	check_invoices	Where in my profile can I browse earlier billing statements?
+retail-018	check_invoices	I'd like to look through my receipts for last year.
+retail-019	check_invoices	How can I see the invoices you have already issued?
+retail-020	check_invoices	Show me my billing history.
+retail-021	check_payment_methods	Will you take a prepaid debit card at checkout?
+retail-022	check_payment_methods	Is there an option to pay when the parcel arrives?
+retail-023	check_payment_methods	Can I use a bank transfer to buy this?
+retail-024	check_payment_methods	Which cards are accepted in your online shop?
+retail-025	check_refund_policy	Before I buy this as a gift, how many days would the recipient have to return it?
+retail-026	check_refund_policy	Do opened goods qualify for money back under your terms?
+retail-027	check_refund_policy	What conditions must a purchase meet to be refundable?
+retail-028	check_refund_policy	Am I eligible for a full reimbursement if the seal has been broken?
+retail-029	complaint	I would like to lodge a formal grievance over the way staff treated me.
+retail-030	complaint	Please tell me how to file a complaint against the store.
+retail-031	complaint	I need this incident recorded as a customer complaint.
+retail-032	complaint	Where do I submit a written grievance?
+retail-033	contact_customer_service	What's the email address for your help desk?
+retail-034	contact_customer_service	What hours can I reach customer support?
+retail-035	contact_customer_service	How do I contact your support team by phone?
+retail-036	contact_customer_service	Where is the customer service contact form?
+retail-037	contact_human_agent	Please transfer this chat to a real person.
+retail-038	contact_human_agent	Can a member of staff take over from the automated assistant?
+retail-039	contact_human_agent	I would rather discuss this with someone live.
+retail-040	contact_human_agent	Could you put me through to a representative now?
+retail-041	create_account	I'm new here. Where do I sign up for a customer profile?
+retail-042	create_account	Can I open a personal login without making a purchase?
+retail-043	create_account	I have never shopped here before and want to become a member.
+retail-044	create_account	How do I set up my own store account?
+retail-045	delete_account	Please permanently remove my membership and profile.
+retail-046	delete_account	I'm leaving the service and want my login erased.
+retail-047	delete_account	How can I close my customer account for good?
+retail-048	delete_account	Deactivate my profile; I won't need it again.
+retail-049	delivery_options	Is collection from a pickup point available instead of home delivery?
+retail-050	delivery_options	Can I choose a courier or select express shipping at checkout?
+retail-051	delivery_options	Do you offer overnight shipping to my postcode?
+retail-052	delivery_options	What delivery services can I choose between?
+retail-053	delivery_period	If I buy a desk today, roughly how many working days does delivery take?
+retail-054	delivery_period	What is your normal lead time for standard shipping?
+retail-055	delivery_period	Before I pay, could you tell me how quickly you usually deliver?
+retail-056	delivery_period	Would a new purchase generally arrive within a week?
+retail-057	edit_account	I want my profile to display my married name.
+retail-058	edit_account	The mobile number under my account details is out of date.
+retail-059	edit_account	How do I update the email tied to my customer login?
+retail-060	edit_account	Where can I correct my personal profile information?
+retail-061	get_invoice	Could you send a VAT receipt for yesterday's purchase to my inbox?
+retail-062	get_invoice	I need a copy of the invoice for my expense claim.
+retail-063	get_invoice	Please issue an itemized bill for my laptop.
+retail-064	get_invoice	Can I download a tax invoice for this purchase?
+retail-065	get_refund	The item arrived broken. Please give me my money back.
+retail-066	get_refund	I'd like to start a reimbursement for the kettle I received.
+retail-067	get_refund	Please credit my card for the defective lamp.
+retail-068	get_refund	How do I request that you repay the cost of the missing item?
+retail-069	newsletter_subscription	Please take my email off the list for weekly offers.
+retail-070	newsletter_subscription	I'd like to receive product announcements by email.
+retail-071	newsletter_subscription	How do I opt out of the promotional newsletter?
+retail-072	newsletter_subscription	Please sign me up for updates about your store.
+retail-073	payment_issue	The authorization keeps failing even though the bank approved my card.
+retail-074	payment_issue	I see two debits for a single checkout on my statement.
+retail-075	payment_issue	Checkout froze after my balance went down.
+retail-076	payment_issue	The transaction is declined every time I try to pay.
+retail-077	place_order	How do I finish buying the items in my cart?
+retail-078	place_order	I would like to purchase a replacement cable. Can you help me check out?
+retail-079	place_order	Could you walk me through placing my first purchase?
+retail-080	place_order	Where do I click to submit this basket?
+retail-081	recover_password	I cannot remember the secret phrase I used to log in. How can I reset it?
+retail-082	recover_password	I am locked out of my existing profile and need a password reset email.
+retail-083	recover_password	Could you send me a link to regain access to my login?
+retail-084	recover_password	I forgot my password for an account I have used for years.
+retail-085	registration_problems	The signup page says my email is invalid and won't let me join.
+retail-086	registration_problems	I never received the activation code while creating my first account.
+retail-087	registration_problems	Trying to register just sends me back to the blank form.
+retail-088	registration_problems	The store won't accept the details for my new profile.
+retail-089	review	I want to leave a star rating for the coffee maker.
+retail-090	review	Can I publish feedback about the item on its product page?
+retail-091	review	Where can I write about my experience for other shoppers to read?
+retail-092	review	I'd like to post a review of the shoes I bought.
+retail-093	set_up_shipping_address	Where can I add a delivery location to my address book before I buy anything?
+retail-094	set_up_shipping_address	How do I save my home as the default destination for future purchases?
+retail-095	set_up_shipping_address	My account has no mailing address yet. Where do I enter one?
+retail-096	set_up_shipping_address	Can I store a second shipping address in my profile?
+retail-097	switch_account	How can I move from my work login to my personal login?
+retail-098	switch_account	I signed in under the family profile and need to use my own instead.
+retail-099	switch_account	Where is the option to switch between two customer accounts?
+retail-100	switch_account	I want to shop using a different existing profile.
+retail-101	track_order	My confirmation says dispatched. Where is the parcel right now?
+retail-102	track_order	The tracking page for my purchase has not updated since Monday.
+retail-103	track_order	My package was due yesterday. Can you check where it went?
+retail-104	track_order	Do you have the tracking number for the shipment you sent me?
+retail-105	track_refund	You already approved my money back, but the credit hasn't appeared in my bank.
+retail-106	track_refund	Can you look up the progress of the reimbursement you issued on Tuesday?
+retail-107	track_refund	My return was processed last week. Has the transfer gone through yet?
+retail-108	track_refund	How much longer until the approved refund shows on my statement?

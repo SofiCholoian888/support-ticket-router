@@ -1,0 +1,90 @@
+case_id	text	source_intent	intent
+clinc-test-2820	where is my order now	order_status	track_order
+clinc-test-2821	tell me all updates about my order's status	order_status	track_order
+clinc-test-2822	is my order on its way or what's going on	order_status	track_order
+clinc-test-2823	how is my order doing right now	order_status	track_order
+clinc-test-2824	locate my package	order_status	track_order
+clinc-test-2825	can you monitor my package's progress	order_status	track_order
+clinc-test-2827	tell me where my package is currently	order_status	track_order
+clinc-test-2828	where is my package en route	order_status	track_order
+clinc-test-2829	give me the status of my order	order_status	track_order
+clinc-test-2830	when will i get my order	order_status	track_order
+clinc-test-2831	tell me where my order is	order_status	track_order
+clinc-test-2832	what is the status of the order i placed with you yesterday	order_status	track_order
+clinc-test-2833	what's the updated status of my order	order_status	track_order
+clinc-test-2834	can you help with delivery tracking	order_status	track_order
+clinc-test-2835	i need a delivery tracked	order_status	track_order
+clinc-test-2836	i need to track my order	order_status	track_order
+clinc-test-2837	i placed an order and i need it tracked	order_status	track_order
+clinc-test-2838	could you track an order for me	order_status	track_order
+clinc-test-2839	has my package been sent	order_status	track_order
+clinc-test-2840	what time is my package getting here	order_status	track_order
+clinc-test-2841	how's my amazon order doing	order_status	track_order
+clinc-test-2842	i need to track a package	order_status	track_order
+clinc-test-2843	i want to track a package i should be getting	order_status	track_order
+clinc-test-2844	please track my order	order_status	track_order
+clinc-test-2845	can you tell me when my item will get here	order_status	track_order
+clinc-test-2846	can you tell me where my item is	order_status	track_order
+clinc-test-2847	what's up with my order	order_status	track_order
+clinc-test-2848	are they any updates on my order	order_status	track_order
+clinc-test-2849	i need to track the status of my order	order_status	track_order
+clinc-test-4380	alexa, buy a new television	order	place_order
+clinc-test-4381	place my order alexa	order	place_order
+clinc-test-4382	siri, place my amazon order	order	place_order
+clinc-test-4383	alexa, buy my grocery list	order	place_order
+clinc-test-4384	purchase grass seed from the store	order	place_order
+clinc-test-4385	find inner tube and buy it for me	order	place_order
+clinc-test-4386	can you order me some nacho chips	order	place_order
+clinc-test-4387	i'd like to buy something	order	place_order
+clinc-test-4388	i need to buy something, please	order	place_order
+clinc-test-4389	i'd like to buy a lamp online	order	place_order
+clinc-test-4390	order all items on my shopping list	order	place_order
+clinc-test-4391	get me an order of creatine powder	order	place_order
+clinc-test-4392	place an order for my whole shopping list	order	place_order
+clinc-test-4393	order me some doritos, please	order	place_order
+clinc-test-4394	place an order for my entire shopping list	order	place_order
+clinc-test-4395	can you buy something	order	place_order
+clinc-test-4396	make a purchase of doritos	order	place_order
+clinc-test-4397	i'd like to you order everything that's on my shopping list	order	place_order
+clinc-test-4398	please buy me something	order	place_order
+clinc-test-4399	order my whole shopping list	order	place_order
+clinc-test-4400	can you order some more eggs for me since i just ran out	order	place_order
+clinc-test-4401	i've used the last can of tuna fish and need you to order a new case of it	order	place_order
+clinc-test-4402	i've just run out of butter and need you to order me some more	order	place_order
+clinc-test-4403	i'm out of milk so you will order me some more	order	place_order
+clinc-test-4404	can you place an order for the olive oil i just finished	order	place_order
+clinc-test-4405	please go on amazon so i can buy bluetooth speakers	order	place_order
+clinc-test-4406	will you please go on amazon so i can buy speakers	order	place_order
+clinc-test-4407	where can i find bluetooth speakers	order	place_order
+clinc-test-4408	what is the price of bluetooth speakers on amazon	order	place_order
+clinc-test-4409	please order some more pepsi	order	place_order
+clinc-test-4470	my card got declined; why	card_declined	payment_issue
+clinc-test-4471	can you help me understand why my card got declined	card_declined	payment_issue
+clinc-test-4472	why was my card not accepted	card_declined	payment_issue
+clinc-test-4473	can you tell me why my card got declined	card_declined	payment_issue
+clinc-test-4474	i was at publix trying to buy some food but my card wouldnt work	card_declined	payment_issue
+clinc-test-4475	who do i need to contact to find out why my card got declined	card_declined	payment_issue
+clinc-test-4476	i need to know why my card got declined	card_declined	payment_issue
+clinc-test-4477	how do i fix my card, it was declined	card_declined	payment_issue
+clinc-test-4478	why did my card get declined at public when i was trying to buy food	card_declined	payment_issue
+clinc-test-4479	i was trying to buy food at publix but my card got declined	card_declined	payment_issue
+clinc-test-4480	i was trying to use my card to get food at publix but it got declined	card_declined	payment_issue
+clinc-test-4481	how can i fix my card being declined	card_declined	payment_issue
+clinc-test-4482	i was trying to get food at publix, why was my card declined	card_declined	payment_issue
+clinc-test-4483	do you know why my card got declined	card_declined	payment_issue
+clinc-test-4484	why my card stop working	card_declined	payment_issue
+clinc-test-4485	my card declined	card_declined	payment_issue
+clinc-test-4486	i was in australia trying to buy chips and my cards got declined	card_declined	payment_issue
+clinc-test-4487	i was in thailand trying to buy candies and my card got declined	card_declined	payment_issue
+clinc-test-4488	why was my card got declined when i am trying to pay for dinner when i am in vietnam	card_declined	payment_issue
+clinc-test-4489	i could not buy food using my card when i was in vietnam	card_declined	payment_issue
+clinc-test-4490	i was in thailand and i could not use my card to buy snacks	card_declined	payment_issue
+clinc-test-4491	can you explain why i couldn't use my card at target	card_declined	payment_issue
+clinc-test-4492	why was my card not working at target	card_declined	payment_issue
+clinc-test-4493	my credit card was turned down at target and i'd like to know why	card_declined	payment_issue
+clinc-test-4494	how come i got declined	card_declined	payment_issue
+clinc-test-4495	why can't i use my credit card	card_declined	payment_issue
+clinc-test-4496	why won't you let me pay with my credit card	card_declined	payment_issue
+clinc-test-4497	why did i get rejected on my card	card_declined	payment_issue
+clinc-test-4498	how come my credit card isn't working	card_declined	payment_issue
+clinc-test-4499	why didn't my card work	card_declined	payment_issue
