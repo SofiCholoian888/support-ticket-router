@@ -4,7 +4,7 @@
 
 [Посмотреть видеодемо](#video-demo) · [Открыть исследование](#research) · [Запустить демо в Colab](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/bd99ed00bc4714176f526bcd7b1979a8326de371/notebooks/Demo_Gradio_Colab.ipynb) · [Открыть ноутбук с выводами](notebooks/Этапы_1-12_Colab.ipynb) · [Запустить локально](#quickstart)
 
-**«Where is my refund?»** В текущем демо первый вариант — `track_refund` из категории `REFUNDS`. Клиент спрашивает, где деньги по возврату. Просьбе оформить возврат соответствует другой интент, `get_refund`. Оператор видит обе подсказки и может подтвердить подходящую.
+**«Where is my refund?»** В текущем демо первый вариант — `track_refund` из категории `REFUNDS`. Клиент спрашивает, где деньги по возврату. Просьбе оформить возврат соответствует интент `get_refund`. Оператор видит три подсказки и подтверждает маршрут.
 
 <a name="demo-preview"></a>
 
@@ -43,7 +43,7 @@
 | [03 · Разведочный анализ](#stage-03) | [07 · Ошибки и уверенность](#stage-07) | [11 · Внешнее тестирование](#stage-11) |
 | [04 · Очистка и разбиение](#stage-04) | [08 · Обработка обращения](#stage-08) | [12 · Итоги и воспроизведение](#stage-12) |
 
-В каждом этапе есть результат, его интерпретация и раскрываемый вывод ячеек. Графики на основной странице взяты из ноутбука в исходном разрешении. [Указатель 61 ячейки с выводом](#output-index) · [Что вошло в текущую версию демо](#current-demo)
+Этапы 6–12 оценивают и проверяют **тот же артефакт MiniLM + BGE**, который запускается в демо. На этапах 5–6 сохранены базовые эксперименты, на которых видно, с чем сравнивали текущую модель. Графики на основной странице взяты из ноутбука в исходном разрешении. [Указатель 61 ячейки с выводом](#output-index) · [Что вошло в текущую версию демо](#current-demo)
 
 <a name="stage-01"></a>
 
@@ -65,6 +65,7 @@
 Этап 1 · Python 3.12.14 · версия пакета 4.0.0
 Репозиторий codex/router-review-fixes
 Таксономия bitext-sample-2020-v1
+Текущая модель демо: models/colab
 ~~~~
 
 </details>
@@ -601,16 +602,10 @@ Bigrams:  [('user account', np.int64(804)), ('online account', np.int64(753)), (
 
 --- CANCELLATION_FEE (n=360) ---
 Unigrams: [('cancellation', np.int64(343)), ('check', np.int64(95)), ('fee', np.int64(94)), ('penalty', np.int64(93)), ('view', np.int64(89)), ('penalties', np.int64(88)), ('want', np.int64(83)), ('fees', np.int64(82))]
-~~~~
-
-~~~~text
 Bigrams:  [('check cancellation', np.int64(91)), ('cancellation fee', np.int64(90)), ('cancellation penalty', np.int64(90)), ('cancellation penalties', np.int64(85)), ('view cancellation', np.int64(78))]
 
 --- CONTACT (n=3081) ---
 Unigrams: [('service', np.int64(1367)), ('customer', np.int64(1317)), ('contact', np.int64(900)), ('client', np.int64(696)), ('information', np.int64(647)), ('support', np.int64(641)), ('want', np.int64(632)), ('human', np.int64(509))]
-~~~~
-
-~~~~text
 Bigrams:  [('client service', np.int64(681)), ('customer service', np.int64(666)), ('customer support', np.int64(626)), ('contact customer', np.int64(382)), ('need information', np.int64(260))]
 
 --- DELIVERY (n=501) ---
@@ -1975,15 +1970,15 @@ Name: word TF-IDF + LogisticRegression, dtype: float64
 
 ## 06 · Как выбирали конфигурацию модели
 
-Команда сопоставила словарные, символьные и семантические признаки на фиксированном validation. В таблицах также есть конфигурации с двумя предсказаниями для категории и интента, доменное дообучение на авторских примерах и сравнение кандидатов с внешними данными.
+Команда сопоставила словарные, символьные и семантические признаки на фиксированном validation. Архивные таблицы показывают, как сравнивали ранние модели. Текущую модель выбирали отдельно по среднему macro‑F1 на авторском dev и ABCD dev. Кандидаты могли участвовать в выборе при падении macro‑F1 на Bitext validation не более чем на 0,005 относительно прежней MiniLM.
 
-| Кандидат | Macro‑F1 на Bitext validation | Размер артефакта |
+| Вариант среди прошедших проверку на Bitext | Средний macro‑F1 на двух dev | Macro‑F1 на Bitext validation |
 | --- | ---: | ---: |
-| Символьный LinearSVC | 0,987362 | 1 268 256 байт |
-| Словарный + символьный LinearSVC | 0,988652 | 1 860 048 байт |
-| Семантический LinearSVC | 0,987731 | 23 601 010 байт |
+| **MiniLM + BGE** | **0,94141** | 0,98506 |
+| BGE | 0,92226 | 0,98282 |
+| MiniLM | 0,90126 | 0,98952 |
 
-Для прогона в ноутбуке выбрали **символьный LinearSVC**. Его отставание от словарно-символьного варианта составило **0,00129** по macro‑F1 при заранее принятом допуске **0,01**. Артефакт при этом был компактнее. Для преобразования оценок в вероятности сравнили softmax исходных оценок, temperature scaling, Platt и isotonic. Итоговый экспорт использует temperature scaling. [Выбор модели](docs/model_selection.md) · [Адаптация на данных поддержки](docs/external_support.md)
+MiniLM + BGE показала лучший средний результат на двух dev-выборках. Модель обучена на 12 839 репликах. Для оценок уверенности применена калибровка temperature scaling с данными Bitext и ABCD. В выводах ниже также приведено архивное сравнение способов калибровки символьной модели. [Выбор модели и воспроизведение](docs/retail_refinement.md)
 
 <a name="outputs-06"></a>
 
@@ -1991,7 +1986,7 @@ Name: word TF-IDF + LogisticRegression, dtype: float64
 
 <summary>Сохранённый вывод ячеек · этап 6 (4)</summary>
 
-#### Позиция 41 · Ячейка 33: Фабрики моделей
+#### Позиция 41 · Ячейка 33: Фабрики моделей (архивное сравнение)
 
 <table border="1" class="dataframe">
   <thead>
@@ -2351,45 +2346,72 @@ Name: word TF-IDF + LogisticRegression, dtype: float64
 ABCD — разыгранные людьми сценарии. NeuroCheckout — отдельный синтетический источник.
 ~~~~
 
-#### Позиция 43 · Ячейка 35: Правило выбора модели
+~~~~text
+Актуальный артефакт: semantic_joint_retail_svc · SHA-256: c2b448ecbf2b8b46422b25e2b005ca88706e527610b11e4f3a1d19d9bf2febcd
+~~~~
+
+#### Позиция 43 · Ячейка 35: Выбор MiniLM + BGE по validation
 
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>model_name</th>
-      <th>intent_macro_f1</th>
-      <th>model_size</th>
+      <th>encoder</th>
+      <th>C</th>
+      <th>вес новых примеров</th>
+      <th>authored</th>
+      <th>abcd</th>
+      <th>bitext</th>
+      <th>средний macro-F1 на двух dev</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>6</th>
-      <td>linsvc_char_C1</td>
-      <td>0.987362</td>
-      <td>1268256</td>
+      <th>27</th>
+      <td>joint</td>
+      <td>1.00</td>
+      <td>1</td>
+      <td>0.90859</td>
+      <td>0.97424</td>
+      <td>0.98506</td>
+      <td>0.94141</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>bge</td>
+      <td>0.25</td>
+      <td>1</td>
+      <td>0.85245</td>
+      <td>0.99206</td>
+      <td>0.98282</td>
+      <td>0.92226</td>
     </tr>
     <tr>
       <th>7</th>
-      <td>linsvc_wc_C1</td>
-      <td>0.988652</td>
-      <td>1860048</td>
-    </tr>
-    <tr>
-      <th>13</th>
-      <td>semantic_svc_C1</td>
-      <td>0.987731</td>
-      <td>23601010</td>
+      <td>minilm</td>
+      <td>1.00</td>
+      <td>16</td>
+      <td>0.82828</td>
+      <td>0.97424</td>
+      <td>0.98952</td>
+      <td>0.90126</td>
     </tr>
   </tbody>
 </table>
 
 ~~~~text
-Кандидат для демонстрации linsvc_char_C1
-Разница с word+char по macro-F1 около 0,0013 при заранее принятом допуске 0,01.
+authored    0.90859
+abcd        0.97424
+bitext      0.98506
+Name: выбранный вариант · macro-F1, dtype: float64
 ~~~~
 
-#### Позиция 44 · Ячейка 36: Сравнение методов калибровки
+~~~~text
+Проверяли MiniLM, BGE и их объединение на одних и тех же dev-выборках.
+Выбранная конфигурация: semantic_joint_retail_svc · обучающих реплик: 12839
+~~~~
+
+#### Позиция 44 · Ячейка 36: Калибровка текущей модели и справка по символьному baseline
 
 <table border="1" class="dataframe">
   <thead>
@@ -2438,6 +2460,18 @@ ABCD — разыгранные людьми сценарии. NeuroCheckout —
   </tbody>
 </table>
 
+~~~~text
+Таблица выше — сравнение четырёх методов для ранней символьной модели.
+~~~~
+
+~~~~text
+калибровка текущей модели    temperature
+применённая температура         0.191595
+Bitext calibration                  2418
+ABCD calibration                      51
+dtype: object
+~~~~
+
 </details>
 
 <a name="stage-07"></a>
@@ -2446,23 +2480,23 @@ ABCD — разыгранные людьми сценарии. NeuroCheckout —
 
 ### Точность и матрица ошибок
 
-На **2 411** примерах Bitext validation выбранная модель дала **99,54% accuracy** и **0,9874 macro‑F1** по интентам. В кластерном bootstrap по 547 группам 95%-й интервал macro‑F1 составил **0,89985–0,99737**. Представленность редких классов влияет на разброс оценки.
+На **2 411** примерах Bitext validation MiniLM + BGE дала **99,67% Top‑1** и **0,9851 macro‑F1** по интентам. В кластерном bootstrap по 547 группам 95%-й интервал для macro‑F1 составил **0,89481–0,99670**.
 
-[![Матрица ошибок символьного LinearSVC для 27 интентов на validation Bitext](docs/research/validation-confusion-matrix.png)](docs/research/validation-confusion-matrix.png)
+[![Матрица ошибок MiniLM + BGE для 27 интентов на validation Bitext](docs/research/validation-confusion-matrix.png)](docs/research/validation-confusion-matrix.png)
 
-**Матрица ошибок по 27 интентам.** Строка показывает правильный интент, столбец — предсказанный. Клетки вне диагонали позволяют проверить, какие классы путает модель. Высокая доля верных ответов здесь относится к validation Bitext. Для переноса на другой корпус нужен отдельный эксперимент.
+**Матрица ошибок по 27 интентам.** Строка — истинный интент, столбец — предсказанный. Клетки вне диагонали указывают на ошибки текущей модели. Результат относится к Bitext validation, а перенос проверен на внешних наборах.
 
 ### Калибровка и ручная проверка
 
 [![Уверенность и доля верных ответов после temperature scaling на validation Bitext](docs/research/validation-calibration.png)](docs/research/validation-calibration.png)
 
-**Кривая калибровки.** По горизонтали — средняя уверенность, по вертикали — доля правильных ответов в том же интервале. В диапазоне 0,9–1,0 находятся **2 399 из 2 411** примеров. В остальных интервалах по 1–6 обращений, поэтому отдельные точки менее устойчивы. Temperature scaling снизил log loss до **0,02266** и ECE до **0,00335** на validation Bitext. Для Platt в этом сравнении значения составили **0,03481** и **0,01825**.
+**Калибровка показывает, насколько балл модели соотносится с частотой правильных ответов.** Например, у хорошо откалиброванной модели из 100 обращений с уверенностью около 90% примерно 90 должны получить правильный ответ. На графике идеальному совпадению соответствует диагональ. В проверке MiniLM + BGE **2 387 из 2 411** обращений оказались в диапазоне 90–100%. В этой группе средняя уверенность **99,90%**, а доля верных ответов **99,92%**. Остальные точки основаны на 1–6 примерах. Калибровка меняет шкалу уверенности, сохраняя порядок интентов.
 
-[![Доля ошибок среди принятых в зависимости от покрытия на validation Bitext](docs/research/validation-coverage.png)](docs/research/validation-coverage.png)
+[![Доля ошибок среди принятых в зависимости от покрытия на Bitext validation и ecommerce](docs/research/validation-coverage.png)](docs/research/validation-coverage.png)
 
-**Ошибка в зависимости от покрытия.** Покрытие — доля обращений, чей балл проходит выбранный порог. Доля ошибок считается только среди прошедших порог. График симулирует решение внутри Bitext. На ABCD dev проверенные пороги не достигли одновременно обоих ориентиров риска, а в показанной симуляции на NeuroCheckout не было принятых обращений. В демо подсказки остаются предметом ручной проверки.
+**Порог отвечал бы за решение об автоматической отправке.** Покрытие — доля всей выборки, прошедшая порог. Ошибка — доля неверных ответов среди прошедших. Шкалы по вертикали различаются, чтобы на Bitext были видны даже небольшие изменения. Порог **0,99** в симуляции на ecommerce пропустил бы **142 из 1 190** обращений (11,9%). Из прошедших **59** получили бы неверный маршрут (41,5%), включая **41** обращение вне таксономии. Это расчёт по одному баллу уверенности. В текущем Gradio маршрут подтверждает оператор.
 
-Синтетическая проверка вне таксономии включала 20 сообщений. Три получили статус `OOD`, остальные — `MANUAL_REVIEW`. Экспортированный артефакт успешно прочитан из файла, его хеш и диагностические метрики сохранены в выводе этапа. [Калибровка и метрики](src/support_router/evaluation.py) · [Загрузка артефакта](src/support_router/artifacts.py)
+В авторской проверке из 20 сообщений за пределами штатного потока три получили статус `OOD`, а 17 — `MANUAL_REVIEW`. Паспорт модели и диагностические метрики относятся к тому же файлу, что загружает Colab. [Калибровка и метрики](src/support_router/evaluation.py) · [Загрузка артефакта](src/support_router/artifacts.py)
 
 <a name="outputs-07"></a>
 
@@ -2470,19 +2504,17 @@ ABCD — разыгранные людьми сценарии. NeuroCheckout —
 
 <summary>Сохранённый вывод ячеек · этап 7 (10)</summary>
 
-#### Позиция 46 · Ячейка 37: Обучение и калибровка выбранной модели
+#### Позиция 46 · Ячейка 37: Оценка экспортированной модели MiniLM + BGE
 
 ~~~~text
-model_id                       intent-linsvc_char_C1-temperature-afca20259836
-model_name                                                     linsvc_char_C1
-calibration_method                                                temperature
-evaluation_split                                                          val
-validation_sha256           bbcc0a332778f671f61533bbb172b9fc5a341a48a013fc...
-intent_accuracy                                                      0.995438
-intent_macro_f1                                                      0.987362
-category_accuracy                                                         1.0
-hierarchical_exact_match                                             0.995438
-parent_child_consistency                                                  1.0
+model_name                                    semantic_joint_retail_svc
+model_id              intent-semantic_svc_C1-temperature-afca2025983...
+calibration_method                                          temperature
+evaluation_split                                      Bitext validation
+intent_accuracy                                                0.996682
+intent_macro_f1                                                0.985063
+category_accuracy                                              0.999585
+artifact_sha256       c2b448ecbf2b8b46422b25e2b005ca88706e527610b11e...
 dtype: object
 ~~~~
 
@@ -2508,52 +2540,73 @@ dtype: object
     </tr>
     <tr>
       <th>place_order</th>
-      <td>0.8750</td>
+      <td>0.7778</td>
       <td>1.0000</td>
-      <td>0.9333</td>
+      <td>0.8750</td>
       <td>7.0</td>
     </tr>
     <tr>
-      <th>track_refund</th>
+      <th>edit_account</th>
       <td>1.0000</td>
-      <td>0.9364</td>
-      <td>0.9671</td>
-      <td>110.0</td>
-    </tr>
-    <tr>
-      <th>get_refund</th>
-      <td>0.9648</td>
-      <td>1.0000</td>
-      <td>0.9821</td>
-      <td>219.0</td>
+      <td>0.9565</td>
+      <td>0.9778</td>
+      <td>23.0</td>
     </tr>
     <tr>
       <th>change_order</th>
       <td>1.0000</td>
-      <td>0.9833</td>
-      <td>0.9916</td>
+      <td>0.9667</td>
+      <td>0.9831</td>
       <td>60.0</td>
     </tr>
     <tr>
       <th>check_refund_policy</th>
       <td>1.0000</td>
-      <td>0.9865</td>
-      <td>0.9932</td>
+      <td>0.9730</td>
+      <td>0.9863</td>
       <td>74.0</td>
     </tr>
     <tr>
-      <th>check_invoices</th>
+      <th>track_refund</th>
+      <td>0.9910</td>
       <td>1.0000</td>
-      <td>0.9933</td>
-      <td>0.9967</td>
-      <td>150.0</td>
+      <td>0.9955</td>
+      <td>110.0</td>
     </tr>
     <tr>
-      <th>get_invoice</th>
-      <td>0.9936</td>
+      <th>payment_issue</th>
       <td>1.0000</td>
-      <td>0.9968</td>
-      <td>155.0</td>
+      <td>0.9912</td>
+      <td>0.9956</td>
+      <td>113.0</td>
+    </tr>
+    <tr>
+      <th>complaint</th>
+      <td>0.9924</td>
+      <td>1.0000</td>
+      <td>0.9962</td>
+      <td>131.0</td>
+    </tr>
+    <tr>
+      <th>review</th>
+      <td>1.0000</td>
+      <td>0.9929</td>
+      <td>0.9964</td>
+      <td>141.0</td>
+    </tr>
+    <tr>
+      <th>create_account</th>
+      <td>0.9942</td>
+      <td>1.0000</td>
+      <td>0.9971</td>
+      <td>171.0</td>
+    </tr>
+    <tr>
+      <th>get_refund</th>
+      <td>0.9955</td>
+      <td>1.0000</td>
+      <td>0.9977</td>
+      <td>219.0</td>
     </tr>
     <tr>
       <th>track_order</th>
@@ -2561,6 +2614,13 @@ dtype: object
       <td>1.0000</td>
       <td>0.9980</td>
       <td>252.0</td>
+    </tr>
+    <tr>
+      <th>contact_human_agent</th>
+      <td>0.9962</td>
+      <td>1.0000</td>
+      <td>0.9981</td>
+      <td>260.0</td>
     </tr>
     <tr>
       <th>set_up_shipping_address</th>
@@ -2605,13 +2665,6 @@ dtype: object
       <td>16.0</td>
     </tr>
     <tr>
-      <th>edit_account</th>
-      <td>1.0000</td>
-      <td>1.0000</td>
-      <td>1.0000</td>
-      <td>23.0</td>
-    </tr>
-    <tr>
       <th>newsletter_subscription</th>
       <td>1.0000</td>
       <td>1.0000</td>
@@ -2633,25 +2686,11 @@ dtype: object
       <td>45.0</td>
     </tr>
     <tr>
-      <th>payment_issue</th>
-      <td>1.0000</td>
-      <td>1.0000</td>
-      <td>1.0000</td>
-      <td>113.0</td>
-    </tr>
-    <tr>
       <th>delete_account</th>
       <td>1.0000</td>
       <td>1.0000</td>
       <td>1.0000</td>
       <td>122.0</td>
-    </tr>
-    <tr>
-      <th>complaint</th>
-      <td>1.0000</td>
-      <td>1.0000</td>
-      <td>1.0000</td>
-      <td>131.0</td>
     </tr>
     <tr>
       <th>contact_customer_service</th>
@@ -2668,32 +2707,25 @@ dtype: object
       <td>139.0</td>
     </tr>
     <tr>
-      <th>review</th>
+      <th>check_invoices</th>
       <td>1.0000</td>
       <td>1.0000</td>
       <td>1.0000</td>
-      <td>141.0</td>
+      <td>150.0</td>
     </tr>
     <tr>
-      <th>create_account</th>
+      <th>get_invoice</th>
       <td>1.0000</td>
       <td>1.0000</td>
       <td>1.0000</td>
-      <td>171.0</td>
-    </tr>
-    <tr>
-      <th>contact_human_agent</th>
-      <td>1.0000</td>
-      <td>1.0000</td>
-      <td>1.0000</td>
-      <td>260.0</td>
+      <td>155.0</td>
     </tr>
   </tbody>
 </table>
 
 [Исходный график в полном разрешении](docs/research/validation-confusion-matrix.png)
 
-#### Позиция 48 · Ячейка 39: Bootstrap CI95 для macro-F1
+#### Позиция 48 · Ячейка 39: Bootstrap CI95 для MiniLM + BGE
 
 <table border="1" class="dataframe">
   <thead>
@@ -2716,50 +2748,34 @@ dtype: object
   </thead>
   <tbody>
     <tr>
-      <th>6</th>
-      <td>linsvc_char_C1</td>
-      <td>0.98736</td>
-      <td>0.89985</td>
-      <td>0.99737</td>
-      <td>0.99544</td>
-      <td>0.98757</td>
-      <td>0.99954</td>
+      <th>0</th>
+      <td>TF-IDF + Logistic Regression</td>
+      <td>0.96974</td>
+      <td>0.87112</td>
+      <td>0.98211</td>
+      <td>0.97802</td>
+      <td>0.95995</td>
+      <td>0.99144</td>
       <td>0.00000</td>
       <td>0.00000</td>
       <td>0.00000</td>
-      <td>linsvc_char_C1</td>
+      <td>TF-IDF + Logistic Regression</td>
       <td>1000</td>
       <td>547</td>
     </tr>
     <tr>
-      <th>7</th>
-      <td>linsvc_wc_C1</td>
-      <td>0.98865</td>
-      <td>0.90638</td>
-      <td>0.99836</td>
-      <td>0.99751</td>
-      <td>0.99460</td>
-      <td>0.99954</td>
-      <td>0.00129</td>
-      <td>0.00000</td>
-      <td>0.01530</td>
-      <td>linsvc_char_C1</td>
-      <td>1000</td>
-      <td>547</td>
-    </tr>
-    <tr>
-      <th>13</th>
-      <td>semantic_svc_C1</td>
-      <td>0.98773</td>
-      <td>0.90004</td>
-      <td>0.99758</td>
-      <td>0.99751</td>
-      <td>0.99508</td>
-      <td>0.99931</td>
-      <td>0.00037</td>
-      <td>-0.00952</td>
-      <td>0.01717</td>
-      <td>linsvc_char_C1</td>
+      <th>1</th>
+      <td>MiniLM + BGE</td>
+      <td>0.98506</td>
+      <td>0.89481</td>
+      <td>0.99670</td>
+      <td>0.99668</td>
+      <td>0.99376</td>
+      <td>0.99881</td>
+      <td>0.01532</td>
+      <td>0.00208</td>
+      <td>0.04365</td>
+      <td>TF-IDF + Logistic Regression</td>
       <td>1000</td>
       <td>547</td>
     </tr>
@@ -2767,7 +2783,7 @@ dtype: object
 </table>
 
 ~~~~text
-Сохранённые интервалы получены кластерным bootstrap по группам validation Bitext.
+Интервалы рассчитаны с повторной выборкой целых групп Bitext validation.
 ~~~~
 
 #### Позиция 49 · Ячейка 40: Калибровка уверенности
@@ -2788,191 +2804,133 @@ dtype: object
   <tbody>
     <tr>
       <th>0</th>
-      <td>0.4</td>
-      <td>0.5</td>
+      <td>0.2</td>
+      <td>0.3</td>
       <td>1</td>
-      <td>0.4679</td>
-      <td>0.0000</td>
+      <td>0.2943</td>
+      <td>1.0000</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>0.5</td>
-      <td>0.6</td>
+      <td>0.3</td>
+      <td>0.4</td>
       <td>1</td>
-      <td>0.5885</td>
+      <td>0.3063</td>
       <td>1.0000</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>0.6</td>
-      <td>0.7</td>
-      <td>1</td>
-      <td>0.6137</td>
-      <td>1.0000</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>0.7</td>
-      <td>0.8</td>
-      <td>6</td>
-      <td>0.7589</td>
+      <td>0.4</td>
+      <td>0.5</td>
+      <td>3</td>
+      <td>0.4436</td>
       <td>0.3333</td>
     </tr>
     <tr>
+      <th>3</th>
+      <td>0.5</td>
+      <td>0.6</td>
+      <td>5</td>
+      <td>0.5555</td>
+      <td>0.8000</td>
+    </tr>
+    <tr>
       <th>4</th>
-      <td>0.8</td>
-      <td>0.9</td>
-      <td>3</td>
-      <td>0.8793</td>
-      <td>0.6667</td>
+      <td>0.6</td>
+      <td>0.7</td>
+      <td>6</td>
+      <td>0.6317</td>
+      <td>0.5000</td>
     </tr>
     <tr>
       <th>5</th>
+      <td>0.7</td>
+      <td>0.8</td>
+      <td>3</td>
+      <td>0.7436</td>
+      <td>1.0000</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>0.8</td>
+      <td>0.9</td>
+      <td>5</td>
+      <td>0.8445</td>
+      <td>1.0000</td>
+    </tr>
+    <tr>
+      <th>7</th>
       <td>0.9</td>
       <td>1.0</td>
-      <td>2399</td>
-      <td>0.9994</td>
-      <td>0.9979</td>
+      <td>2387</td>
+      <td>0.9990</td>
+      <td>0.9992</td>
     </tr>
   </tbody>
 </table>
 
-#### Позиция 50 · Ячейка 41: Покрытие и ошибки при изменении порога
+#### Позиция 50 · Ячейка 41: Покрытие и ошибки текущей модели при разных порогах
 
 [Исходный график в полном разрешении](docs/research/validation-coverage.png)
-
-~~~~text
-В приложении решение остаётся за оператором.
-~~~~
 
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>сигналы</th>
-      <th>пороги с domain dev</th>
+      <th>порог</th>
       <th>принято</th>
-      <th>ошибок</th>
-      <th>принято OOD</th>
+      <th>ошибок среди принятых</th>
+      <th>принято вне таксономии</th>
       <th>принято неоднозначных</th>
-      <th>верхняя граница Wilson</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <th>0</th>
-      <td>confidence</td>
-      <td>{'confidence': 0.99}</td>
-      <td>12</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0.354</td>
+      <td>0.850</td>
+      <td>434</td>
+      <td>252</td>
+      <td>196</td>
+      <td>2</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>confidence+margin</td>
-      <td>{'confidence': 0.99, 'margin': 0.75}</td>
-      <td>12</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0.354</td>
+      <td>0.900</td>
+      <td>365</td>
+      <td>197</td>
+      <td>152</td>
+      <td>2</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>confidence+lexical</td>
-      <td>{'confidence': 0.99, 'lexical': 0.2}</td>
-      <td>12</td>
-      <td>1</td>
-      <td>0</td>
-      <td>1</td>
-      <td>0.354</td>
+      <td>0.950</td>
+      <td>265</td>
+      <td>128</td>
+      <td>94</td>
+      <td>2</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>confidence+semantic</td>
-      <td>{'confidence': 0.99, 'semantic': 0.3}</td>
-      <td>12</td>
-      <td>1</td>
+      <td>0.990</td>
+      <td>142</td>
+      <td>59</td>
+      <td>41</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>0.999</td>
+      <td>50</td>
+      <td>17</td>
+      <td>13</td>
       <td>0</td>
-      <td>1</td>
-      <td>0.354</td>
-    </tr>
-  </tbody>
-</table>
-
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>температура</th>
-      <th>NeuroCheckout log loss</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>оценка на ABCD</th>
-      <td>0.050</td>
-      <td>6.005</td>
-    </tr>
-    <tr>
-      <th>с нижней границей Bitext</th>
-      <td>0.201</td>
-      <td>1.900</td>
     </tr>
   </tbody>
 </table>
 
 ~~~~text
-На ABCD dev ни один набор порогов не достиг обоих ориентиров риска.
+В демо пороги не включены. Результаты выше — симуляция по баллу единственного интента.
 ~~~~
-
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>n</th>
-      <th>accepted</th>
-      <th>coverage</th>
-      <th>errors</th>
-      <th>error_rate</th>
-      <th>error_upper_95</th>
-      <th>ood</th>
-      <th>ood_accepted</th>
-      <th>ood_upper_95</th>
-      <th>ambiguous_accepted</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>ABCD test</th>
-      <td>187</td>
-      <td>86</td>
-      <td>0.46</td>
-      <td>4</td>
-      <td>0.047</td>
-      <td>0.114</td>
-      <td>85</td>
-      <td>4</td>
-      <td>0.115</td>
-      <td>0</td>
-    </tr>
-    <tr>
-      <th>NeuroCheckout</th>
-      <td>50</td>
-      <td>0</td>
-      <td>0.00</td>
-      <td>0</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>20</td>
-      <td>0</td>
-      <td>0.161</td>
-      <td>0</td>
-    </tr>
-  </tbody>
-</table>
 
 #### Позиция 51 · Ячейка 42: Синтетический OOD-набор
 
@@ -3071,7 +3029,7 @@ dtype: object
     <tr>
       <th>0</th>
       <td>Where is my refund?</td>
-      <td>get_refund</td>
+      <td>track_refund</td>
       <td>MANUAL_REVIEW</td>
       <td>True</td>
     </tr>
@@ -3085,7 +3043,7 @@ dtype: object
     <tr>
       <th>2</th>
       <td>Reset my password and check my refund</td>
-      <td>recover_password, get_refund</td>
+      <td>recover_password, track_refund</td>
       <td>MULTI_INTENT_REVIEW</td>
       <td>True</td>
     </tr>
@@ -3102,27 +3060,27 @@ dtype: object
 #### Позиция 54 · Ячейка 45: Сохранение и повторная загрузка модели
 
 ~~~~text
-Модель успешно прочитана из файла intent-linsvc_char_C1-temperature-afca20259836
-SHA-256 9233c37a60e4b185908d5c2c0bb284e6568b280172f178209e279c311ff05def
+Модель успешно прочитана из файла intent-semantic_svc_C1-temperature-afca20259836-domain-8be5f94af666-cal-d85aee6cfda6-joint-retail-7d340d676829-C1-w1-1
+SHA-256 c2b448ecbf2b8b46422b25e2b005ca88706e527610b11e4f3a1d19d9bf2febcd
 ~~~~
 
 #### Позиция 55 · Ячейка 46: Сборка results.json
 
 ~~~~text
 n                          2411.000000
-intent_log_loss               0.022661
-intent_multiclass_brier       0.008010
-intent_ece_top_label          0.003354
+intent_log_loss               0.010174
+intent_multiclass_brier       0.005245
+intent_ece_top_label          0.002399
 dtype: float64
 ~~~~
 
 ~~~~text
-results.json сохранён вместе с результатами этого прогона.
+results.json связывает внутренние и внешние метрики с одним артефактом.
 ~~~~
 
 #### Выводы по этапу 7
 
-Temperature scaling уменьшает NLL, Brier и ECE на validation Bitext по сравнению с Platt. Внешний отчёт отражает отдельный замороженный эксперимент с Platt. Слабый перенос на ecommerce остаётся открытой задачей.
+Уверенность MiniLM + BGE хорошо согласуется с точностью на большинстве примеров Bitext validation. На внешней ecommerce-выборке порог пропускает и неверные ответы, и сообщения вне таксономии. В демо оператор подтверждает решение. Покрытие считаем от всех обращений, а долю ошибок считаем только среди обращений, прошедших порог.
 
 </details>
 
@@ -3130,15 +3088,15 @@ Temperature scaling уменьшает NLL, Brier и ECE на validation Bitext 
 
 ## 08 · Что возвращает обработчик
 
-Ноутбук проверяет экспортированный символьный артефакт на обычных и нестандартных сообщениях. Обработчик возвращает кандидатов в интенты, родительскую категорию, статус и признак `review_required`.
+Ноутбук проверяет экспортированную модель MiniLM + BGE на обычных и нестандартных сообщениях. Обработчик возвращает кандидатов в интенты, родительскую категорию, статус и признак `review_required`.
 
 | Вход из зафиксированных примеров | Что показал прогон |
 | --- | --- |
 | `I want to cancel my order` | `cancel_order`, требуется ручная проверка. |
-| `Reset my password and check my refund` | `recover_password` и `get_refund`, статус `MULTI_INTENT_REVIEW`. |
+| `Reset my password and check my refund` | `recover_password` и `track_refund`, статус `MULTI_INTENT_REVIEW`. |
 | `Где мой заказ?` | Статус `OOD`, поскольку запрос выходит за рамки англоязычной проверки. |
 
-Модель может вернуть кандидат даже при статусе `OOD`. Интеграция должна учитывать статус и `review_required` при принятии решения. На вопрос о возврате в сохранённом примере ноутбука первым был `get_refund`. На первом экране этого README показан результат более позднего артефакта MiniLM + BGE. [Классификация и контроль статусов](src/support_router/classification.py)
+Модель может вернуть кандидат даже при статусе `OOD`. Интеграция должна учитывать статус и `review_required` при принятии решения. На вопрос `Where is my refund?` ноутбук и демо возвращают один и тот же первый интент `track_refund`. [Классификация и контроль статусов](src/support_router/classification.py)
 
 <a name="outputs-08"></a>
 
@@ -3149,7 +3107,7 @@ Temperature scaling уменьшает NLL, Brier и ECE на validation Bitext 
 #### Позиция 58 · Инициализация окружения и загрузка модели
 
 ~~~~text
-intent-linsvc_char_C1-temperature-afca20259836
+intent-semantic_svc_C1-temperature-afca20259836-domain-8be5f94af666-cal-d85aee6cfda6-joint-retail-7d340d676829-C1-w1-1
 Таксономия bitext-sample-2020-v1
 ~~~~
 
@@ -3183,7 +3141,7 @@ intent-linsvc_char_C1-temperature-afca20259836
     <tr>
       <th>2</th>
       <td>Where is my refund?</td>
-      <td>get_refund</td>
+      <td>track_refund</td>
       <td>MANUAL_REVIEW</td>
       <td>True</td>
     </tr>
@@ -3211,7 +3169,7 @@ intent-linsvc_char_C1-temperature-afca20259836
     <tr>
       <th>6</th>
       <td>I'm going to sue you</td>
-      <td>registration_problems</td>
+      <td>complaint</td>
       <td>MANUAL_REVIEW</td>
       <td>True</td>
     </tr>
@@ -3251,12 +3209,7 @@ flowchart LR
 
 <summary>Сохранённый вывод ячеек · этап 9 (1)</summary>
 
-#### Позиция 60 · Веб-интерфейс (Дашборд) с Top-3, логированием и примерами
-
-~~~~text
-/workspace/work/router-venv/lib/python3.12/site-packages/tqdm/auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
-  from .autonotebook import tqdm as notebook_tqdm
-~~~~
+#### Позиция 60 · Веб-интерфейс Gradio с Top-3, логированием и примерами
 
 ~~~~text
 Интерфейс собран. Для запуска в текущей сессии выполните demo.launch(inline=True) в отдельной ячейке.
@@ -3326,35 +3279,36 @@ API загрузил модель с диска, вернул `ready` и дал 
 #### Позиция 65 · Ячейка 48: Проверка приложений в отдельных процессах
 
 ~~~~text
-{"event": "model_loaded", "model_id": "intent-linsvc_char_C1-temperature-afca20259836", "taxonomy_version": "bitext-sample-2020-v1"}
+{"event": "model_loaded", "model_id": "intent-semantic_svc_C1-temperature-afca20259836-domain-8be5f94af666-cal-d85aee6cfda6-joint-retail-7d340d676829-C1-w1-1", "taxonomy_version": "bitext-sample-2020-v1"}
 ~~~~
 
 ~~~~text
-/ready {'status': 'ready', 'model_id': 'intent-linsvc_char_C1-temperature-afca20259836', 'taxonomy_version': 'bitext-sample-2020-v1'}
+/ready {'status': 'ready', 'model_id': 'intent-semantic_svc_C1-temperature-afca20259836-domain-8be5f94af666-cal-d85aee6cfda6-joint-retail-7d340d676829-C1-w1-1', 'taxonomy_version': 'bitext-sample-2020-v1'}
 ~~~~
 
 ~~~~text
 {'intent': {'label': 'track_refund',
-  'confidence': 0.9997987390287377,
-  'top_k': [{'label': 'track_refund', 'confidence': 0.9997987390287377},
-   {'label': 'check_refund_policy', 'confidence': 5.393433490685695e-05},
-   {'label': 'track_order', 'confidence': 2.874375505141139e-05},
-   {'label': 'complaint', 'confidence': 1.4206495040557725e-05},
-   {'label': 'review', 'confidence': 9.967731932631636e-06}]},
+  'confidence': 0.9999811339825366,
+  'top_k': [{'label': 'track_refund', 'confidence': 0.9999811339825366},
+   {'label': 'check_refund_policy', 'confidence': 1.2108819002902969e-05},
+   {'label': 'check_invoices', 'confidence': 1.5364849705305416e-06},
+   {'label': 'check_cancellation_fee', 'confidence': 1.322226857987167e-06},
+   {'label': 'contact_customer_service',
+    'confidence': 7.251449599680982e-07}]},
  'category': {'label': 'REFUNDS',
-  'confidence': 0.9998624468705284,
+  'confidence': 0.999993838531291,
   'source': 'taxonomy_probability_sum'},
- 'category_probabilities': {'ACCOUNT': 2.9403241317849912e-05,
-  'CANCELLATION_FEE': 9.074748993839784e-06,
-  'CONTACT': 1.640286356721372e-05,
-  'DELIVERY': 1.4589298810389118e-06,
-  'FEEDBACK': 2.417422697318936e-05,
-  'INVOICES': 3.3442414852336457e-06,
-  'NEWSLETTER': 7.083349839388292e-06,
-  'ORDER': 2.899514460150788e-05,
-  'PAYMENT': 7.905472731374912e-06,
-  'REFUNDS': 0.9998624468705284,
-  'SHIPPING': 9.710910081049658e-06}}
+ 'category_probabilities': {'ACCOUNT': 9.035097543272108e-07,
+  'CANCELLATION_FEE': 1.322226857987167e-06,
+  'CONTACT': 7.381931187387038e-07,
+  'DELIVERY': 1.3428413643680793e-08,
+  'FEEDBACK': 3.7881976422406376e-07,
+  'INVOICES': 1.5366090643119157e-06,
+  'NEWSLETTER': 4.057161620775649e-07,
+  'ORDER': 6.961524032469988e-07,
+  'PAYMENT': 5.4075423235815334e-08,
+  'REFUNDS': 0.999993838531291,
+  'SHIPPING': 1.1273774722359488e-07}}
 ~~~~
 
 ~~~~text
@@ -3367,13 +3321,15 @@ API загрузил модель с диска, вернул `ready` и дал 
 
 ## 11 · Что показали независимые проверки
 
-В сохранённом прогоне прошло **70 автотестов**. Внешняя ecommerce-выборка из **1 190** сообщений включает 465 обращений с известным интентом, 723 вне таксономии и 2 неоднозначных. В первой группе представлены 15 интентов. Разметку выполнил один разметчик.
+В прогоне прошло **75 автотестов**. На внешней ecommerce-выборке из 1 190 сообщений заново проверили тот же артефакт MiniLM + BGE. Top‑1 и Top‑3 рассчитаны на **465 обращениях с известным интентом**. Остальные 723 сообщения вне таксономии и 2 неоднозначных использованы при проверке порогов на этапе 7. В ecommerce представлены 15 из 27 интентов, разметку выполнил один разметчик. Все тестовые выборки отделены от обучения. Ecommerce уже использовался для сравнения версий, поэтому для оценки на новых обращениях нужен отдельный тест.
 
-[![Точность и macro-F1 на ecommerce, а также симуляция покрытия и ложного принятия OOD](docs/research/ecommerce-external-evaluation.png)](docs/research/ecommerce-external-evaluation.png)
+[![Top-1 и Top-3 текущей модели на ecommerce и пяти других наборах](docs/research/ecommerce-external-evaluation.png)](docs/research/ecommerce-external-evaluation.png)
 
-**Историческая ecommerce-оценка.** Слева — accuracy и macro‑F1 на 465 известных обращениях. Справа — покрытие и ложное принятие запросов вне таксономии при моделировании порогов. Символьный LinearSVC с калибровкой Platt дал **45,2% accuracy** и **0,229 macro‑F1**. Среди частых ошибок — проблемы с оплатой вместо выбора способа оплаты, статус посылки вместо общего срока доставки, статус возврата вместо запроса на возврат. [Полный протокол](docs/ecommerce_external_benchmark_protocol.md) · [Замороженный отчёт](docs/ecommerce_external_benchmark_results.md)
+**Качество текущей модели по выборкам.** Top‑1 показывает, насколько часто верен первый интент, Top‑3 — насколько часто он есть в тройке. На ecommerce первая рекомендация верна в **267 из 465 случаев (57,4%)**, в тройке — в **376 из 465 (80,9%)**. На Bitext test первый ответ верен в 3 110 из 3 122. Эти наборы проверяют разные формулировки и состав интентов. Ecommerce пересчитан в ноутбуке, остальные значения взяты из отчёта, сверенного по SHA‑256 текущей модели. [Протокол ecommerce](docs/ecommerce_external_benchmark_protocol.md) · [Отчёт о текущей модели](reports/retail_refinement.json)
 
-Для авторских запросов сравнили предсказания на исходном тексте и на эталонных фрагментах. Внешний кандидат дал точное совпадение набора интентов в **9 из 12** случаев и **0 ложных разбиений** на 48 одиночных примерах. В отдельной авторской проверке совпали **16 из 16** наборов флагов риска. В раскрываемом выводе приведены ошибки по парам интентов, метрики всех проверенных конфигураций и примеры сообщений. [Диагностические наборы и результаты](docs/domain_intent_experiment.md)
+Больше всего ошибок первого ответа дают `track_order` и `payment_issue` — **138 из 198**. Чаще всего модель путала отслеживание посылки с изменением адреса (**25**) или вариантами доставки (**20**), а запрос на возврат денег со статусом возврата (**20**). В таблицах ниже приведены примеры этих ошибок и число верных ответов по каждому интенту.
+
+На двух авторских наборах из 12 сообщений с несколькими просьбами модель полностью угадала набор интентов в **6** и **9** случаях соответственно. В отдельной проверке совпали **16 из 16** наборов флагов риска. [Проверки нескольких просьб](docs/domain_intent_experiment.md)
 
 <a name="outputs-11"></a>
 
@@ -3384,77 +3340,126 @@ API загрузил модель с диска, вернул `ready` и дал 
 #### Позиция 68 · Ячейка 49: Автотесты
 
 ~~~~text
-......................................................................   [100%]
-70 passed in 2.10s
+........................................................................ [ 96%]
+...                                                                      [100%]
+75 passed in 3.44s
 ~~~~
 
-#### Позиция 69 · Ячейка 50: Замороженные наборы новых фраз
+#### Позиция 69 · Ячейка 50: Состав внешней ecommerce-выборки
 
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>ecommerce</th>
+      <th>обращений</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>in_scope</th>
+      <th>известный интент</th>
       <td>465</td>
     </tr>
     <tr>
-      <th>OOD</th>
+      <th>вне таксономии</th>
       <td>723</td>
     </tr>
     <tr>
-      <th>AMBIGUOUS</th>
+      <th>неоднозначные</th>
       <td>2</td>
     </tr>
   </tbody>
 </table>
 
 ~~~~text
-Представлено 15 интентов из 27, один разметчик.
+Представлено 15 интентов из 27. Разметку выполнил один разметчик.
 ~~~~
 
-#### Позиция 70 · Ячейка 51: Сохранённая внешняя оценка ecommerce
+#### Позиция 70 · Ячейка 51: Текущая модель на внешних и внутренних тестах
 
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>accuracy</th>
-      <th>macro-F1 по 15 интентам</th>
-      <th>покрытие автопринятия</th>
-      <th>ложное принятие OOD</th>
+      <th>известных</th>
+      <th>верных первых</th>
+      <th>в тройке</th>
+      <th>Top-1</th>
+      <th>Top-3</th>
+      <th>macro-F1</th>
+    </tr>
+    <tr>
+      <th>набор</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>linsvc_char_C1</th>
-      <td>0.4516</td>
-      <td>0.2286</td>
-      <td>0.0655</td>
-      <td>0.0401</td>
+      <th>Ecommerce</th>
+      <td>465</td>
+      <td>267</td>
+      <td>376</td>
+      <td>0.5742</td>
+      <td>0.8086</td>
+      <td>0.4020</td>
     </tr>
     <tr>
-      <th>semantic_svc_C1</th>
-      <td>0.4753</td>
-      <td>0.3132</td>
-      <td>0.0496</td>
-      <td>0.0207</td>
+      <th>ABCD</th>
+      <td>99</td>
+      <td>99</td>
+      <td>99</td>
+      <td>1.0000</td>
+      <td>1.0000</td>
+      <td>1.0000</td>
     </tr>
     <tr>
-      <th>hybrid_char_semantic</th>
-      <td>0.4839</td>
-      <td>0.3143</td>
-      <td>0.0857</td>
-      <td>0.0498</td>
+      <th>Авторский тест</th>
+      <td>48</td>
+      <td>40</td>
+      <td>46</td>
+      <td>0.8333</td>
+      <td>0.9583</td>
+      <td>0.8592</td>
+    </tr>
+    <tr>
+      <th>NeuroCheckout</th>
+      <td>28</td>
+      <td>14</td>
+      <td>24</td>
+      <td>0.5000</td>
+      <td>0.8571</td>
+      <td>0.4265</td>
+    </tr>
+    <tr>
+      <th>CLINC150</th>
+      <td>89</td>
+      <td>86</td>
+      <td>89</td>
+      <td>0.9663</td>
+      <td>1.0000</td>
+      <td>0.9768</td>
+    </tr>
+    <tr>
+      <th>Bitext test</th>
+      <td>3122</td>
+      <td>3110</td>
+      <td>3120</td>
+      <td>0.9962</td>
+      <td>0.9994</td>
+      <td>0.9907</td>
     </tr>
   </tbody>
 </table>
 
 [Исходный график в полном разрешении](docs/research/ecommerce-external-evaluation.png)
+
+~~~~text
+Ecommerce пересчитан на этом прогоне. Остальные значения — из отчёта с тем же SHA-256 артефакта.
+~~~~
 
 #### Позиция 71 · Ячейка 52: Ручная проверка нестандартных формулировок
 
@@ -3486,7 +3491,7 @@ API загрузил модель с диска, вернул `ready` и дал 
     <tr>
       <th>2</th>
       <td>1234</td>
-      <td>contact_human_agent</td>
+      <td>edit_account</td>
       <td>OOD</td>
       <td>True</td>
     </tr>
@@ -3500,146 +3505,121 @@ API загрузил модель с диска, вернул `ready` и дал 
     <tr>
       <th>4</th>
       <td>Where is my refund?</td>
-      <td>get_refund</td>
+      <td>track_refund</td>
       <td>MANUAL_REVIEW</td>
       <td>True</td>
     </tr>
     <tr>
       <th>5</th>
       <td>Reset my password and check my refund</td>
-      <td>recover_password, get_refund</td>
+      <td>recover_password, track_refund</td>
       <td>MULTI_INTENT_REVIEW</td>
       <td>True</td>
     </tr>
   </tbody>
 </table>
 
-#### Позиция 72 · Ячейка 53: Разбор ошибок на внешних обращениях
+#### Позиция 72 · Ячейка 53: Ошибки текущей модели на ecommerce
 
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th></th>
-      <th>ошибки</th>
-    </tr>
-    <tr>
-      <th>gold_intent</th>
-      <th>char_prediction</th>
-      <th></th>
+      <th>n</th>
+      <th>exact</th>
+      <th>errors</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>payment_issue</th>
-      <th>check_payment_methods</th>
-      <td>30</td>
+      <th>track_order</th>
+      <td>192</td>
+      <td>106</td>
+      <td>86</td>
     </tr>
     <tr>
-      <th>track_order</th>
-      <th>delivery_period</th>
-      <td>17</td>
+      <th>payment_issue</th>
+      <td>145</td>
+      <td>93</td>
+      <td>52</td>
+    </tr>
+    <tr>
+      <th>get_refund</th>
+      <td>29</td>
+      <td>8</td>
+      <td>21</td>
     </tr>
     <tr>
       <th>track_refund</th>
-      <th>get_refund</th>
-      <td>12</td>
+      <td>19</td>
+      <td>16</td>
+      <td>3</td>
     </tr>
     <tr>
-      <th rowspan="2" valign="top">payment_issue</th>
-      <th>change_order</th>
-      <td>11</td>
-    </tr>
-    <tr>
-      <th>create_account</th>
-      <td>11</td>
-    </tr>
-    <tr>
-      <th>edit_account</th>
-      <th>create_account</th>
-      <td>10</td>
-    </tr>
-    <tr>
-      <th>payment_issue</th>
-      <th>track_order</th>
-      <td>10</td>
+      <th>change_shipping_address</th>
+      <td>18</td>
+      <td>14</td>
+      <td>4</td>
     </tr>
     <tr>
       <th>cancel_order</th>
-      <th>check_cancellation_fee</th>
-      <td>9</td>
+      <td>12</td>
+      <td>2</td>
+      <td>10</td>
     </tr>
     <tr>
-      <th rowspan="2" valign="top">track_order</th>
-      <th>delivery_options</th>
-      <td>8</td>
-    </tr>
-    <tr>
-      <th>registration_problems</th>
-      <td>8</td>
-    </tr>
-  </tbody>
-</table>
-
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>linsvc_char_C1/bitext</th>
-      <th>linsvc_char_C1/augmented</th>
-      <th>semantic_svc_C1/bitext</th>
-      <th>semantic_svc_C1/augmented</th>
-    </tr>
-    <tr>
-      <th>интент · верно из всех</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>payment_issue</th>
-      <td>3/8</td>
-      <td>2/8</td>
-      <td>5/8</td>
-      <td>5/8</td>
-    </tr>
-    <tr>
-      <th>check_payment_methods</th>
-      <td>1/8</td>
-      <td>5/8</td>
-      <td>5/8</td>
-      <td>7/8</td>
-    </tr>
-    <tr>
-      <th>track_refund</th>
-      <td>0/8</td>
-      <td>5/8</td>
-      <td>1/8</td>
-      <td>6/8</td>
-    </tr>
-    <tr>
-      <th>get_refund</th>
-      <td>1/8</td>
-      <td>7/8</td>
-      <td>1/8</td>
-      <td>5/8</td>
-    </tr>
-    <tr>
-      <th>track_order</th>
-      <td>5/8</td>
-      <td>4/8</td>
-      <td>6/8</td>
-      <td>6/8</td>
+      <th>edit_account</th>
+      <td>12</td>
+      <td>5</td>
+      <td>7</td>
     </tr>
     <tr>
       <th>delivery_period</th>
-      <td>1/8</td>
-      <td>5/8</td>
-      <td>7/8</td>
-      <td>8/8</td>
+      <td>11</td>
+      <td>7</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>recover_password</th>
+      <td>9</td>
+      <td>9</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>set_up_shipping_address</th>
+      <td>8</td>
+      <td>2</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>check_refund_policy</th>
+      <td>4</td>
+      <td>1</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>registration_problems</th>
+      <td>3</td>
+      <td>2</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>delete_account</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>change_order</th>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>check_payment_methods</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
     </tr>
   </tbody>
 </table>
@@ -3648,40 +3628,65 @@ API загрузил модель с диска, вернул `ready` и дал 
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>известных</th>
-      <th>точный ответ приложения</th>
+      <th></th>
+      <th>ошибок</th>
+    </tr>
+    <tr>
+      <th>эталон</th>
+      <th>предсказание</th>
+      <th></th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>edit_account</th>
-      <td>9</td>
-      <td>9</td>
+      <th>track_order</th>
+      <th>change_shipping_address</th>
+      <td>25</td>
     </tr>
     <tr>
       <th>get_refund</th>
-      <td>8</td>
-      <td>8</td>
-    </tr>
-    <tr>
-      <th>payment_issue</th>
-      <td>21</td>
-      <td>21</td>
-    </tr>
-    <tr>
-      <th>recover_password</th>
-      <td>21</td>
-      <td>21</td>
+      <th>track_refund</th>
+      <td>20</td>
     </tr>
     <tr>
       <th>track_order</th>
-      <td>19</td>
-      <td>19</td>
+      <th>delivery_options</th>
+      <td>20</td>
     </tr>
     <tr>
-      <th>track_refund</th>
-      <td>21</td>
-      <td>21</td>
+      <th>payment_issue</th>
+      <th>check_cancellation_fee</th>
+      <td>17</td>
+    </tr>
+    <tr>
+      <th>track_order</th>
+      <th>delivery_period</th>
+      <td>15</td>
+    </tr>
+    <tr>
+      <th>payment_issue</th>
+      <th>check_payment_methods</th>
+      <td>12</td>
+    </tr>
+    <tr>
+      <th>track_order</th>
+      <th>registration_problems</th>
+      <td>11</td>
+    </tr>
+    <tr>
+      <th>edit_account</th>
+      <th>registration_problems</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>payment_issue</th>
+      <th>change_shipping_address</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>set_up_shipping_address</th>
+      <th>registration_problems</th>
+      <td>5</td>
     </tr>
   </tbody>
 </table>
@@ -3691,40 +3696,40 @@ API загрузил модель с диска, вернул `ready` и дал 
     <tr style="text-align: right;">
       <th></th>
       <th>text</th>
-      <th>gold</th>
-      <th>predicted</th>
+      <th>эталон</th>
+      <th>предсказание</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <th>0</th>
-      <td>The register took the money and then said ther...</td>
-      <td>payment_issue</td>
-      <td>['create_account']</td>
+      <td>It shipped to the wrong apartment. — this is v...</td>
+      <td>track_order</td>
+      <td>change_shipping_address</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>The return was delivered, but no refund yet. a...</td>
+      <td>track_refund</td>
+      <td>get_refund</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>You refunded the wrong amount. even after mult...</td>
+      <td>get_refund</td>
+      <td>track_refund</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>I can’t change my shipping method after orderi...</td>
+      <td>change_order</td>
+      <td>change_shipping_address</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>My statement has three separate debits for the...</td>
-      <td>payment_issue</td>
-      <td>['check_payment_methods']</td>
-    </tr>
-    <tr>
-      <th>6</th>
-      <td>The voucher covered the entire total yet the f...</td>
-      <td>payment_issue</td>
-      <td>['check_refund_policy']</td>
-    </tr>
-    <tr>
-      <th>9</th>
-      <td>I'd prefer to settle when I collect the packag...</td>
-      <td>check_payment_methods</td>
-      <td>['track_order']</td>
-    </tr>
-    <tr>
-      <th>16</th>
-      <td>You already signed off on giving me the money ...</td>
-      <td>track_refund</td>
-      <td>['delete_account']</td>
+      <td>Why was one of my items refunded without askin...</td>
+      <td>check_refund_policy</td>
+      <td>get_refund</td>
     </tr>
   </tbody>
 </table>
@@ -3741,23 +3746,23 @@ API загрузил модель с диска, вернул `ready` и дал 
   <tbody>
     <tr>
       <th>n</th>
-      <td>12.000000</td>
+      <td>12.00</td>
     </tr>
     <tr>
       <th>exact</th>
-      <td>6.000000</td>
+      <td>6.00</td>
     </tr>
     <tr>
       <th>exact_match</th>
-      <td>0.500000</td>
+      <td>0.50</td>
     </tr>
     <tr>
       <th>intent_micro_precision</th>
-      <td>0.888889</td>
+      <td>1.00</td>
     </tr>
     <tr>
       <th>intent_micro_recall</th>
-      <td>0.666667</td>
+      <td>0.75</td>
     </tr>
   </tbody>
 </table>
@@ -3770,38 +3775,35 @@ API загрузил модель с диска, вернул `ready` и дал 
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>модель</th>
-      <th>границы совпали</th>
-      <th>ложно разделены одиночные</th>
-      <th>точный набор автоматически</th>
-      <th>точный набор на размеченных фрагментах</th>
-      <th>всего</th>
+      <th>второй набор авторских сценариев</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>0</th>
-      <td>linsvc_char_C1/bitext</td>
-      <td>9</td>
-      <td>0</td>
-      <td>4</td>
-      <td>4</td>
-      <td>12</td>
+      <th>n</th>
+      <td>12.000000</td>
     </tr>
     <tr>
-      <th>1</th>
-      <td>semantic_svc_C1/augmented</td>
-      <td>9</td>
-      <td>0</td>
-      <td>7</td>
-      <td>8</td>
-      <td>12</td>
+      <th>exact</th>
+      <td>9.000000</td>
+    </tr>
+    <tr>
+      <th>exact_match</th>
+      <td>0.750000</td>
+    </tr>
+    <tr>
+      <th>intent_micro_precision</th>
+      <td>0.842105</td>
+    </tr>
+    <tr>
+      <th>intent_micro_recall</th>
+      <td>0.800000</td>
     </tr>
   </tbody>
 </table>
 
 ~~~~text
-Внешний кандидат — точный набор: 9/12; с эталонными фрагментами: 9/12. Ложные разбиения на 48 одиночных авторских примерах: 0.
+Для текущей модели ложных разбиений на 48 одиночных авторских примерах: 0
 ~~~~
 
 </details>
@@ -3810,15 +3812,17 @@ API загрузил модель с диска, вернул `ready` и дал 
 
 ## 12 · Итоги исследования и воспроизводимость
 
-| Проверка из основного ноутбука | Модель или условие | Результат |
-| --- | --- | --- |
-| Bitext validation | Символьный LinearSVC + temperature scaling | Macro‑F1 **0,987** |
-| Внешний ecommerce, 465 известных обращений | Символьный LinearSVC + Platt | Accuracy **45,2%** |
-| Авторская проверка шести интентов | Символьная модель → семантическая с дополненными данными | Macro‑F1 **0,279 → 0,818** |
-| Выборка ABCD | Кандидат с внешними данными | Точный первый ответ **99/99** |
-| Перенос на NeuroCheckout | Тот же внешний кандидат | Точный первый ответ **14/28** |
+| Проверка MiniLM + BGE | Известных обращений | Top‑1 | Top‑3 | Macro‑F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Bitext validation | 2 411 | 99,67% | 100% | 0,9851 |
+| Bitext test | 3 122 | 99,62% | 99,94% | 0,9907 |
+| Ecommerce | 465 | 57,4% | 80,9% | 0,4020 |
+| ABCD | 99 | 100% | 100% | 1,0000 |
+| Авторский тест | 48 | 83,3% | 95,8% | 0,8592 |
+| NeuroCheckout | 28 | 50,0% | 85,7% | 0,4265 |
+| CLINC150 · три интента | 89 | 96,6% | 100% | 0,9768 |
 
-Прогон сохраняет паспорт модели, версию таксономии и хеш разбиения. В последней ячейке также зафиксированы допущения исследования. ABCD включает сценарии, которые удалось сопоставить с Bitext, а NeuroCheckout проверяет перенос на другой источник. Качество на независимо размеченных реальных обращениях остаётся открытым вопросом. [Итоговый отчёт](FINAL_PROJECT_REPORT_RU.md) · [Сценарий защиты](PRESENTATION_GUIDE_RU.md)
+Прогон сохраняет метрики вместе с SHA‑256 модели и разбиения. В стабильных сценариях Bitext текущая модель почти всегда выбирает правильный интент. На внешнем ecommerce-тесте точность первого варианта ниже, зато тройка добавляет оператору **109** верных подсказок. Качество на независимо размеченном потоке поддержки ещё предстоит измерить. [Результаты и воспроизведение](docs/retail_refinement.md)
 
 <a name="outputs-12"></a>
 
@@ -3826,68 +3830,98 @@ API загрузил модель с диска, вернул `ready` и дал 
 
 <summary>Сохранённый вывод ячеек · этап 12 (4)</summary>
 
-#### Позиция 75 · Ячейка 55: Отчёт о результатах этого прогона
+#### Позиция 75 · Ячейка 55: Сводка оценок текущего артефакта
 
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>выборка</th>
-      <th>модель</th>
-      <th>калибровка</th>
+      <th>известных</th>
+      <th>Top-1</th>
+      <th>Top-3</th>
       <th>macro-F1</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>0</th>
-      <td>Bitext validation</td>
-      <td>linsvc_char_C1</td>
-      <td>temperature</td>
-      <td>0.987362</td>
+      <th>Bitext validation</th>
+      <td>2411</td>
+      <td>0.9967</td>
+      <td>1.0000</td>
+      <td>0.9851</td>
     </tr>
     <tr>
-      <th>1</th>
-      <td>Ecommerce · 15 интентов</td>
-      <td>linsvc_char_C1</td>
-      <td>sigmoid (исторический прогон)</td>
-      <td>0.228575</td>
+      <th>Ecommerce</th>
+      <td>465</td>
+      <td>0.5742</td>
+      <td>0.8086</td>
+      <td>0.4020</td>
+    </tr>
+    <tr>
+      <th>ABCD</th>
+      <td>99</td>
+      <td>1.0000</td>
+      <td>1.0000</td>
+      <td>1.0000</td>
+    </tr>
+    <tr>
+      <th>Авторский тест</th>
+      <td>48</td>
+      <td>0.8333</td>
+      <td>0.9583</td>
+      <td>0.8592</td>
+    </tr>
+    <tr>
+      <th>NeuroCheckout</th>
+      <td>28</td>
+      <td>0.5000</td>
+      <td>0.8571</td>
+      <td>0.4265</td>
+    </tr>
+    <tr>
+      <th>CLINC150</th>
+      <td>89</td>
+      <td>0.9663</td>
+      <td>1.0000</td>
+      <td>0.9768</td>
+    </tr>
+    <tr>
+      <th>Bitext test</th>
+      <td>3122</td>
+      <td>0.9962</td>
+      <td>0.9994</td>
+      <td>0.9907</td>
     </tr>
   </tbody>
 </table>
 
-#### Позиция 76 · Ячейка 56: Архив модели и паспорта
+#### Позиция 76 · Ячейка 56: Архив модели, паспорта и отчёта
 
 ~~~~text
-Архив с моделью и её паспортом: intent_notebook_results.zip
-Хеш разбиения и версия таксономии указаны в паспорте модели.
+Архив с моделью, паспортом и results.json: intent_notebook_results.zip
+Для запуска артефакта нужны энкодеры из models/encoder.
 ~~~~
 
-#### Позиция 77 · Ячейка 57: Сверка цифр презентации с этим прогоном
+#### Позиция 77 · Ячейка 57: Где проверить цифры доклада
 
-- README.md — запуск и карта проекта.
-- FINAL_PROJECT_REPORT_RU.md — результаты, допущения и происхождение цифр.
-- docs/ecommerce_external_benchmark_results.md — отдельная внешняя проверка.
-- PRESENTATION_GUIDE_RU.md — сценарий демонстрации и формулировки для слайдов.
+- README.md — эти же этапы, сохранённые выводы и графики.
+- docs/retail_refinement.md — результаты MiniLM + BGE на отдельных выборках.
+- reports/retail_refinement.json — отчёт с хешем артефакта и метриками по интентам.
 
 #### Позиция 78 · Ячейка 58: Итог проекта
 
-На validation Bitext получен **macro-F1 0.987**
-с моделью **linsvc_char_C1** и калибровкой **temperature**.
-В зафиксированном ecommerce-эксперименте символьная модель с Platt дала **45,2% accuracy**
-на 465 обращениях с известным интентом. Частые ошибки связаны с разграничением
-оплаты, отслеживания доставки и возвратов. На отдельной синтетической проверке шести интентов символьный baseline дал
-**macro-F1 0.279**.
-Кандидат semantic_svc_C1/augmented, выбранный по dev, получил
-**0.818**. Для оценки переноса
-нужны реальные независимо размеченные обращения.
+Текущая модель **MiniLM + BGE** дала на Bitext validation **99.67% Top-1**
+и **0.9851 macro-F1**.
 
-Кандидат с внешними данными получил **99/99**
-точных ответов на подмножестве ABCD и **14/28**
-при переносе на NeuroCheckout. В ABCD оставлены сценарии и формулировки,
-которые удалось сопоставить с Bitext, поэтому перенос между источниками и проверка
-на независимо размеченных реальных обращениях остаются отдельными задачами.
-В пилоте оператор выбирает маршрут из подсказок и сохраняет своё решение.
+На внешней ecommerce-выборке первый ответ совпал с разметкой в **267 из 465**
+случаев (**57.4%**), а правильный интент вошёл в тройку в **376 из 465**.
+Используйте эти значения вместе с указанием выборки и роли оператора.
+
+На сопоставленном подмножестве ABCD точный первый ответ получен в **99/99**,
+на NeuroCheckout — в **14/28**.
+CLINC150 проверяет только три известных интента. Результаты внешних тестов показывают, что пользу
+ранжированных подсказок можно измерить отдельно от готовности автоматической маршрутизации.
+В демо итоговый маршрут подтверждает оператор.
 
 </details>
 
@@ -3991,7 +4025,7 @@ API доступен на порту 8000, Prometheus — на 9090. [Compose](d
 
 ## Указатель выводов ноутбука
 
-Номера соответствуют позиции в файле `.ipynb`, включая текстовые ячейки. Заголовки сохраняют авторские названия, по которым можно найти ячейку в Colab. Ссылка ведёт к раскрываемому выводу соответствующего этапа.
+Номера соответствуют позиции в файле `.ipynb`, включая текстовые ячейки. По заголовку можно найти ячейку в Colab. Ссылка ведёт к раскрываемому выводу соответствующего этапа.
 
 <details>
 <summary>Открыть указатель всех 61 ячеек</summary>
@@ -4030,15 +4064,15 @@ API доступен на порту 8000, Prometheus — на 9090. [Compose](d
 | 36 | Ячейка 30: clean → noisy по флагам | таблица | [Этап 5](#outputs-05) |
 | 37 | Ячейка 31: LOIO в командной версии | таблица, текст | [Этап 5](#outputs-05) |
 | 38 | Ячейка 32: Итоговая таблица baseline | таблица | [Этап 5](#outputs-05) |
-| 41 | Ячейка 33: Фабрики моделей | таблица | [Этап 6](#outputs-06) |
+| 41 | Ячейка 33: Фабрики моделей (архивное сравнение) | таблица | [Этап 6](#outputs-06) |
 | 42 | Ячейка 34: Сравнение моделей на фиксированном validation | таблица, текст | [Этап 6](#outputs-06) |
-| 43 | Ячейка 35: Правило выбора модели | таблица, текст | [Этап 6](#outputs-06) |
-| 44 | Ячейка 36: Сравнение методов калибровки | таблица | [Этап 6](#outputs-06) |
-| 46 | Ячейка 37: Обучение и калибровка выбранной модели | текст | [Этап 7](#outputs-07) |
+| 43 | Ячейка 35: Выбор MiniLM + BGE по validation | таблица, текст | [Этап 6](#outputs-06) |
+| 44 | Ячейка 36: Калибровка текущей модели и справка по символьному baseline | таблица, текст | [Этап 6](#outputs-06) |
+| 46 | Ячейка 37: Оценка экспортированной модели MiniLM + BGE | текст | [Этап 7](#outputs-07) |
 | 47 | Ячейка 38: Метрики и матрица ошибок на validation | таблица, график | [Этап 7](#outputs-07) |
-| 48 | Ячейка 39: Bootstrap CI95 для macro-F1 | таблица, текст | [Этап 7](#outputs-07) |
+| 48 | Ячейка 39: Bootstrap CI95 для MiniLM + BGE | таблица, текст | [Этап 7](#outputs-07) |
 | 49 | Ячейка 40: Калибровка уверенности | график, таблица | [Этап 7](#outputs-07) |
-| 50 | Ячейка 41: Покрытие и ошибки при изменении порога | график, текст, таблица | [Этап 7](#outputs-07) |
+| 50 | Ячейка 41: Покрытие и ошибки текущей модели при разных порогах | график, таблица, текст | [Этап 7](#outputs-07) |
 | 51 | Ячейка 42: Синтетический OOD-набор | таблица | [Этап 7](#outputs-07) |
 | 52 | Ячейка 43: OOD и передача на ручную проверку | таблица | [Этап 7](#outputs-07) |
 | 53 | Ячейка 44: Демо-фразы (заранее зафиксированы) | таблица | [Этап 7](#outputs-07) |
@@ -4046,18 +4080,18 @@ API доступен на порту 8000, Prometheus — на 9090. [Compose](d
 | 55 | Ячейка 46: Сборка results.json | текст | [Этап 7](#outputs-07) |
 | 58 | Инициализация окружения и загрузка модели | текст | [Этап 8](#outputs-08) |
 | 59 | Маршрутизация обращений и логика низкой уверенности | таблица | [Этап 8](#outputs-08) |
-| 60 | Веб-интерфейс (Дашборд) с Top-3, логированием и примерами | текст | [Этап 9](#outputs-09) |
+| 60 | Веб-интерфейс Gradio с Top-3, логированием и примерами | текст | [Этап 9](#outputs-09) |
 | 64 | Ячейка 47: Из чего состоит проект | таблица | [Этап 10](#outputs-10) |
 | 65 | Ячейка 48: Проверка приложений в отдельных процессах | текст | [Этап 10](#outputs-10) |
 | 68 | Ячейка 49: Автотесты | текст | [Этап 11](#outputs-11) |
-| 69 | Ячейка 50: Замороженные наборы новых фраз | таблица, текст | [Этап 11](#outputs-11) |
-| 70 | Ячейка 51: Сохранённая внешняя оценка ecommerce | таблица, график | [Этап 11](#outputs-11) |
+| 69 | Ячейка 50: Состав внешней ecommerce-выборки | таблица, текст | [Этап 11](#outputs-11) |
+| 70 | Ячейка 51: Текущая модель на внешних и внутренних тестах | таблица, график, текст | [Этап 11](#outputs-11) |
 | 71 | Ячейка 52: Ручная проверка нестандартных формулировок | таблица | [Этап 11](#outputs-11) |
-| 72 | Ячейка 53: Разбор ошибок на внешних обращениях | таблица | [Этап 11](#outputs-11) |
+| 72 | Ячейка 53: Ошибки текущей модели на ecommerce | таблица | [Этап 11](#outputs-11) |
 | 73 | Ячейка 54: Выводы этапа 11 | таблица, текст | [Этап 11](#outputs-11) |
-| 75 | Ячейка 55: Отчёт о результатах этого прогона | таблица | [Этап 12](#outputs-12) |
-| 76 | Ячейка 56: Архив модели и паспорта | текст | [Этап 12](#outputs-12) |
-| 77 | Ячейка 57: Сверка цифр презентации с этим прогоном | вывод | [Этап 12](#outputs-12) |
+| 75 | Ячейка 55: Сводка оценок текущего артефакта | таблица | [Этап 12](#outputs-12) |
+| 76 | Ячейка 56: Архив модели, паспорта и отчёта | текст | [Этап 12](#outputs-12) |
+| 77 | Ячейка 57: Где проверить цифры доклада | вывод | [Этап 12](#outputs-12) |
 | 78 | Ячейка 58: Итог проекта | вывод | [Этап 12](#outputs-12) |
 
 </details>
