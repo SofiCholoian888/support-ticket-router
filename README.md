@@ -4,7 +4,7 @@
 
 [Посмотреть видеодемо](#video-demo) · [Открыть исследование](#research) · [Запустить демо в Colab](https://colab.research.google.com/github/SofiCholoian888/support-ticket-router/blob/90d1b207e95da06c936c9c2bb51cdbefd24b5ca6/notebooks/Demo_Gradio_Colab.ipynb) · [Открыть ноутбук с выводами](notebooks/Этапы_1-12_Colab.ipynb) · [Запустить локально](#quickstart)
 
-[Краткий итог для преподавателя](FINAL_PROJECT_REPORT_RU.md) · [Порядок показа на защите](PRESENTATION_GUIDE_RU.md)
+**Материалы защиты** · [Презентация, 12 слайдов](docs/defense-slides.pdf) ([PowerPoint](docs/defense-slides.pptx)) · [Текст на 5 минут](PRESENTATION_GUIDE_RU.md) · [Отчёт, 6 страниц](docs/report.pdf)
 
 **«Where is my refund?»** В текущем демо первый вариант — `track_refund` из категории `REFUNDS`. Клиент спрашивает, где деньги по возврату. Просьбе оформить возврат соответствует интент `get_refund`. Оператор видит три подсказки и подтверждает маршрут.
 
